@@ -7,6 +7,7 @@ import (
 	endpoints "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2"
 	"github.com/aws/smithy-go/logging"
 	"regexp"
+	"sync"
 )
 
 // Options is the endpoint resolver configuration options
@@ -80,11 +81,11 @@ func (r *Resolver) ResolveEndpoint(region string, options Options) (endpoint aws
 // New returns a new Resolver
 func New() *Resolver {
 	return &Resolver{
-		partitions: defaultPartitions,
+		partitions: defaultPartitions(),
 	}
 }
 
-var partitionRegexp = struct {
+type partitionRegexps struct {
 	Aws      *regexp.Regexp
 	AwsCn    *regexp.Regexp
 	AwsEusc  *regexp.Regexp
@@ -93,1285 +94,1302 @@ var partitionRegexp = struct {
 	AwsIsoE  *regexp.Regexp
 	AwsIsoF  *regexp.Regexp
 	AwsUsGov *regexp.Regexp
-}{
-
-	Aws:      regexp.MustCompile("^(us|eu|ap|sa|ca|me|af|il|mx)\\-\\w+\\-\\d+$"),
-	AwsCn:    regexp.MustCompile("^cn\\-\\w+\\-\\d+$"),
-	AwsEusc:  regexp.MustCompile("^eusc\\-(de)\\-\\w+\\-\\d+$"),
-	AwsIso:   regexp.MustCompile("^us\\-iso\\-\\w+\\-\\d+$"),
-	AwsIsoB:  regexp.MustCompile("^us\\-isob\\-\\w+\\-\\d+$"),
-	AwsIsoE:  regexp.MustCompile("^eu\\-isoe\\-\\w+\\-\\d+$"),
-	AwsIsoF:  regexp.MustCompile("^us\\-isof\\-\\w+\\-\\d+$"),
-	AwsUsGov: regexp.MustCompile("^us\\-gov\\-\\w+\\-\\d+$"),
 }
 
-var defaultPartitions = endpoints.Partitions{
-	{
-		ID: "aws",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+var partitionRegexpOnce sync.Once
+var partitionRegexpValue *partitionRegexps
+
+func partitionRegexp() *partitionRegexps {
+	partitionRegexpOnce.Do(func() {
+		partitionRegexpValue = &partitionRegexps{
+			Aws:      regexp.MustCompile("^(us|eu|ap|sa|ca|me|af|il|mx)\\-\\w+\\-\\d+$"),
+			AwsCn:    regexp.MustCompile("^cn\\-\\w+\\-\\d+$"),
+			AwsEusc:  regexp.MustCompile("^eusc\\-(de)\\-\\w+\\-\\d+$"),
+			AwsIso:   regexp.MustCompile("^us\\-iso\\-\\w+\\-\\d+$"),
+			AwsIsoB:  regexp.MustCompile("^us\\-isob\\-\\w+\\-\\d+$"),
+			AwsIsoE:  regexp.MustCompile("^eu\\-isoe\\-\\w+\\-\\d+$"),
+			AwsIsoF:  regexp.MustCompile("^us\\-isof\\-\\w+\\-\\d+$"),
+			AwsUsGov: regexp.MustCompile("^us\\-gov\\-\\w+\\-\\d+$"),
+		}
+	})
+	return partitionRegexpValue
+}
+
+var defaultPartitionsOnce sync.Once
+var defaultPartitionsValue endpoints.Partitions
+
+func defaultPartitions() endpoints.Partitions {
+	defaultPartitionsOnce.Do(func() {
+		defaultPartitionsValue = endpoints.Partitions{
 			{
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.Aws,
-		IsRegionalized: true,
-		Endpoints: endpoints.Endpoints{
-			endpoints.EndpointKey{
-				Region: "af-south-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.af-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "af-south-1",
+				ID: "aws",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+				},
+				RegionRegex:    partitionRegexp().Aws,
+				IsRegionalized: true,
+				Endpoints: endpoints.Endpoints{
+					endpoints.EndpointKey{
+						Region: "af-south-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.af-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "af-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "af-south-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.af-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "af-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-east-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-east-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-east-2",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-northeast-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-northeast-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-northeast-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-northeast-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-northeast-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-northeast-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-northeast-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-northeast-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-northeast-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-northeast-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-northeast-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-northeast-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-northeast-3",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-northeast-3.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-northeast-3",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-northeast-3",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-northeast-3.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-northeast-3",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-south-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-south-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-south-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-south-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-south-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-south-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-south-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-south-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-southeast-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-southeast-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-southeast-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-southeast-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-southeast-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-southeast-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-3",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-southeast-3.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-3",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-southeast-3",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-southeast-3.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-3",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-4",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ap-southeast-4.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-4",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ap-southeast-4",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ap-southeast-4.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ap-southeast-4",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-5",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-6",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-7",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ca-central-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ca-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ca-central-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.ca-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ca-central-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.ca-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ca-central-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ca-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ca-central-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.ca-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-central-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
+					endpoints.EndpointKey{
+						Region: "ca-west-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.ca-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ca-west-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.ca-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ca-west-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.ca-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "ca-west-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.ca-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "ca-west-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.ca-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "ca-west-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
+					endpoints.EndpointKey{
+						Region: "eu-central-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-central-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "eu-central-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-central-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-central-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-central-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-central-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-central-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "eu-north-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-north-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-north-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-north-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-north-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-north-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "eu-south-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-south-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "eu-south-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-south-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-south-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-south-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-south-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-south-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "eu-west-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-west-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "eu-west-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-west-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-west-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-west-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-west-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-west-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "eu-west-3",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.eu-west-3.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-west-3",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "eu-west-3",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.eu-west-3.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "eu-west-3",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "il-central-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.il-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "il-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "il-central-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.il-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "il-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "me-central-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.me-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "me-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "me-central-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.me-central-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "me-central-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "me-south-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.me-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "me-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "me-south-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.me-south-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "me-south-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "mx-central-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "sa-east-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.sa-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "sa-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "sa-east-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.sa-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "sa-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-east-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-east-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-east-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-east-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-east-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
+					endpoints.EndpointKey{
+						Region: "us-east-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-east-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-east-2",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-east-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-east-2",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-east-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-east-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-east-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-east-2-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-east-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-east-2",
+						},
+						Deprecated: aws.TrueTernary,
+					},
+					endpoints.EndpointKey{
+						Region: "us-west-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-west-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-west-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-west-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-west-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
+					endpoints.EndpointKey{
+						Region: "us-west-2",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-west-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-west-2",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-west-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-west-2",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-west-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-west-2",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-west-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-2",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-west-2-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-west-2.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-west-2",
+						},
+						Deprecated: aws.TrueTernary,
+					},
 				},
-			},
-			endpoints.EndpointKey{
-				Region:  "af-south-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.af-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "af-south-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-east-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-east-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-east-2",
-			}: endpoints.Endpoint{},
-			endpoints.EndpointKey{
-				Region: "ap-northeast-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-northeast-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-northeast-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-northeast-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-northeast-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-northeast-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-northeast-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-northeast-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-northeast-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-northeast-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-northeast-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-northeast-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-northeast-3",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-northeast-3.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-northeast-3",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-northeast-3",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-northeast-3.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-northeast-3",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-south-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-south-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-south-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-south-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-south-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-south-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-south-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-south-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-south-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-south-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-southeast-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-southeast-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-southeast-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-southeast-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-southeast-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-southeast-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-southeast-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-southeast-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-southeast-3",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-southeast-3.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-3",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-southeast-3",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-southeast-3.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-3",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-southeast-4",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ap-southeast-4.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-4",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ap-southeast-4",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ap-southeast-4.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ap-southeast-4",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ap-southeast-5",
-			}: endpoints.Endpoint{},
-			endpoints.EndpointKey{
-				Region: "ap-southeast-6",
-			}: endpoints.Endpoint{},
-			endpoints.EndpointKey{
-				Region: "ap-southeast-7",
-			}: endpoints.Endpoint{},
-			endpoints.EndpointKey{
-				Region: "ca-central-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ca-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ca-central-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.ca-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ca-central-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.ca-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ca-central-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ca-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ca-central-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.ca-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-central-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-			endpoints.EndpointKey{
-				Region: "ca-west-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.ca-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ca-west-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.ca-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ca-west-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.ca-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "ca-west-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.ca-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "ca-west-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.ca-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "ca-west-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-			endpoints.EndpointKey{
-				Region: "eu-central-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-central-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "eu-central-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-central-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-central-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-central-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-central-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-central-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "eu-north-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-north-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-north-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-north-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-north-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-north-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "eu-south-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-south-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-south-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-south-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "eu-south-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-south-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-south-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-south-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-south-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-south-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "eu-west-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-west-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "eu-west-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-west-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-west-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-west-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-west-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-west-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "eu-west-3",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.eu-west-3.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-west-3",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "eu-west-3",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.eu-west-3.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "eu-west-3",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "il-central-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.il-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "il-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "il-central-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.il-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "il-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "me-central-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.me-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "me-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "me-central-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.me-central-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "me-central-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "me-south-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.me-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "me-south-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "me-south-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.me-south-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "me-south-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "mx-central-1",
-			}: endpoints.Endpoint{},
-			endpoints.EndpointKey{
-				Region: "sa-east-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.sa-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "sa-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "sa-east-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.sa-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "sa-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-east-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-east-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-east-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-east-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-east-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-			endpoints.EndpointKey{
-				Region: "us-east-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-east-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-east-2",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-east-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-east-2",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-east-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-east-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-east-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-east-2-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-east-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-east-2",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-			endpoints.EndpointKey{
-				Region: "us-west-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-west-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-west-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-west-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-west-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-			endpoints.EndpointKey{
-				Region: "us-west-2",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-west-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-west-2",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-west-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-west-2",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-west-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-west-2",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-west-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-2",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-west-2-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-west-2.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-west-2",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-		},
-	},
-	{
-		ID: "aws-cn",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
-			{
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.{region}.amazonaws.com.cn",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.amazonaws.com.cn",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.api.amazonwebservices.com.cn",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.amazonaws.com.cn",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.AwsCn,
-		IsRegionalized: true,
-		Endpoints: endpoints.Endpoints{
-			endpoints.EndpointKey{
-				Region: "cn-north-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.cn-north-1.amazonaws.com.cn",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "cn-north-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "cn-north-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.cn-north-1.amazonaws.com.cn",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "cn-north-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "cn-northwest-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.cn-northwest-1.amazonaws.com.cn",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "cn-northwest-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "cn-northwest-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.cn-northwest-1.amazonaws.com.cn",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "cn-northwest-1",
-				},
-			},
-		},
-	},
-	{
-		ID: "aws-eusc",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
-			{
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.{region}.api.amazonwebservices.eu",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
 			},
 			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.amazonaws.eu",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
+				ID: "aws-cn",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.{region}.amazonaws.com.cn",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.amazonaws.com.cn",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.api.amazonwebservices.com.cn",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.amazonaws.com.cn",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+				},
+				RegionRegex:    partitionRegexp().AwsCn,
+				IsRegionalized: true,
+				Endpoints: endpoints.Endpoints{
+					endpoints.EndpointKey{
+						Region: "cn-north-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.cn-north-1.amazonaws.com.cn",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "cn-north-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "cn-north-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.cn-north-1.amazonaws.com.cn",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "cn-north-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "cn-northwest-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.cn-northwest-1.amazonaws.com.cn",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "cn-northwest-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "cn-northwest-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.cn-northwest-1.amazonaws.com.cn",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "cn-northwest-1",
+						},
+					},
+				},
 			},
 			{
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.api.amazonwebservices.eu",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
+				ID: "aws-eusc",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.{region}.api.amazonwebservices.eu",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.amazonaws.eu",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.api.amazonwebservices.eu",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.amazonaws.eu",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+				},
+				RegionRegex:    partitionRegexp().AwsEusc,
+				IsRegionalized: true,
+				Endpoints: endpoints.Endpoints{
+					endpoints.EndpointKey{
+						Region: "eusc-de-east-1",
+					}: endpoints.Endpoint{},
+				},
 			},
 			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.amazonaws.eu",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.AwsEusc,
-		IsRegionalized: true,
-		Endpoints: endpoints.Endpoints{
-			endpoints.EndpointKey{
-				Region: "eusc-de-east-1",
-			}: endpoints.Endpoint{},
-		},
-	},
-	{
-		ID: "aws-iso",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
-			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.c2s.ic.gov",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.c2s.ic.gov",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.AwsIso,
-		IsRegionalized: true,
-		Endpoints: endpoints.Endpoints{
-			endpoints.EndpointKey{
-				Region: "us-iso-east-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-iso-east-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-east-1",
+				ID: "aws-iso",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.c2s.ic.gov",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.c2s.ic.gov",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
 				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-iso-east-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-iso-east-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-east-1",
+				RegionRegex:    partitionRegexp().AwsIso,
+				IsRegionalized: true,
+				Endpoints: endpoints.Endpoints{
+					endpoints.EndpointKey{
+						Region: "us-iso-east-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-iso-east-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-iso-east-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-iso-east-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-iso-east-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-iso-east-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-iso-east-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-iso-east-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-iso-east-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-iso-east-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-east-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
+					endpoints.EndpointKey{
+						Region: "us-iso-west-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-iso-west-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-iso-west-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-iso-west-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-iso-west-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-iso-west-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-iso-west-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-iso-west-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-iso-west-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-iso-west-1.c2s.ic.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-iso-west-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
 				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-iso-east-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-iso-east-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-iso-east-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-iso-east-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-iso-east-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-iso-east-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-east-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-			endpoints.EndpointKey{
-				Region: "us-iso-west-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-iso-west-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-iso-west-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-iso-west-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-iso-west-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-iso-west-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-iso-west-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-iso-west-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-iso-west-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-iso-west-1.c2s.ic.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-iso-west-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-		},
-	},
-	{
-		ID: "aws-iso-b",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
-			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.sc2s.sgov.gov",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
 			},
 			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.sc2s.sgov.gov",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.AwsIsoB,
-		IsRegionalized: true,
-		Endpoints: endpoints.Endpoints{
-			endpoints.EndpointKey{
-				Region: "us-isob-east-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-isob-east-1.sc2s.sgov.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-isob-east-1",
+				ID: "aws-iso-b",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.sc2s.sgov.gov",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.sc2s.sgov.gov",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
 				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-isob-east-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-isob-east-1.sc2s.sgov.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-isob-east-1",
+				RegionRegex:    partitionRegexp().AwsIsoB,
+				IsRegionalized: true,
+				Endpoints: endpoints.Endpoints{
+					endpoints.EndpointKey{
+						Region: "us-isob-east-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-isob-east-1.sc2s.sgov.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-isob-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-isob-east-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-isob-east-1.sc2s.sgov.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-isob-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-isob-east-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-isob-east-1.sc2s.sgov.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-isob-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-isob-east-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-isob-east-1.sc2s.sgov.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-isob-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-isob-east-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-isob-east-1.sc2s.sgov.gov",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-isob-east-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
 				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-isob-east-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-isob-east-1.sc2s.sgov.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-isob-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-isob-east-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-isob-east-1.sc2s.sgov.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-isob-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-isob-east-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-isob-east-1.sc2s.sgov.gov",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-isob-east-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-		},
-	},
-	{
-		ID: "aws-iso-e",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
-			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.cloud.adc-e.uk",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
-			},
-			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.cloud.adc-e.uk",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.AwsIsoE,
-		IsRegionalized: true,
-	},
-	{
-		ID: "aws-iso-f",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
-			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.csp.hci.ic.gov",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
 			},
 			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.csp.hci.ic.gov",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.AwsIsoF,
-		IsRegionalized: true,
-	},
-	{
-		ID: "aws-us-gov",
-		Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
-			{
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-			{
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
+				ID: "aws-iso-e",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.cloud.adc-e.uk",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.cloud.adc-e.uk",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+				},
+				RegionRegex:    partitionRegexp().AwsIsoE,
+				IsRegionalized: true,
 			},
 			{
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
+				ID: "aws-iso-f",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.csp.hci.ic.gov",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.csp.hci.ic.gov",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"v4"},
+					},
+				},
+				RegionRegex:    partitionRegexp().AwsIsoF,
+				IsRegionalized: true,
 			},
 			{
-				Variant: 0,
-			}: {
-				Hostname:          "s3-control.{region}.amazonaws.com",
-				Protocols:         []string{"https"},
-				SignatureVersions: []string{"s3v4"},
-			},
-		},
-		RegionRegex:    partitionRegexp.AwsUsGov,
-		IsRegionalized: true,
-		Endpoints: endpoints.Endpoints{
-			endpoints.EndpointKey{
-				Region: "us-gov-east-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-gov-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-east-1",
+				ID: "aws-us-gov",
+				Defaults: map[endpoints.DefaultKey]endpoints.Endpoint{
+					{
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+					{
+						Variant: 0,
+					}: {
+						Hostname:          "s3-control.{region}.amazonaws.com",
+						Protocols:         []string{"https"},
+						SignatureVersions: []string{"s3v4"},
+					},
+				},
+				RegionRegex:    partitionRegexp().AwsUsGov,
+				IsRegionalized: true,
+				Endpoints: endpoints.Endpoints{
+					endpoints.EndpointKey{
+						Region: "us-gov-east-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-gov-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-gov-east-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-gov-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-gov-east-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-gov-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-gov-east-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-gov-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-east-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-gov-east-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-gov-east-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-east-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
+					endpoints.EndpointKey{
+						Region: "us-gov-west-1",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control.us-gov-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-gov-west-1",
+						Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control-fips.dualstack.us-gov-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-gov-west-1",
+						Variant: endpoints.FIPSVariant,
+					}: {
+						Hostname:          "s3-control-fips.us-gov-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region:  "us-gov-west-1",
+						Variant: endpoints.DualStackVariant,
+					}: {
+						Hostname:          "s3-control.dualstack.us-gov-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-west-1",
+						},
+					},
+					endpoints.EndpointKey{
+						Region: "us-gov-west-1-fips",
+					}: endpoints.Endpoint{
+						Hostname:          "s3-control-fips.us-gov-west-1.amazonaws.com",
+						SignatureVersions: []string{"s3v4"},
+						CredentialScope: endpoints.CredentialScope{
+							Region: "us-gov-west-1",
+						},
+						Deprecated: aws.TrueTernary,
+					},
 				},
 			},
-			endpoints.EndpointKey{
-				Region:  "us-gov-east-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-gov-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-gov-east-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-gov-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-gov-east-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-gov-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-east-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-gov-east-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-gov-east-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-east-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-			endpoints.EndpointKey{
-				Region: "us-gov-west-1",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control.us-gov-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-gov-west-1",
-				Variant: endpoints.FIPSVariant | endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control-fips.dualstack.us-gov-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-gov-west-1",
-				Variant: endpoints.FIPSVariant,
-			}: {
-				Hostname:          "s3-control-fips.us-gov-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region:  "us-gov-west-1",
-				Variant: endpoints.DualStackVariant,
-			}: {
-				Hostname:          "s3-control.dualstack.us-gov-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-west-1",
-				},
-			},
-			endpoints.EndpointKey{
-				Region: "us-gov-west-1-fips",
-			}: endpoints.Endpoint{
-				Hostname:          "s3-control-fips.us-gov-west-1.amazonaws.com",
-				SignatureVersions: []string{"s3v4"},
-				CredentialScope: endpoints.CredentialScope{
-					Region: "us-gov-west-1",
-				},
-				Deprecated: aws.TrueTernary,
-			},
-		},
-	},
+		}
+	})
+	return defaultPartitionsValue
 }

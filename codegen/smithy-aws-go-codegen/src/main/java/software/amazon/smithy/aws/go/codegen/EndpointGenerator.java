@@ -266,7 +266,7 @@ public final class EndpointGenerator implements Runnable {
                     getInternalEndpointImportPath(), (writer) -> {
                         writer.addUseImports(SmithyGoDependency.TESTING);
                         writer.openBlock("func TestRegexCompile(t *testing.T) {", "}", () -> {
-                            writer.write("_ = $T",
+                            writer.write("_ = $T()",
                                     getInternalEndpointsSymbol(INTERNAL_ENDPOINTS_DATA_NAME, false).build());
                         });
                     });
@@ -369,7 +369,7 @@ public final class EndpointGenerator implements Runnable {
                     writer.openBlock("switch {", "}", () -> {
                         sortedPartitions.forEach(partition -> {
                             writer.write("""
-                                         case partitionRegexp.$L.MatchString(region):
+                                         case partitionRegexp().$L.MatchString(region):
                                              return GetDNSSuffix($S, options)
                                          """, getPartitionIDFieldName(partition.getId()), partition.getId());
                         });
@@ -756,7 +756,7 @@ public final class EndpointGenerator implements Runnable {
         writer.writeDocs(String.format("New returns a new %s", resolverImplSymbol.getName()));
         writer.openBlock("func New() *$T {", "}", resolverImplSymbol, () -> writer.openBlock("return &$T{", "}",
                 resolverImplSymbol, () -> {
-                    writer.write("partitions: $L,", INTERNAL_ENDPOINTS_DATA_NAME);
+                    writer.write("partitions: $L(),", INTERNAL_ENDPOINTS_DATA_NAME);
                 }));
     }
 
@@ -787,25 +787,45 @@ public final class EndpointGenerator implements Runnable {
 
         List<Partition> sortedPartitions = getSortedPartitions();
 
-        writer.openBlock("var partitionRegexp = struct{", "}{", () -> {
+        writer.addUseImports(SmithyGoDependency.SYNC);
+
+        writer.openBlock("type partitionRegexps struct{", "}", () -> {
             sortedPartitions.forEach(partition -> {
                 writer.write("$L $P", getPartitionIDFieldName(partition.getId()),
                         SymbolUtils.createPointableSymbolBuilder("Regexp", AwsGoDependency.REGEXP).build());
             });
-        }).openBlock("", "}", () -> {
-            sortedPartitions.forEach(partition -> {
-                writer.write("$L: regexp.MustCompile($S),", getPartitionIDFieldName(partition.getId()),
-                        partition.getConfig().expectStringMember("regionRegex").getValue());
+        });
+        writer.write("");
+        writer.write("var partitionRegexpOnce sync.Once");
+        writer.write("var partitionRegexpValue *partitionRegexps");
+        writer.write("");
+        writer.openBlock("func partitionRegexp() *partitionRegexps {", "}", () -> {
+            writer.openBlock("partitionRegexpOnce.Do(func() {", "})", () -> {
+                writer.openBlock("partitionRegexpValue = &partitionRegexps{", "}", () -> {
+                    sortedPartitions.forEach(partition -> {
+                        writer.write("$L: regexp.MustCompile($S),", getPartitionIDFieldName(partition.getId()),
+                                partition.getConfig().expectStringMember("regionRegex").getValue());
+                    });
+                });
             });
+            writer.write("return partitionRegexpValue");
         });
         writer.write("");
 
         Symbol partitionsSymbol = SymbolUtils.createPointableSymbolBuilder("Partitions",
                 AwsGoDependency.INTERNAL_ENDPOINTS_V2).build();
-        writer.openBlock("var $L = $T{", "}", INTERNAL_ENDPOINTS_DATA_NAME, partitionsSymbol, () -> {
-            sortedPartitions.forEach(entry -> {
-                writer.openBlock("{", "},", () -> writePartition(writer, entry));
+        writer.write("var defaultPartitionsOnce sync.Once");
+        writer.write("var defaultPartitionsValue $T", partitionsSymbol);
+        writer.write("");
+        writer.openBlock("func $L() $T {", "}", INTERNAL_ENDPOINTS_DATA_NAME, partitionsSymbol, () -> {
+            writer.openBlock("defaultPartitionsOnce.Do(func() {", "})", () -> {
+                writer.openBlock("defaultPartitionsValue = $T{", "}", partitionsSymbol, () -> {
+                    sortedPartitions.forEach(entry -> {
+                        writer.openBlock("{", "},", () -> writePartition(writer, entry));
+                    });
+                });
             });
+            writer.write("return defaultPartitionsValue");
         });
     }
 
@@ -838,7 +858,7 @@ public final class EndpointGenerator implements Runnable {
                 }));
 
         writer.addUseImports(AwsGoDependency.REGEXP);
-        writer.write("RegionRegex: partitionRegexp.$L,", getPartitionIDFieldName(partition.getId()));
+        writer.write("RegionRegex: partitionRegexp().$L,", getPartitionIDFieldName(partition.getId()));
 
         var optionalPartitionEndpoint = partition.getPartitionEndpoint();
         var isRegionalizedValue = SymbolUtils.createValueSymbolBuilder(optionalPartitionEndpoint.isPresent()
