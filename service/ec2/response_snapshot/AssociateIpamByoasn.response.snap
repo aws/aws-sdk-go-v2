@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AssociateIpamByoasnResponse><asnAssociation><asn>__Asn__</asn><cidr>__Cidr__</cidr><state>disassociated</state><statusMessage>__StatusMessage__</statusMessage></asnAssociation></AssociateIpamByoasnResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ImportSnapshotResponse><description>__Description__</description><importTaskId>__ImportTaskId__</importTaskId><snapshotTaskDetail><description>__Description__</description><diskImageSize>1</diskImageSize><encrypted>true</encrypted><format>__Format__</format><kmsKeyId>__KmsKeyId__</kmsKeyId><progress>__Progress__</progress><snapshotId>__SnapshotId__</snapshotId><status>__Status__</status><statusMessage>__StatusMessage__</statusMessage><url>__Url__</url><userBucket><s3Bucket>__S3Bucket__</s3Bucket><s3Key>__S3Key__</s3Key></userBucket></snapshotTaskDetail><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ImportSnapshotResponse>

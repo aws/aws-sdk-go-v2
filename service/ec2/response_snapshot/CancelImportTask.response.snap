@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CancelImportTaskResponse><importTaskId>__ImportTaskId__</importTaskId><previousState>__PreviousState__</previousState><state>__State__</state></CancelImportTaskResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeVpcClassicLinkResponse><vpcSet><item><classicLinkEnabled>true</classicLinkEnabled><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><vpcId>__VpcId__</vpcId></item><item><classicLinkEnabled>true</classicLinkEnabled><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><vpcId>__VpcId__</vpcId></item></vpcSet></DescribeVpcClassicLinkResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisableAwsNetworkPerformanceMetricSubscriptionResponse><output>true</output></DisableAwsNetworkPerformanceMetricSubscriptionResponse>

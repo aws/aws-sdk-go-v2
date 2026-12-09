@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetTransitGatewayAttachmentNatConfigurationResponse><natGatewayRuleSet><item><matchSourceCidr>__MatchSourceCidr__</matchSourceCidr><natCidr>__NatCidr__</natCidr><ruleNumber>1</ruleNumber><state>pending</state></item><item><matchSourceCidr>__MatchSourceCidr__</matchSourceCidr><natCidr>__NatCidr__</natCidr><ruleNumber>1</ruleNumber><state>pending</state></item></natGatewayRuleSet><natGatewaySupport>enabled</natGatewaySupport><natSystemRouteSupport>enable</natSystemRouteSupport><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId></GetTransitGatewayAttachmentNatConfigurationResponse>

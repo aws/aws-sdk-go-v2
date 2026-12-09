@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateClientVpnTargetNetworkResponse><associationId>__AssociationId__</associationId><status><code>associating</code><message>__Message__</message></status></DisassociateClientVpnTargetNetworkResponse>

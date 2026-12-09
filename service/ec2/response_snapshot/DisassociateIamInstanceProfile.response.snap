@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateIamInstanceProfileResponse><iamInstanceProfileAssociation><associationId>__AssociationId__</associationId><iamInstanceProfile><arn>__Arn__</arn><id>__Id__</id></iamInstanceProfile><instanceId>__InstanceId__</instanceId><state>associating</state><timestamp>2000-01-01T00:00:00Z</timestamp></iamInstanceProfileAssociation></DisassociateIamInstanceProfileResponse>

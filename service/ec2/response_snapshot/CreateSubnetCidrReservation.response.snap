@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateSubnetCidrReservationResponse><subnetCidrReservation><cidr>__Cidr__</cidr><description>__Description__</description><ownerId>__OwnerId__</ownerId><reservationType>prefix</reservationType><subnetCidrReservationId>__SubnetCidrReservationId__</subnetCidrReservationId><subnetId>__SubnetId__</subnetId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></subnetCidrReservation></CreateSubnetCidrReservationResponse>

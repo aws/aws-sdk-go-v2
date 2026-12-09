@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeSecurityGroupVpcAssociationsResponse><nextToken>__NextToken__</nextToken><securityGroupVpcAssociationSet><item><groupId>__GroupId__</groupId><groupOwnerId>__GroupOwnerId__</groupOwnerId><state>associating</state><stateReason>__StateReason__</stateReason><vpcId>__VpcId__</vpcId><vpcOwnerId>__VpcOwnerId__</vpcOwnerId></item><item><groupId>__GroupId__</groupId><groupOwnerId>__GroupOwnerId__</groupOwnerId><state>associating</state><stateReason>__StateReason__</stateReason><vpcId>__VpcId__</vpcId><vpcOwnerId>__VpcOwnerId__</vpcOwnerId></item></securityGroupVpcAssociationSet></DescribeSecurityGroupVpcAssociationsResponse>

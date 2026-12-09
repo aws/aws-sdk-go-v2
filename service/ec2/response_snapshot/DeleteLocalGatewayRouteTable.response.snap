@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteLocalGatewayRouteTableResponse><localGatewayRouteTable><localGatewayId>__LocalGatewayId__</localGatewayId><localGatewayRouteTableArn>__LocalGatewayRouteTableArn__</localGatewayRouteTableArn><localGatewayRouteTableId>__LocalGatewayRouteTableId__</localGatewayRouteTableId><mode>direct-vpc-routing</mode><outpostArn>__OutpostArn__</outpostArn><ownerId>__OwnerId__</ownerId><state>__State__</state><stateReason><code>__Code__</code><message>__Message__</message></stateReason><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></localGatewayRouteTable></DeleteLocalGatewayRouteTableResponse>

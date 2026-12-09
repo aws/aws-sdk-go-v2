@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateSecurityGroupResponse><groupId>__GroupId__</groupId><securityGroupArn>__SecurityGroupArn__</securityGroupArn><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></CreateSecurityGroupResponse>

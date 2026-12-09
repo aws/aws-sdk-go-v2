@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<EnableImageBlockPublicAccessResponse><imageBlockPublicAccessState>block-new-sharing</imageBlockPublicAccessState></EnableImageBlockPublicAccessResponse>

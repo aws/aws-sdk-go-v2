@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteIpamInternetRegistryAssociationResponse><ipamInternetRegistryAssociation><childRequestXml>__ChildRequestXml__</childRequestXml><description>__Description__</description><ipamId>__IpamId__</ipamId><ipamInternetRegistryAssociationArn>__IpamInternetRegistryAssociationArn__</ipamInternetRegistryAssociationArn><ipamInternetRegistryAssociationId>__IpamInternetRegistryAssociationId__</ipamInternetRegistryAssociationId><ipamRegion>__IpamRegion__</ipamRegion><organizationHandle>__OrganizationHandle__</organizationHandle><ownerId>__OwnerId__</ownerId><rir>ripe</rir><state>pending-enable</state><stateMessage>__StateMessage__</stateMessage><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ipamInternetRegistryAssociation></DeleteIpamInternetRegistryAssociationResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetFlowLogsIntegrationTemplateResponse><result>__Result__</result></GetFlowLogsIntegrationTemplateResponse>

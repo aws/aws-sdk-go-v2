@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteRouteServerResponse><routeServer><amazonSideAsn>1</amazonSideAsn><persistRoutesDuration>1</persistRoutesDuration><persistRoutesState>enabling</persistRoutesState><routeServerId>__RouteServerId__</routeServerId><snsNotificationsEnabled>true</snsNotificationsEnabled><snsTopicArn>__SnsTopicArn__</snsTopicArn><state>pending</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></routeServer></DeleteRouteServerResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyIpamResourceCidrResponse><ipamResourceCidr><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><complianceStatus>compliant</complianceStatus><ipUsage>1</ipUsage><ipamId>__IpamId__</ipamId><ipamPoolId>__IpamPoolId__</ipamPoolId><ipamScopeId>__IpamScopeId__</ipamScopeId><managementState>managed</managementState><overlapStatus>overlapping</overlapStatus><resourceCidr>__ResourceCidr__</resourceCidr><resourceId>__ResourceId__</resourceId><resourceName>__ResourceName__</resourceName><resourceOwnerId>__ResourceOwnerId__</resourceOwnerId><resourceRegion>__ResourceRegion__</resourceRegion><resourceTagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></resourceTagSet><resourceType>vpc</resourceType><vpcId>__VpcId__</vpcId></ipamResourceCidr></ModifyIpamResourceCidrResponse>

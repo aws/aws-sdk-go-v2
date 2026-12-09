@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RestoreManagedPrefixListVersionResponse><prefixList><addressFamily>__AddressFamily__</addressFamily><ipamPrefixListResolverSyncEnabled>true</ipamPrefixListResolverSyncEnabled><ipamPrefixListResolverTargetId>__IpamPrefixListResolverTargetId__</ipamPrefixListResolverTargetId><maxEntries>1</maxEntries><ownerId>__OwnerId__</ownerId><prefixListArn>__PrefixListArn__</prefixListArn><prefixListId>__PrefixListId__</prefixListId><prefixListName>__PrefixListName__</prefixListName><state>create-in-progress</state><stateMessage>__StateMessage__</stateMessage><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><version>1</version></prefixList></RestoreManagedPrefixListVersionResponse>

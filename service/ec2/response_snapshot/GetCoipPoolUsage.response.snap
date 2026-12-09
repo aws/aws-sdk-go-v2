@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetCoipPoolUsageResponse><coipAddressUsageSet><item><allocationId>__AllocationId__</allocationId><awsAccountId>__AwsAccountId__</awsAccountId><awsService>__AwsService__</awsService><coIp>__CoIp__</coIp></item><item><allocationId>__AllocationId__</allocationId><awsAccountId>__AwsAccountId__</awsAccountId><awsService>__AwsService__</awsService><coIp>__CoIp__</coIp></item></coipAddressUsageSet><coipPoolId>__CoipPoolId__</coipPoolId><localGatewayRouteTableId>__LocalGatewayRouteTableId__</localGatewayRouteTableId><nextToken>__NextToken__</nextToken></GetCoipPoolUsageResponse>

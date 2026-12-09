@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceCpuOptionsResponse><coreCount>1</coreCount><instanceId>__InstanceId__</instanceId><nestedVirtualization>enabled</nestedVirtualization><threadsPerCore>1</threadsPerCore></ModifyInstanceCpuOptionsResponse>

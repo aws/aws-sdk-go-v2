@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeClassicLinkInstancesResponse><instancesSet><item><groupSet><item><groupId>__GroupId__</groupId><groupName>__GroupName__</groupName></item><item><groupId>__GroupId__</groupId><groupName>__GroupName__</groupName></item></groupSet><instanceId>__InstanceId__</instanceId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><vpcId>__VpcId__</vpcId></item><item><groupSet><item><groupId>__GroupId__</groupId><groupName>__GroupName__</groupName></item><item><groupId>__GroupId__</groupId><groupName>__GroupName__</groupName></item></groupSet><instanceId>__InstanceId__</instanceId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><vpcId>__VpcId__</vpcId></item></instancesSet><nextToken>__NextToken__</nextToken></DescribeClassicLinkInstancesResponse>

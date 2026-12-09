@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AssociateTransitGatewayMulticastDomainResponse><associations><resourceId>__ResourceId__</resourceId><resourceOwnerId>__ResourceOwnerId__</resourceOwnerId><resourceType>vpc</resourceType><subnets><item><state>pendingAcceptance</state><subnetId>__SubnetId__</subnetId></item><item><state>pendingAcceptance</state><subnetId>__SubnetId__</subnetId></item></subnets><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayMulticastDomainId>__TransitGatewayMulticastDomainId__</transitGatewayMulticastDomainId></associations></AssociateTransitGatewayMulticastDomainResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreatePublicIpv4PoolResponse><poolId>__PoolId__</poolId></CreatePublicIpv4PoolResponse>

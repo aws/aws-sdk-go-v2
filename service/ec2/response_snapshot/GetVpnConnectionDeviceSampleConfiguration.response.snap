@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetVpnConnectionDeviceSampleConfigurationResponse><vpnConnectionDeviceSampleConfiguration>__VpnConnectionDeviceSampleConfiguration__</vpnConnectionDeviceSampleConfiguration></GetVpnConnectionDeviceSampleConfigurationResponse>

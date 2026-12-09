@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeAwsNetworkPerformanceMetricSubscriptionsResponse><nextToken>__NextToken__</nextToken><subscriptionSet><item><destination>__Destination__</destination><metric>aggregate-latency</metric><period>five-minutes</period><source>__Source__</source><statistic>p50</statistic></item><item><destination>__Destination__</destination><metric>aggregate-latency</metric><period>five-minutes</period><source>__Source__</source><statistic>p50</statistic></item></subscriptionSet></DescribeAwsNetworkPerformanceMetricSubscriptionsResponse>

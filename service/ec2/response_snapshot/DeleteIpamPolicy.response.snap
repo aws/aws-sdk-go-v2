@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteIpamPolicyResponse><ipamPolicy><ipamId>__IpamId__</ipamId><ipamPolicyArn>__IpamPolicyArn__</ipamPolicyArn><ipamPolicyId>__IpamPolicyId__</ipamPolicyId><ipamPolicyRegion>__IpamPolicyRegion__</ipamPolicyRegion><ownerId>__OwnerId__</ownerId><state>create-in-progress</state><stateMessage>__StateMessage__</stateMessage><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ipamPolicy></DeleteIpamPolicyResponse>

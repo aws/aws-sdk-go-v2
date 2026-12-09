@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetVpnTunnelReplacementStatusResponse><customerGatewayId>__CustomerGatewayId__</customerGatewayId><maintenanceDetails><lastMaintenanceApplied>2000-01-01T00:00:00Z</lastMaintenanceApplied><maintenanceAutoAppliedAfter>2000-01-01T00:00:00Z</maintenanceAutoAppliedAfter><pendingMaintenance>__PendingMaintenance__</pendingMaintenance></maintenanceDetails><transitGatewayId>__TransitGatewayId__</transitGatewayId><vpnConnectionId>__VpnConnectionId__</vpnConnectionId><vpnGatewayId>__VpnGatewayId__</vpnGatewayId><vpnTunnelOutsideIpAddress>__VpnTunnelOutsideIpAddress__</vpnTunnelOutsideIpAddress></GetVpnTunnelReplacementStatusResponse>

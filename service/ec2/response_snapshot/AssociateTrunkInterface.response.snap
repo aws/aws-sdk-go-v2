@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AssociateTrunkInterfaceResponse><clientToken>__ClientToken__</clientToken><interfaceAssociation><associationId>__AssociationId__</associationId><branchInterfaceId>__BranchInterfaceId__</branchInterfaceId><greKey>1</greKey><interfaceProtocol>VLAN</interfaceProtocol><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><trunkInterfaceId>__TrunkInterfaceId__</trunkInterfaceId><vlanId>1</vlanId></interfaceAssociation></AssociateTrunkInterfaceResponse>

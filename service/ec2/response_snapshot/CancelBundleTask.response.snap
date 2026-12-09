@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CancelBundleTaskResponse><bundleInstanceTask><bundleId>__BundleId__</bundleId><error><code>__Code__</code><message>__Message__</message></error><instanceId>__InstanceId__</instanceId><progress>__Progress__</progress><startTime>2000-01-01T00:00:00Z</startTime><state>pending</state><storage><S3><AWSAccessKeyId>__AWSAccessKeyId__</AWSAccessKeyId><bucket>__Bucket__</bucket><prefix>__Prefix__</prefix><uploadPolicy>YmxvYg==</uploadPolicy><uploadPolicySignature>__UploadPolicySignature__</uploadPolicySignature></S3></storage><updateTime>2000-01-01T00:00:00Z</updateTime></bundleInstanceTask></CancelBundleTaskResponse>

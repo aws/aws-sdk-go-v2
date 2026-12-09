@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribePrefixListsResponse><nextToken>__NextToken__</nextToken><prefixListSet><item><cidrSet><item>__Member__</item><item>__Member__</item></cidrSet><prefixListId>__PrefixListId__</prefixListId><prefixListName>__PrefixListName__</prefixListName></item><item><cidrSet><item>__Member__</item><item>__Member__</item></cidrSet><prefixListId>__PrefixListId__</prefixListId><prefixListName>__PrefixListName__</prefixListName></item></prefixListSet></DescribePrefixListsResponse>

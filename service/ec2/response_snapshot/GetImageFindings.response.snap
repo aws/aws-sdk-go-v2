@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetImageFindingsResponse><imageFindingSet><item><firstObservedAt>2000-01-01T00:00:00Z</firstObservedAt><fixAvailable>true</fixAvailable><pathSet><item>__Member__</item><item>__Member__</item></pathSet><score>1</score><severityLabel>informational</severityLabel><snapshotId>__SnapshotId__</snapshotId><title>__Title__</title><updatedAt>2000-01-01T00:00:00Z</updatedAt></item><item><firstObservedAt>2000-01-01T00:00:00Z</firstObservedAt><fixAvailable>true</fixAvailable><pathSet><item>__Member__</item><item>__Member__</item></pathSet><score>1</score><severityLabel>informational</severityLabel><snapshotId>__SnapshotId__</snapshotId><title>__Title__</title><updatedAt>2000-01-01T00:00:00Z</updatedAt></item></imageFindingSet><nextToken>__NextToken__</nextToken></GetImageFindingsResponse>

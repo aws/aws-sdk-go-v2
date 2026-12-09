@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListImagesInRecycleBinResponse><imageSet><item><description>__Description__</description><imageId>__ImageId__</imageId><name>__Name__</name><recycleBinEnterTime>2000-01-01T00:00:00Z</recycleBinEnterTime><recycleBinExitTime>2000-01-01T00:00:00Z</recycleBinExitTime></item><item><description>__Description__</description><imageId>__ImageId__</imageId><name>__Name__</name><recycleBinEnterTime>2000-01-01T00:00:00Z</recycleBinEnterTime><recycleBinExitTime>2000-01-01T00:00:00Z</recycleBinExitTime></item></imageSet><nextToken>__NextToken__</nextToken></ListImagesInRecycleBinResponse>

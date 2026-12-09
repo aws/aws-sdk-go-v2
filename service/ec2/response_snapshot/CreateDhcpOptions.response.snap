@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateDhcpOptionsResponse><dhcpOptions><dhcpConfigurationSet><item><key>__Key__</key><valueSet><item><value>__Value__</value></item><item><value>__Value__</value></item></valueSet></item><item><key>__Key__</key><valueSet><item><value>__Value__</value></item><item><value>__Value__</value></item></valueSet></item></dhcpConfigurationSet><dhcpOptionsId>__DhcpOptionsId__</dhcpOptionsId><ownerId>__OwnerId__</ownerId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></dhcpOptions></CreateDhcpOptionsResponse>

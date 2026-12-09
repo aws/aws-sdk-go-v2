@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAssociatedIpv6PoolCidrsResponse><ipv6CidrAssociationSet><item><associatedResource>__AssociatedResource__</associatedResource><ipv6Cidr>__Ipv6Cidr__</ipv6Cidr></item><item><associatedResource>__AssociatedResource__</associatedResource><ipv6Cidr>__Ipv6Cidr__</ipv6Cidr></item></ipv6CidrAssociationSet><nextToken>__NextToken__</nextToken></GetAssociatedIpv6PoolCidrsResponse>

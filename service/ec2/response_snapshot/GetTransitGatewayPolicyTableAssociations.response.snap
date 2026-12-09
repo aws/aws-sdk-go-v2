@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetTransitGatewayPolicyTableAssociationsResponse><associations><item><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><state>associating</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayPolicyTableId>__TransitGatewayPolicyTableId__</transitGatewayPolicyTableId></item><item><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><state>associating</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayPolicyTableId>__TransitGatewayPolicyTableId__</transitGatewayPolicyTableId></item></associations><nextToken>__NextToken__</nextToken></GetTransitGatewayPolicyTableAssociationsResponse>

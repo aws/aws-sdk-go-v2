@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AdvertiseByoipCidrResponse><byoipCidr><advertisementType>__AdvertisementType__</advertisementType><asnAssociationSet><item><asn>__Asn__</asn><cidr>__Cidr__</cidr><state>disassociated</state><statusMessage>__StatusMessage__</statusMessage></item><item><asn>__Asn__</asn><cidr>__Cidr__</cidr><state>disassociated</state><statusMessage>__StatusMessage__</statusMessage></item></asnAssociationSet><cidr>__Cidr__</cidr><description>__Description__</description><ipamPoolId>__IpamPoolId__</ipamPoolId><networkBorderGroup>__NetworkBorderGroup__</networkBorderGroup><poolId>__PoolId__</poolId><state>advertised</state><statusMessage>__StatusMessage__</statusMessage></byoipCidr></AdvertiseByoipCidrResponse>

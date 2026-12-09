@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyVpcEndpointPayerResponsibilityResponse><payerResponsibilitySet><item><payerResponsibilityType>vpc-endpoint-account</payerResponsibilityType><scope>vpc-endpoint-charges</scope></item><item><payerResponsibilityType>vpc-endpoint-account</payerResponsibilityType><scope>vpc-endpoint-charges</scope></item></payerResponsibilitySet><vpcEndpointId>__VpcEndpointId__</vpcEndpointId></ModifyVpcEndpointPayerResponsibilityResponse>

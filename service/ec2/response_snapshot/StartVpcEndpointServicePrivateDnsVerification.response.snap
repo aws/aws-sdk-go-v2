@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<StartVpcEndpointServicePrivateDnsVerificationResponse><return>true</return></StartVpcEndpointServicePrivateDnsVerificationResponse>

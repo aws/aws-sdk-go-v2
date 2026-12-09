@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateRestoreImageTaskResponse><imageId>__ImageId__</imageId></CreateRestoreImageTaskResponse>

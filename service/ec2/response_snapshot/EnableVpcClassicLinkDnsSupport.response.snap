@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<EnableVpcClassicLinkDnsSupportResponse><return>true</return></EnableVpcClassicLinkDnsSupportResponse>

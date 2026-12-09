@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetManagedPrefixListEntriesResponse><entrySet><item><cidr>__Cidr__</cidr><description>__Description__</description></item><item><cidr>__Cidr__</cidr><description>__Description__</description></item></entrySet><nextToken>__NextToken__</nextToken></GetManagedPrefixListEntriesResponse>

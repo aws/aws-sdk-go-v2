@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<EnableApplicationStatusCheckSuppressionResponse><successfulResultSet><item><instanceId>__InstanceId__</instanceId><resumeAt>2000-01-01T00:00:00Z</resumeAt><suppressAt>2000-01-01T00:00:00Z</suppressAt></item><item><instanceId>__InstanceId__</instanceId><resumeAt>2000-01-01T00:00:00Z</resumeAt><suppressAt>2000-01-01T00:00:00Z</suppressAt></item></successfulResultSet><unsuccessfulResultSet><item><instanceId>__InstanceId__</instanceId><reason>__Reason__</reason><resumeAt>2000-01-01T00:00:00Z</resumeAt><suppressAt>2000-01-01T00:00:00Z</suppressAt></item><item><instanceId>__InstanceId__</instanceId><reason>__Reason__</reason><resumeAt>2000-01-01T00:00:00Z</resumeAt><suppressAt>2000-01-01T00:00:00Z</suppressAt></item></unsuccessfulResultSet></EnableApplicationStatusCheckSuppressionResponse>

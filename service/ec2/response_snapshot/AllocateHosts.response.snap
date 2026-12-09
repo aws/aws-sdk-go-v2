@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AllocateHostsResponse><hostIdSet><item>__Member__</item><item>__Member__</item></hostIdSet></AllocateHostsResponse>

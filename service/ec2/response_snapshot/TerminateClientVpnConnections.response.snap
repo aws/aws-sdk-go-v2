@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<TerminateClientVpnConnectionsResponse><clientVpnEndpointId>__ClientVpnEndpointId__</clientVpnEndpointId><connectionStatuses><item><connectionId>__ConnectionId__</connectionId><currentStatus><code>active</code><message>__Message__</message></currentStatus><previousStatus><code>active</code><message>__Message__</message></previousStatus></item><item><connectionId>__ConnectionId__</connectionId><currentStatus><code>active</code><message>__Message__</message></currentStatus><previousStatus><code>active</code><message>__Message__</message></previousStatus></item></connectionStatuses><username>__Username__</username></TerminateClientVpnConnectionsResponse>

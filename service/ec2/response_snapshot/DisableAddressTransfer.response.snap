@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisableAddressTransferResponse><addressTransfer><addressTransferStatus>pending</addressTransferStatus><allocationId>__AllocationId__</allocationId><publicIp>__PublicIp__</publicIp><transferAccountId>__TransferAccountId__</transferAccountId><transferOfferAcceptedTimestamp>2000-01-01T00:00:00Z</transferOfferAcceptedTimestamp><transferOfferExpirationTimestamp>2000-01-01T00:00:00Z</transferOfferExpirationTimestamp></addressTransfer></DisableAddressTransferResponse>

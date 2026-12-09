@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeSecurityGroupReferencesResponse><securityGroupReferenceSet><item><groupId>__GroupId__</groupId><referencingVpcId>__ReferencingVpcId__</referencingVpcId><transitGatewayId>__TransitGatewayId__</transitGatewayId><vpcPeeringConnectionId>__VpcPeeringConnectionId__</vpcPeeringConnectionId></item><item><groupId>__GroupId__</groupId><referencingVpcId>__ReferencingVpcId__</referencingVpcId><transitGatewayId>__TransitGatewayId__</transitGatewayId><vpcPeeringConnectionId>__VpcPeeringConnectionId__</vpcPeeringConnectionId></item></securityGroupReferenceSet></DescribeSecurityGroupReferencesResponse>

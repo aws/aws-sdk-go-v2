@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceNetworkPerformanceOptionsResponse><bandwidthWeighting>default</bandwidthWeighting><instanceId>__InstanceId__</instanceId></ModifyInstanceNetworkPerformanceOptionsResponse>

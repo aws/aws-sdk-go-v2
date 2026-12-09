@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeInstanceTypeOfferingsResponse><instanceTypeOfferingSet><item><instanceType>a1.medium</instanceType><location>__Location__</location><locationType>region</locationType></item><item><instanceType>a1.medium</instanceType><location>__Location__</location><locationType>region</locationType></item></instanceTypeOfferingSet><nextToken>__NextToken__</nextToken></DescribeInstanceTypeOfferingsResponse>

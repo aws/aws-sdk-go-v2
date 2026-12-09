@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteNetworkingFlexCostAllocationPoliciesResponse><failed><item><failureCode>__FailureCode__</failureCode><failureReason>__FailureReason__</failureReason><resourceId>__ResourceId__</resourceId></item><item><failureCode>__FailureCode__</failureCode><failureReason>__FailureReason__</failureReason><resourceId>__ResourceId__</resourceId></item></failed><successful><item>__Member__</item><item>__Member__</item></successful></DeleteNetworkingFlexCostAllocationPoliciesResponse>

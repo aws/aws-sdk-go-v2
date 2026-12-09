@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetConsoleOutputResponse><instanceId>__InstanceId__</instanceId><output>__Output__</output><timestamp>2000-01-01T00:00:00Z</timestamp></GetConsoleOutputResponse>

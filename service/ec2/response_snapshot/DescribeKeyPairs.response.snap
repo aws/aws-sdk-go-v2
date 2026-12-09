@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeKeyPairsResponse><keySet><item><createTime>2000-01-01T00:00:00Z</createTime><keyFingerprint>__KeyFingerprint__</keyFingerprint><keyName>__KeyName__</keyName><keyPairId>__KeyPairId__</keyPairId><keyType>rsa</keyType><publicKey>__PublicKey__</publicKey><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item><item><createTime>2000-01-01T00:00:00Z</createTime><keyFingerprint>__KeyFingerprint__</keyFingerprint><keyName>__KeyName__</keyName><keyPairId>__KeyPairId__</keyPairId><keyType>rsa</keyType><publicKey>__PublicKey__</publicKey><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item></keySet></DescribeKeyPairsResponse>

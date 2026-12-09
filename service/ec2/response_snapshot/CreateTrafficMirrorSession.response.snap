@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateTrafficMirrorSessionResponse><clientToken>__ClientToken__</clientToken><trafficMirrorSession><description>__Description__</description><networkInterfaceId>__NetworkInterfaceId__</networkInterfaceId><ownerId>__OwnerId__</ownerId><packetLength>1</packetLength><sessionNumber>1</sessionNumber><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><trafficMirrorFilterId>__TrafficMirrorFilterId__</trafficMirrorFilterId><trafficMirrorSessionId>__TrafficMirrorSessionId__</trafficMirrorSessionId><trafficMirrorTargetId>__TrafficMirrorTargetId__</trafficMirrorTargetId><virtualNetworkId>1</virtualNetworkId></trafficMirrorSession></CreateTrafficMirrorSessionResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeprovisionPublicIpv4PoolCidrResponse><deprovisionedAddressSet><item>__Member__</item><item>__Member__</item></deprovisionedAddressSet><poolId>__PoolId__</poolId></DeprovisionPublicIpv4PoolCidrResponse>

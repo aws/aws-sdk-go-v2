@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteCarrierGatewayResponse><carrierGateway><carrierGatewayId>__CarrierGatewayId__</carrierGatewayId><ownerId>__OwnerId__</ownerId><state>pending</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><vpcId>__VpcId__</vpcId></carrierGateway></DeleteCarrierGatewayResponse>

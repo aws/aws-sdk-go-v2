@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAssociatedEnclaveCertificateIamRolesResponse><associatedRoleSet><item><associatedRoleArn>__AssociatedRoleArn__</associatedRoleArn><certificateS3BucketName>__CertificateS3BucketName__</certificateS3BucketName><certificateS3ObjectKey>__CertificateS3ObjectKey__</certificateS3ObjectKey><encryptionKmsKeyId>__EncryptionKmsKeyId__</encryptionKmsKeyId></item><item><associatedRoleArn>__AssociatedRoleArn__</associatedRoleArn><certificateS3BucketName>__CertificateS3BucketName__</certificateS3BucketName><certificateS3ObjectKey>__CertificateS3ObjectKey__</certificateS3ObjectKey><encryptionKmsKeyId>__EncryptionKmsKeyId__</encryptionKmsKeyId></item></associatedRoleSet></GetAssociatedEnclaveCertificateIamRolesResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteQueuedReservedInstancesResponse><failedQueuedPurchaseDeletionSet><item><error><code>reserved-instances-id-invalid</code><message>__Message__</message></error><reservedInstancesId>__ReservedInstancesId__</reservedInstancesId></item><item><error><code>reserved-instances-id-invalid</code><message>__Message__</message></error><reservedInstancesId>__ReservedInstancesId__</reservedInstancesId></item></failedQueuedPurchaseDeletionSet><successfulQueuedPurchaseDeletionSet><item><reservedInstancesId>__ReservedInstancesId__</reservedInstancesId></item><item><reservedInstancesId>__ReservedInstancesId__</reservedInstancesId></item></successfulQueuedPurchaseDeletionSet></DeleteQueuedReservedInstancesResponse>

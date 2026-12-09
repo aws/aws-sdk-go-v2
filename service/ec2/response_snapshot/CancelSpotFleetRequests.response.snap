@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CancelSpotFleetRequestsResponse><successfulFleetRequestSet><item><currentSpotFleetRequestState>submitted</currentSpotFleetRequestState><previousSpotFleetRequestState>submitted</previousSpotFleetRequestState><spotFleetRequestId>__SpotFleetRequestId__</spotFleetRequestId></item><item><currentSpotFleetRequestState>submitted</currentSpotFleetRequestState><previousSpotFleetRequestState>submitted</previousSpotFleetRequestState><spotFleetRequestId>__SpotFleetRequestId__</spotFleetRequestId></item></successfulFleetRequestSet><unsuccessfulFleetRequestSet><item><error><code>fleetRequestIdDoesNotExist</code><message>__Message__</message></error><spotFleetRequestId>__SpotFleetRequestId__</spotFleetRequestId></item><item><error><code>fleetRequestIdDoesNotExist</code><message>__Message__</message></error><spotFleetRequestId>__SpotFleetRequestId__</spotFleetRequestId></item></unsuccessfulFleetRequestSet></CancelSpotFleetRequestsResponse>

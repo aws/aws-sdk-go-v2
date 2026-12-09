@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetInstanceTypesFromInstanceRequirementsResponse><instanceTypeSet><item><instanceType>__InstanceType__</instanceType></item><item><instanceType>__InstanceType__</instanceType></item></instanceTypeSet><nextToken>__NextToken__</nextToken></GetInstanceTypesFromInstanceRequirementsResponse>

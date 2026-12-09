@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CopyImageResponse><imageId>__ImageId__</imageId></CopyImageResponse>
