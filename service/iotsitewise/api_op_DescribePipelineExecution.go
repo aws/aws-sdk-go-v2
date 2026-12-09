@@ -16,7 +16,8 @@ import (
 // Retrieves detailed information about a specific pipeline execution, including
 // the overall execution status and the status of each individual compute node. Use
 // this operation to monitor execution progress and inspect per-node results,
-// environment variables, and error details.
+// environment variables, error details, and the lifecycle of retained execution
+// artifacts.
 func (c *Client) DescribePipelineExecution(ctx context.Context, params *DescribePipelineExecutionInput, optFns ...func(*Options)) (*DescribePipelineExecutionOutput, error) {
 	if params == nil {
 		params = &DescribePipelineExecutionInput{}
@@ -122,6 +123,20 @@ type DescribePipelineExecutionOutput struct {
 	// This member is required.
 	WorkspaceName *string
 
+	// The effective artifacts persistence configuration captured when this execution
+	// was started. This value is unaffected by subsequent updates to the pipeline.
+	ArtifactsPersistenceConfiguration *types.ArtifactsPersistenceConfiguration
+
+	// The timestamp when the pipeline execution's retained artifacts expire. This
+	// field is present after an expiration time has been assigned to the execution.
+	ArtifactsPersistenceExpiresAt *time.Time
+
+	// The current status of the pipeline execution's retained artifacts. Use this
+	// value to monitor deletion after calling DeletePipelineExecutionArtifacts. This
+	// field is absent for executions that do not participate in retained-artifact
+	// lifecycle management.
+	ArtifactsPersistenceStatus types.ArtifactsPersistenceStatus
+
 	// The time the pipeline execution completed, in Unix epoch time.
 	EndTime *time.Time
 
@@ -152,6 +167,17 @@ func (v *DescribePipelineExecutionOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribePipelineExecutionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArtifactsPersistenceConfiguration != nil {
+		s.WriteStruct(schemas.DescribePipelineExecutionResponse_artifactsPersistenceConfiguration)
+		v.ArtifactsPersistenceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ArtifactsPersistenceExpiresAt != nil {
+		s.WriteTime(schemas.DescribePipelineExecutionResponse_artifactsPersistenceExpiresAt, *v.ArtifactsPersistenceExpiresAt)
+	}
+	if v.ArtifactsPersistenceStatus != "" {
+		s.WriteString(schemas.DescribePipelineExecutionResponse_artifactsPersistenceStatus, string(v.ArtifactsPersistenceStatus))
+	}
 	if v.ComputeNodeExecutionDetails != nil {
 		serializeComputeNodeExecutionDetailsList(s, schemas.DescribePipelineExecutionResponse_computeNodeExecutionDetails, v.ComputeNodeExecutionDetails)
 	}
@@ -198,6 +224,19 @@ func (v *DescribePipelineExecutionOutput) SerializeMembers(s smithy.ShapeSeriali
 func (v *DescribePipelineExecutionOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribePipelineExecutionResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DescribePipelineExecutionResponse_artifactsPersistenceConfiguration:
+			v.ArtifactsPersistenceConfiguration = &types.ArtifactsPersistenceConfiguration{}
+			return v.ArtifactsPersistenceConfiguration.Deserialize(d)
+		case schemas.DescribePipelineExecutionResponse_artifactsPersistenceExpiresAt:
+			v.ArtifactsPersistenceExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.DescribePipelineExecutionResponse_artifactsPersistenceExpiresAt, v.ArtifactsPersistenceExpiresAt)
+		case schemas.DescribePipelineExecutionResponse_artifactsPersistenceStatus:
+			var ev string
+			if err := d.ReadString(schemas.DescribePipelineExecutionResponse_artifactsPersistenceStatus, &ev); err != nil {
+				return err
+			}
+			v.ArtifactsPersistenceStatus = types.ArtifactsPersistenceStatus(ev)
+			return nil
 		case schemas.DescribePipelineExecutionResponse_computeNodeExecutionDetails:
 			return deserializeComputeNodeExecutionDetailsList(d, schemas.DescribePipelineExecutionResponse_computeNodeExecutionDetails, &v.ComputeNodeExecutionDetails)
 		case schemas.DescribePipelineExecutionResponse_endTime:

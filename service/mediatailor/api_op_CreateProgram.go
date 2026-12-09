@@ -61,6 +61,12 @@ type CreateProgramInput struct {
 	// The name of the LiveSource for this Program.
 	LiveSourceName *string
 
+	// The SCTE-35 marker configuration for the program. To emit program start and end
+	// boundary markers in the output manifests, specify ProgramStartEndMarkers . To
+	// disable markers, omit Scte35Markers or include it without ProgramStartEndMarkers
+	// .
+	Scte35Markers *types.Scte35Markers
+
 	// The tags to assign to the program. Tags are key-value pairs that you can
 	// associate with Amazon resources to help with organization, access control, and
 	// cost tracking. For more information, see [Tagging AWS Elemental MediaTailor Resources].
@@ -101,6 +107,11 @@ func (v *CreateProgramInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ScheduleConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.CreateProgramRequest_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.CreateProgramRequest_SourceLocationName, *v.SourceLocationName)
 	}
@@ -130,6 +141,9 @@ func (v *CreateProgramInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CreateProgramRequest_ScheduleConfiguration:
 			v.ScheduleConfiguration = &types.ScheduleConfiguration{}
 			return v.ScheduleConfiguration.Deserialize(d)
+		case schemas.CreateProgramRequest_Scte35Markers:
+			v.Scte35Markers = &types.Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.CreateProgramRequest_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.CreateProgramRequest_SourceLocationName, v.SourceLocationName)
@@ -174,6 +188,9 @@ type CreateProgramOutput struct {
 
 	// The scheduled start time for this Program.
 	ScheduledStartTime *time.Time
+
+	// The SCTE-35 marker configuration for the program, if configured.
+	Scte35Markers *types.Scte35Markers
 
 	// The name to assign to the source location for this program.
 	SourceLocationName *string
@@ -233,6 +250,11 @@ func (v *CreateProgramOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScheduledStartTime != nil {
 		s.WriteTime(schemas.CreateProgramResponse_ScheduledStartTime, *v.ScheduledStartTime)
 	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.CreateProgramResponse_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.CreateProgramResponse_SourceLocationName, *v.SourceLocationName)
 	}
@@ -274,6 +296,9 @@ func (v *CreateProgramOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CreateProgramResponse_ScheduledStartTime:
 			v.ScheduledStartTime = new(time.Time)
 			return d.ReadTime(schemas.CreateProgramResponse_ScheduledStartTime, v.ScheduledStartTime)
+		case schemas.CreateProgramResponse_Scte35Markers:
+			v.Scte35Markers = &types.Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.CreateProgramResponse_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.CreateProgramResponse_SourceLocationName, v.SourceLocationName)

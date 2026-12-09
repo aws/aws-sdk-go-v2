@@ -1,0 +1,8 @@
+{
+    "id": "b8e9b0e1-374e-438e-bb39-69190ffa5e3e",
+    "type": "feature",
+    "description": "Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message.",
+    "modules": [
+        "service/mailmanager"
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "id": "1cab21a3-f691-4382-82a0-c48d039fb8c3",
+    "type": "documentation",
+    "description": "Update documentation for ELB SslPolicies",
+    "modules": [
+        "service/elasticloadbalancingv2"
+    ]
+}

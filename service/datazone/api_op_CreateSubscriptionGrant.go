@@ -52,6 +52,15 @@ type CreateSubscriptionGrantInput struct {
 	// of the request.
 	ClientToken *string
 
+	// The location in which the subscription grant is fulfilled. If you don't specify
+	// a location, the grant is fulfilled in place, in the same account and Region as
+	// the published resource. If you specify a location, you must provide both the
+	// account ID and the Region.
+	SubscribedLocation *types.SubscribedLocation
+
+	// The principal to which the subscription grant is given.
+	SubscribedPrincipal types.SubscribedPrincipalInput
+
 	// The ID of the subscription target for which the subscription grant is created.
 	SubscriptionTargetIdentifier *string
 
@@ -79,6 +88,14 @@ func (v *CreateSubscriptionGrantInput) SerializeMembers(s smithy.ShapeSerializer
 	}
 	if v.GrantedEntity != nil {
 		serializeGrantedEntityInput(s, schemas.CreateSubscriptionGrantInput_grantedEntity, v.GrantedEntity)
+	}
+	if v.SubscribedLocation != nil {
+		s.WriteStruct(schemas.CreateSubscriptionGrantInput_subscribedLocation)
+		v.SubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubscribedPrincipal != nil {
+		serializeSubscribedPrincipalInput(s, schemas.CreateSubscriptionGrantInput_subscribedPrincipal, v.SubscribedPrincipal)
 	}
 	if v.SubscriptionTargetIdentifier != nil {
 		s.WriteString(schemas.CreateSubscriptionGrantInput_subscriptionTargetIdentifier, *v.SubscriptionTargetIdentifier)
@@ -133,6 +150,12 @@ type CreateSubscriptionGrantOutput struct {
 	// The environment ID for which subscription grant is created.
 	EnvironmentId *string
 
+	// The location in which the subscription grant is fulfilled.
+	SubscribedLocation *types.SubscribedLocation
+
+	// The principal that has the subscription grant.
+	SubscribedPrincipal types.SubscribedPrincipal
+
 	// The identifier of the subscription grant.
 	//
 	// Deprecated: Multiple subscriptions can exist for a single grant
@@ -178,6 +201,14 @@ func (v *CreateSubscriptionGrantOutput) SerializeMembers(s smithy.ShapeSerialize
 	if v.Status != "" {
 		s.WriteString(schemas.CreateSubscriptionGrantOutput_status, string(v.Status))
 	}
+	if v.SubscribedLocation != nil {
+		s.WriteStruct(schemas.CreateSubscriptionGrantOutput_subscribedLocation)
+		v.SubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubscribedPrincipal != nil {
+		serializeSubscribedPrincipal(s, schemas.CreateSubscriptionGrantOutput_subscribedPrincipal, v.SubscribedPrincipal)
+	}
 	if v.SubscriptionId != nil {
 		s.WriteString(schemas.CreateSubscriptionGrantOutput_subscriptionId, *v.SubscriptionId)
 	}
@@ -220,6 +251,11 @@ func (v *CreateSubscriptionGrantOutput) Deserialize(d smithy.ShapeDeserializer) 
 			}
 			v.Status = types.SubscriptionGrantOverallStatus(ev)
 			return nil
+		case schemas.CreateSubscriptionGrantOutput_subscribedLocation:
+			v.SubscribedLocation = &types.SubscribedLocation{}
+			return v.SubscribedLocation.Deserialize(d)
+		case schemas.CreateSubscriptionGrantOutput_subscribedPrincipal:
+			return deserializeSubscribedPrincipal(d, schemas.CreateSubscriptionGrantOutput_subscribedPrincipal, &v.SubscribedPrincipal)
 		case schemas.CreateSubscriptionGrantOutput_subscriptionId:
 			v.SubscriptionId = new(string)
 			return d.ReadString(schemas.CreateSubscriptionGrantOutput_subscriptionId, v.SubscriptionId)

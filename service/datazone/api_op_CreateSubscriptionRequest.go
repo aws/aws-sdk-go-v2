@@ -61,6 +61,11 @@ type CreateSubscriptionRequestInput struct {
 	// of the request.
 	ClientToken *string
 
+	// The default location in which subscription grants for this subscription request
+	// are fulfilled. If you don't specify a location, grants are fulfilled in place,
+	// in the same account and Region as the published resource.
+	DefaultSubscribedLocation *types.SubscribedLocation
+
 	// The metadata form included in the subscription request.
 	MetadataForms []types.FormInput
 
@@ -82,6 +87,11 @@ func (v *CreateSubscriptionRequestInput) SerializeMembers(s smithy.ShapeSerializ
 	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateSubscriptionRequestInput_clientToken, *v.ClientToken)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.CreateSubscriptionRequestInput_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DomainIdentifier != nil {
 		s.WriteString(schemas.CreateSubscriptionRequestInput_domainIdentifier, *v.DomainIdentifier)
@@ -151,6 +161,10 @@ type CreateSubscriptionRequestOutput struct {
 	// The decision comment of the subscription request.
 	DecisionComment *string
 
+	// The default location in which subscription grants for this subscription request
+	// are fulfilled.
+	DefaultSubscribedLocation *types.SubscribedLocation
+
 	// The ID of the existing subscription.
 	ExistingSubscriptionId *string
 
@@ -184,6 +198,11 @@ func (v *CreateSubscriptionRequestOutput) SerializeMembers(s smithy.ShapeSeriali
 	}
 	if v.DecisionComment != nil {
 		s.WriteString(schemas.CreateSubscriptionRequestOutput_decisionComment, *v.DecisionComment)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.CreateSubscriptionRequestOutput_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.CreateSubscriptionRequestOutput_domainId, *v.DomainId)
@@ -231,6 +250,9 @@ func (v *CreateSubscriptionRequestOutput) Deserialize(d smithy.ShapeDeserializer
 		case schemas.CreateSubscriptionRequestOutput_decisionComment:
 			v.DecisionComment = new(string)
 			return d.ReadString(schemas.CreateSubscriptionRequestOutput_decisionComment, v.DecisionComment)
+		case schemas.CreateSubscriptionRequestOutput_defaultSubscribedLocation:
+			v.DefaultSubscribedLocation = &types.SubscribedLocation{}
+			return v.DefaultSubscribedLocation.Deserialize(d)
 		case schemas.CreateSubscriptionRequestOutput_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.CreateSubscriptionRequestOutput_domainId, v.DomainId)

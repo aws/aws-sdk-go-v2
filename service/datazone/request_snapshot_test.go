@@ -1997,6 +1997,15 @@ func TestCheckRequestSnapshot_CreateSubscriptionGrant(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		SubscribedPrincipal: &types.SubscribedPrincipalInputMemberProject{
+			Value: types.SubscribedProjectInput{
+				Identifier: ptr.String("__Identifier__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2095,6 +2104,10 @@ func TestCheckRequestSnapshot_CreateSubscriptionRequest(t *testing.T) {
 					"__Member__",
 				},
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -5237,6 +5250,7 @@ func TestCheckRequestSnapshot_ListSubscriptionGrants(t *testing.T) {
 		OwningIamPrincipalArn: ptr.String("__OwningIamPrincipalArn__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -5275,6 +5289,7 @@ func TestCheckRequestSnapshot_ListSubscriptionRequests(t *testing.T) {
 		ApproverProjectId:     ptr.String("__ApproverProjectId__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -5314,6 +5329,7 @@ func TestCheckRequestSnapshot_ListSubscriptions(t *testing.T) {
 		OwningUserId:                  ptr.String("__OwningUserId__"),
 		OwningGroupId:                 ptr.String("__OwningGroupId__"),
 		ApproverProjectId:             ptr.String("__ApproverProjectId__"),
+		RequesterId:                   ptr.String("__RequesterId__"),
 		SortBy:                        types.SortKey("CREATED_AT"),
 		SortOrder:                     types.SortOrder("ASCENDING"),
 		MaxResults:                    ptr.Int32(1),
@@ -9383,6 +9399,15 @@ func TestUpdateRequestSnapshot_CreateSubscriptionGrant(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		SubscribedPrincipal: &types.SubscribedPrincipalInputMemberProject{
+			Value: types.SubscribedProjectInput{
+				Identifier: ptr.String("__Identifier__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9481,6 +9506,10 @@ func TestUpdateRequestSnapshot_CreateSubscriptionRequest(t *testing.T) {
 					"__Member__",
 				},
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -12623,6 +12652,7 @@ func TestUpdateRequestSnapshot_ListSubscriptionGrants(t *testing.T) {
 		OwningIamPrincipalArn: ptr.String("__OwningIamPrincipalArn__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -12661,6 +12691,7 @@ func TestUpdateRequestSnapshot_ListSubscriptionRequests(t *testing.T) {
 		ApproverProjectId:     ptr.String("__ApproverProjectId__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -12700,6 +12731,7 @@ func TestUpdateRequestSnapshot_ListSubscriptions(t *testing.T) {
 		OwningUserId:                  ptr.String("__OwningUserId__"),
 		OwningGroupId:                 ptr.String("__OwningGroupId__"),
 		ApproverProjectId:             ptr.String("__ApproverProjectId__"),
+		RequesterId:                   ptr.String("__RequesterId__"),
 		SortBy:                        types.SortKey("CREATED_AT"),
 		SortOrder:                     types.SortOrder("ASCENDING"),
 		MaxResults:                    ptr.Int32(1),

@@ -3263,21 +3263,6 @@ func validateTopics(v []types.Topic) error {
 	}
 }
 
-func validateTrackingOptions(v *types.TrackingOptions) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "TrackingOptions"}
-	if v.CustomRedirectDomain == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("CustomRedirectDomain"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
 func validateVdmAttributes(v *types.VdmAttributes) error {
 	if v == nil {
 		return nil
@@ -3377,11 +3362,6 @@ func validateOpCreateConfigurationSetInput(v *CreateConfigurationSetInput) error
 	invalidParams := smithy.InvalidParamsError{Context: "CreateConfigurationSetInput"}
 	if v.ConfigurationSetName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ConfigurationSetName"))
-	}
-	if v.TrackingOptions != nil {
-		if err := validateTrackingOptions(v.TrackingOptions); err != nil {
-			invalidParams.AddNested("TrackingOptions", err.(smithy.InvalidParamsError))
-		}
 	}
 	if v.Tags != nil {
 		if err := validateTagList(v.Tags); err != nil {

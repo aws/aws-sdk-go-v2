@@ -1,0 +1,5 @@
+POST /2018-10-31/layers
+
+Content-Type: application/json
+
+{"Description":"__Description__","LayerName":"__LayerName__","Tags":{"key0":"__Value__"}}

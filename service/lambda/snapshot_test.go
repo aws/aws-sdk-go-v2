@@ -170,6 +170,18 @@ func TestCheckSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteAlias(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAlias(context.Background(), nil, func(o *Options) {
@@ -283,6 +295,18 @@ func TestCheckSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 	_, err := svc.DeleteFunctionUrlConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteFunctionUrlConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteLayer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -511,6 +535,18 @@ func TestCheckSnapshot_GetFunctionUrlConfig(t *testing.T) {
 	_, err := svc.GetFunctionUrlConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetFunctionUrlConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetLayer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1153,6 +1189,18 @@ func TestCheckSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckSnapshot_UpdateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateLayer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateSnapshot_AddLayerVersionPermission(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AddLayerVersionPermission(context.Background(), nil, func(o *Options) {
@@ -1254,6 +1302,18 @@ func TestUpdateSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 	_, err := svc.CreateFunctionUrlConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateFunctionUrlConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateLayer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1374,6 +1434,18 @@ func TestUpdateSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 	_, err := svc.DeleteFunctionUrlConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteFunctionUrlConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteLayer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1602,6 +1674,18 @@ func TestUpdateSnapshot_GetFunctionUrlConfig(t *testing.T) {
 	_, err := svc.GetFunctionUrlConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetFunctionUrlConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetLayer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2238,6 +2322,18 @@ func TestUpdateSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 	_, err := svc.UpdateFunctionUrlConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateFunctionUrlConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateLayer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateLayer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateLayer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

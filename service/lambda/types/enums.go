@@ -650,6 +650,89 @@ func (LastUpdateStatusReasonCode) Values() []LastUpdateStatusReasonCode {
 	}
 }
 
+type LayerLastUpdateStatusReasonCode string
+
+// Enum values for LayerLastUpdateStatusReasonCode
+const (
+	LayerLastUpdateStatusReasonCodeInternalError LayerLastUpdateStatusReasonCode = "InternalError"
+)
+
+// Values returns all known values for LayerLastUpdateStatusReasonCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerLastUpdateStatusReasonCode) Values() []LayerLastUpdateStatusReasonCode {
+	return []LayerLastUpdateStatusReasonCode{
+		"InternalError",
+	}
+}
+
+type LayerState string
+
+// Enum values for LayerState
+const (
+	LayerStateActive   LayerState = "Active"
+	LayerStateDeleting LayerState = "Deleting"
+	LayerStateFailed   LayerState = "Failed"
+	LayerStatePending  LayerState = "Pending"
+)
+
+// Values returns all known values for LayerState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerState) Values() []LayerState {
+	return []LayerState{
+		"Active",
+		"Deleting",
+		"Failed",
+		"Pending",
+	}
+}
+
+type LayerStateFilter string
+
+// Enum values for LayerStateFilter
+const (
+	LayerStateFilterNone     LayerStateFilter = "None"
+	LayerStateFilterActive   LayerStateFilter = "Active"
+	LayerStateFilterDeleting LayerStateFilter = "Deleting"
+	LayerStateFilterFailed   LayerStateFilter = "Failed"
+	LayerStateFilterPending  LayerStateFilter = "Pending"
+)
+
+// Values returns all known values for LayerStateFilter. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerStateFilter) Values() []LayerStateFilter {
+	return []LayerStateFilter{
+		"None",
+		"Active",
+		"Deleting",
+		"Failed",
+		"Pending",
+	}
+}
+
+type LayerStateReasonCode string
+
+// Enum values for LayerStateReasonCode
+const (
+	LayerStateReasonCodeInternalError LayerStateReasonCode = "InternalError"
+)
+
+// Values returns all known values for LayerStateReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerStateReasonCode) Values() []LayerStateReasonCode {
+	return []LayerStateReasonCode{
+		"InternalError",
+	}
+}
+
 type LogFormat string
 
 // Enum values for LogFormat

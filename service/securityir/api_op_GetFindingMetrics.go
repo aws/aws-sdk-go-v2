@@ -10,7 +10,12 @@ import (
 	"time"
 )
 
-// Returns finding-lifecycle metrics for a membership over a date range.
+// Returns finding-lifecycle metrics for a membership over a specified date range.
+// This read-only operation provides aggregate counts that describe how security
+// findings progressed through the finding lifecycle, from ingestion through
+// triage, investigation, and escalation, including false-positive, true-positive,
+// and in-progress counts. The metrics are scoped to a single membership and to a
+// day-aligned UTC date range.
 func (c *Client) GetFindingMetrics(ctx context.Context, params *GetFindingMetricsInput, optFns ...func(*Options)) (*GetFindingMetricsOutput, error) {
 	if params == nil {
 		params = &GetFindingMetricsInput{}
@@ -28,17 +33,20 @@ func (c *Client) GetFindingMetrics(ctx context.Context, params *GetFindingMetric
 
 type GetFindingMetricsInput struct {
 
-	// The end of the day-aligned UTC window, inclusive.
+	// The end of the date range to retrieve metrics for. This value is the end of a
+	// day-aligned UTC window and is inclusive.
 	//
 	// This member is required.
 	EndDate *time.Time
 
-	// The membership ID to retrieve metrics for.
+	// The unique identifier of the membership to retrieve finding-lifecycle metrics
+	// for.
 	//
 	// This member is required.
 	MembershipId *string
 
-	// The start of the day-aligned UTC window, inclusive.
+	// The start of the date range to retrieve metrics for. This value is the
+	// beginning of a day-aligned UTC window and is inclusive.
 	//
 	// This member is required.
 	StartDate *time.Time
@@ -130,6 +138,27 @@ type GetFindingMetricsOutput struct {
 	// This member is required.
 	FindingsTruePositive *int64
 
+	// The number of findings whose triage was in progress during the requested date
+	// range. These are findings that have been triaged but do not yet have a triage
+	// outcome: they have not been sent to investigation, classified as posture, or
+	// closed as a triage false positive. Optional (additive): older producers deployed
+	// before the Clio service change will omit it.
+	FindingsTriagedInProgress *int64
+
+	// The number of findings triaged as posture or low-fidelity during the requested
+	// date range. These are findings that were triaged out as posture/low-fidelity
+	// (triage result "Other") rather than progressing to an investigation. Optional
+	// (additive): older producers deployed before the Clio service change will omit
+	// it.
+	PostureFindings *int64
+
+	// The total number of findings attached to an investigation during the requested
+	// date range, before deduplicating to origin findings. This is the wide end of the
+	// investigation flow; findingsInvestigated is the deduplicated (origin-finding)
+	// subset. Optional (additive): older producers deployed before the Clio service
+	// change will omit it.
+	TotalFindingsInvestigated *int64
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -173,8 +202,17 @@ func (v *GetFindingMetricsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FindingsTriagedFalsePositive != nil {
 		s.WriteInt64(schemas.GetFindingMetricsResponse_findingsTriagedFalsePositive, *v.FindingsTriagedFalsePositive)
 	}
+	if v.FindingsTriagedInProgress != nil {
+		s.WriteInt64(schemas.GetFindingMetricsResponse_findingsTriagedInProgress, *v.FindingsTriagedInProgress)
+	}
 	if v.FindingsTruePositive != nil {
 		s.WriteInt64(schemas.GetFindingMetricsResponse_findingsTruePositive, *v.FindingsTruePositive)
+	}
+	if v.PostureFindings != nil {
+		s.WriteInt64(schemas.GetFindingMetricsResponse_postureFindings, *v.PostureFindings)
+	}
+	if v.TotalFindingsInvestigated != nil {
+		s.WriteInt64(schemas.GetFindingMetricsResponse_totalFindingsInvestigated, *v.TotalFindingsInvestigated)
 	}
 }
 func (v *GetFindingMetricsOutput) Deserialize(d smithy.ShapeDeserializer) error {
@@ -210,9 +248,18 @@ func (v *GetFindingMetricsOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.GetFindingMetricsResponse_findingsTriagedFalsePositive:
 			v.FindingsTriagedFalsePositive = new(int64)
 			return d.ReadInt64(schemas.GetFindingMetricsResponse_findingsTriagedFalsePositive, v.FindingsTriagedFalsePositive)
+		case schemas.GetFindingMetricsResponse_findingsTriagedInProgress:
+			v.FindingsTriagedInProgress = new(int64)
+			return d.ReadInt64(schemas.GetFindingMetricsResponse_findingsTriagedInProgress, v.FindingsTriagedInProgress)
 		case schemas.GetFindingMetricsResponse_findingsTruePositive:
 			v.FindingsTruePositive = new(int64)
 			return d.ReadInt64(schemas.GetFindingMetricsResponse_findingsTruePositive, v.FindingsTruePositive)
+		case schemas.GetFindingMetricsResponse_postureFindings:
+			v.PostureFindings = new(int64)
+			return d.ReadInt64(schemas.GetFindingMetricsResponse_postureFindings, v.PostureFindings)
+		case schemas.GetFindingMetricsResponse_totalFindingsInvestigated:
+			v.TotalFindingsInvestigated = new(int64)
+			return d.ReadInt64(schemas.GetFindingMetricsResponse_totalFindingsInvestigated, v.TotalFindingsInvestigated)
 		}
 		return nil
 	})

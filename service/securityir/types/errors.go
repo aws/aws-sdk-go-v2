@@ -54,6 +54,10 @@ func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Returned when there is a conflict with the current state of the resource.
+//
+// For UpdateResolverType, this error may occur when attempting to change an
+// AWS-supported case to Self-managed, which is not supported.
 type ConflictException struct {
 	Message *string
 
@@ -452,6 +456,10 @@ func (v *ThrottlingException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Returned when the request contains invalid parameters.
+//
+// For UpdateResolverType, this error may occur when attempting an unsupported
+// resolver type transition.
 type ValidationException struct {
 	Message *string
 

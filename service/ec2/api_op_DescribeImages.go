@@ -179,6 +179,10 @@ type DescribeImagesInput struct {
 	//   - owner-id - The Amazon Web Services account ID of the owner. We recommend
 	//   that you use the Owner request parameter instead of this filter.
 	//
+	//   - owner-organization-path - The organization path of the owning account, in
+	//   the format of the aws:PrincipalOrgPaths condition key (for example,
+	//   o-123/r-xxx/ou-def/ou-abc/ ).
+	//
 	//   - platform - The platform. The only supported value is windows .
 	//
 	//   - product-code - The product code.

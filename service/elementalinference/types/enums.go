@@ -48,6 +48,8 @@ type DataSourceSport string
 const (
 	DataSourceSportBasketball       DataSourceSport = "basketball"
 	DataSourceSportAmericanFootball DataSourceSport = "american-football"
+	DataSourceSportIceHockey        DataSourceSport = "ice-hockey"
+	DataSourceSportSoccer           DataSourceSport = "soccer"
 )
 
 // Values returns all known values for DataSourceSport. Note that this can be
@@ -58,6 +60,8 @@ func (DataSourceSport) Values() []DataSourceSport {
 	return []DataSourceSport{
 		"basketball",
 		"american-football",
+		"ice-hockey",
+		"soccer",
 	}
 }
 

@@ -1,0 +1,8 @@
+{
+    "id": "b25a61e4-21cf-49fd-9b78-b7fceb13a437",
+    "type": "feature",
+    "description": "Minor formatting changes, no functional change",
+    "modules": [
+        "service/agentregistry"
+    ]
+}

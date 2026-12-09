@@ -2016,6 +2016,7 @@ type Visibility string
 const (
 	VisibilityPublic  Visibility = "PUBLIC"
 	VisibilityPrivate Visibility = "PRIVATE"
+	VisibilityOrg     Visibility = "ORG"
 )
 
 // Values returns all known values for Visibility. Note that this can be expanded
@@ -2026,6 +2027,7 @@ func (Visibility) Values() []Visibility {
 	return []Visibility{
 		"PUBLIC",
 		"PRIVATE",
+		"ORG",
 	}
 }
 

@@ -1257,7 +1257,7 @@ var ejQBO,
 	exAOW,
 	eOBpE, eukTm,
 	ekKj0, eTqdy, es8Im, eIhjj, eNdxN, enM5S, eQbxg, e68mJ, eMj9U, eUGqs, ePWKQ, enDmM, e4uqC,
-	eOIYS, equqL, eodG8, eobN5, ed5Hs, epFSs, exsCO, eeZ6c, e6d8j, eWekG, et3ow, eFK9j, e5yKT, eahJn, eScm1,
+	eOIYS, equqL, eodG8, eobN5, ed5Hs, epFSs, exsCO, eeZ6c, e6d8j, eWekG, et3ow, eFK9j, e5yKT, eahJn, eScm1, eWIWG,
 	emQ1b,
 	eIBhK,
 	ebkhS,
@@ -7703,7 +7703,7 @@ var mCWsc = l(&sPfU9, &svWeN)
 var mEE0z = l(&sn7C8)
 var mOBpE = l(&sukTm)
 var mkKj0 = lh(&hkKj0, &sTqdy, &ss8Im, &sIhjj, &sNdxN, &snM5S, &sQbxg, &s68mJ, &sMj9U, &sUGqs, &sPWKQ, &snDmM, &s4uqC)
-var mOIYS = lh(&hOIYS, &squqL, &sodG8, &sobN5, &sd5Hs, &spFSs, &sxsCO, &seZ6c, &s6d8j, &sWekG, &st3ow, &sFK9j, &s5yKT, &sahJn, &sScm1)
+var mOIYS = lh(&hOIYS, &squqL, &sodG8, &sobN5, &sd5Hs, &spFSs, &sxsCO, &seZ6c, &s6d8j, &sWekG, &st3ow, &sFK9j, &s5yKT, &sahJn, &sScm1, &sWIWG)
 var mH0lp = l(&sO50q, &sqa8G, &s3r5j, &saQqt, &sX71e, &sqLPS)
 var mgriZ = l(&s7Iiu, &sGO2z, &suJQQ)
 var mJoHT = l(&spF5Q)
@@ -9205,9 +9205,9 @@ var hkKj0 = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	3, 0, 0, 0, 1, 0, 0, 0, 5, 0, 10, 4, 0, 0, 6, 7, 0, 0, 0, 2, 0, 0, 12, 9,
 	0, 0, 0, 11, 0, 0, 8, 0,
 }}
-var hOIYS = smithy.MemberHash{Seed: 12, Slots: []uint16{
-	0, 4, 5, 0, 14, 0, 2, 0, 13, 3, 0, 0, 0, 0, 8, 11, 0, 0, 7, 0, 0, 6, 0, 1,
-	9, 0, 0, 0, 12, 10, 0, 0,
+var hOIYS = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	0, 0, 0, 3, 10, 6, 12, 0, 11, 0, 7, 15, 0, 0, 5, 0, 4, 13, 2, 0, 0, 8, 0, 0,
+	0, 9, 0, 0, 1, 0, 0, 14,
 }}
 var hgS1u = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 2, 0, 0, 4, 6, 0, 10, 0, 13, 0, 8, 0, 11, 0, 1, 7, 5, 0, 0, 0, 0, 9,
@@ -12819,6 +12819,7 @@ var sFK9j = f("ENHANCED_CONTACT_MONITORING", &pUnit, nil, nil, kT, &eFK9j)
 var s5yKT = f("ENHANCED_CHAT_MONITORING", &pUnit, nil, nil, kT, &e5yKT)
 var sahJn = f("MULTI_PARTY_CHAT_CONFERENCE", &pUnit, nil, nil, kT, &eahJn)
 var sScm1 = f("MESSAGE_STREAMING", &pUnit, nil, nil, kT, &eScm1)
+var sWIWG = f("LIVE_SCREEN_MONITORING", &pUnit, nil, nil, kT, &eWIWG)
 var smQ1b = s(&imQ1b, nil, nil, ks, &emQ1b)
 var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
 var sbkhS = s(&ibkhS, nil, nil, ks, &ebkhS)
@@ -23283,6 +23284,7 @@ var InstanceAttributeType_ENHANCED_CONTACT_MONITORING = &sFK9j
 var InstanceAttributeType_ENHANCED_CHAT_MONITORING = &s5yKT
 var InstanceAttributeType_MULTI_PARTY_CHAT_CONFERENCE = &sahJn
 var InstanceAttributeType_MESSAGE_STREAMING = &sScm1
+var InstanceAttributeType_LIVE_SCREEN_MONITORING = &sWIWG
 
 var _InstanceAttributeValue = &smQ1b
 

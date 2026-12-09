@@ -1040,6 +1040,23 @@ func TestCheckResponseSnapshot_GetArchiveMessage(t *testing.T) {
 				"__Member__",
 			},
 		},
+		Thread: &types.ArchiveMessageThread{
+			Status: types.ArchiveThreadStatus("COMPLETE"),
+			Messages: []types.ArchiveThreadMessage{
+				{
+					ArchivedMessageId:       ptr.String("__ArchivedMessageId__"),
+					ParentArchivedMessageId: ptr.String("__ParentArchivedMessageId__"),
+					ReceivedTimestamp:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LinkState:               types.ArchiveThreadLinkState("ROOT"),
+				},
+				{
+					ArchivedMessageId:       ptr.String("__ArchivedMessageId__"),
+					ParentArchivedMessageId: ptr.String("__ParentArchivedMessageId__"),
+					ReceivedTimestamp:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LinkState:               types.ArchiveThreadLinkState("ROOT"),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetArchiveMessage.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1190,7 +1207,15 @@ func TestCheckResponseSnapshot_GetArchiveSearchResults(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
-				InReplyTo:       ptr.String("__InReplyTo__"),
+				InReplyTo: ptr.String("__InReplyTo__"),
+				ReplyTo: []string{
+					"__Member__",
+					"__Member__",
+				},
+				References: []string{
+					"__Member__",
+					"__Member__",
+				},
 				XMailer:         ptr.String("__XMailer__"),
 				XOriginalMailer: ptr.String("__XOriginalMailer__"),
 				XPriority:       ptr.String("__XPriority__"),
@@ -1221,7 +1246,15 @@ func TestCheckResponseSnapshot_GetArchiveSearchResults(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
-				InReplyTo:       ptr.String("__InReplyTo__"),
+				InReplyTo: ptr.String("__InReplyTo__"),
+				ReplyTo: []string{
+					"__Member__",
+					"__Member__",
+				},
+				References: []string{
+					"__Member__",
+					"__Member__",
+				},
 				XMailer:         ptr.String("__XMailer__"),
 				XOriginalMailer: ptr.String("__XOriginalMailer__"),
 				XPriority:       ptr.String("__XPriority__"),
@@ -1896,6 +1929,8 @@ func TestCheckResponseSnapshot_ListIngressPoints(t *testing.T) {
 				Status:           types.IngressPointStatus("PROVISIONING"),
 				Type:             types.IngressPointType("OPEN"),
 				ARecord:          ptr.String("__ARecord__"),
+				RuleSetId:        ptr.String("__RuleSetId__"),
+				TrafficPolicyId:  ptr.String("__TrafficPolicyId__"),
 			},
 			{
 				IngressPointName: ptr.String("__IngressPointName__"),
@@ -1903,6 +1938,8 @@ func TestCheckResponseSnapshot_ListIngressPoints(t *testing.T) {
 				Status:           types.IngressPointStatus("PROVISIONING"),
 				Type:             types.IngressPointType("OPEN"),
 				ARecord:          ptr.String("__ARecord__"),
+				RuleSetId:        ptr.String("__RuleSetId__"),
+				TrafficPolicyId:  ptr.String("__TrafficPolicyId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2026,6 +2063,9 @@ func TestCheckResponseSnapshot_ListRuleSets(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListRuleSets(context.Background(), &ListRuleSetsInput{
+		Filter: map[string]string{
+			"key0": "__Value__",
+		},
 		NextToken: ptr.String("__NextToken__"),
 		PageSize:  ptr.Int32(1),
 	})
@@ -2909,6 +2949,7 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 	want := &types.ValidationException{
 		Message: ptr.String("__Message__"),
+		Reason:  types.ValidationExceptionReason("SECRET_NOT_FOUND"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("ValidationException.error")
 	if errors.Is(err, fs.ErrNotExist) {

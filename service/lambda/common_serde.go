@@ -297,6 +297,14 @@ func serializeLayersReferenceList(s smithy.ShapeSerializer, schema *smithy.Schem
 	s.CloseList()
 }
 
+func serializeLayerStateFilters(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.LayerStateFilter) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeLayerVersionsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.LayerVersionsListItem) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1096,6 +1104,27 @@ func deserializeLayersReferenceList(d smithy.ShapeDeserializer, s *smithy.Schema
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeLayerStateFilters(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.LayerStateFilter) error {
+	*v = make([]types.LayerStateFilter, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.LayerStateFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.LayerStateFilter(vv))
 		return nil
 	})
 }

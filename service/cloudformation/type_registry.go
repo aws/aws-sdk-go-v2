@@ -127,5 +127,13 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.TypeNotFoundException,
 			New:    func() any { return &types.TypeNotFoundException{} },
 		},
+		"com.amazonaws.cloudformation#TypePolicyNotFoundException": {
+			Schema: schemas.TypePolicyNotFoundException,
+			New:    func() any { return &types.TypePolicyNotFoundException{} },
+		},
+		"com.amazonaws.cloudformation#ValidationException": {
+			Schema: schemas.ValidationException,
+			New:    func() any { return &types.ValidationException{} },
+		},
 	},
 }

@@ -64,6 +64,11 @@ type ListSubscriptionRequestsInput struct {
 	// The ID of the owning user.
 	OwningUserId *string
 
+	// The identifier of the user who submitted the originating subscription request.
+	// Use this parameter to list subscription requests that the caller submitted,
+	// either for themselves or on behalf of a group.
+	RequesterId *string
+
 	// Specifies the way to sort the results of this action.
 	//
 	// Deprecated: Results are always sorted by updatedAt
@@ -114,6 +119,9 @@ func (v *ListSubscriptionRequestsInput) SerializeMembers(s smithy.ShapeSerialize
 	}
 	if v.OwningUserId != nil {
 		s.WriteString(schemas.ListSubscriptionRequestsInput_owningUserId, *v.OwningUserId)
+	}
+	if v.RequesterId != nil {
+		s.WriteString(schemas.ListSubscriptionRequestsInput_requesterId, *v.RequesterId)
 	}
 	if v.SortBy != "" {
 		s.WriteString(schemas.ListSubscriptionRequestsInput_sortBy, string(v.SortBy))

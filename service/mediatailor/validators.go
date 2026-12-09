@@ -1193,6 +1193,11 @@ func validateAlternateMedia(v *types.AlternateMedia) error {
 			invalidParams.AddNested("AdBreaks", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.Scte35Markers != nil {
+		if err := validateScte35Markers(v.Scte35Markers); err != nil {
+			invalidParams.AddNested("Scte35Markers", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1515,6 +1520,24 @@ func validatePrefetchRetrieval(v *types.PrefetchRetrieval) error {
 	}
 }
 
+func validateProgramStartEndMarkers(v *types.ProgramStartEndMarkers) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ProgramStartEndMarkers"}
+	if v.SegmentationUpidType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SegmentationUpidType"))
+	}
+	if v.SegmentationUpid == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SegmentationUpid"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRecurringConsumption(v *types.RecurringConsumption) error {
 	if v == nil {
 		return nil
@@ -1602,6 +1625,23 @@ func validateScheduleConfiguration(v *types.ScheduleConfiguration) error {
 	} else if v.Transition != nil {
 		if err := validateTransition(v.Transition); err != nil {
 			invalidParams.AddNested("Transition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScte35Markers(v *types.Scte35Markers) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Scte35Markers"}
+	if v.ProgramStartEndMarkers != nil {
+		if err := validateProgramStartEndMarkers(v.ProgramStartEndMarkers); err != nil {
+			invalidParams.AddNested("ProgramStartEndMarkers", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1868,6 +1908,11 @@ func validateOpCreateProgramInput(v *CreateProgramInput) error {
 	if v.AudienceMedia != nil {
 		if err := validate__listOfAudienceMedia(v.AudienceMedia); err != nil {
 			invalidParams.AddNested("AudienceMedia", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Scte35Markers != nil {
+		if err := validateScte35Markers(v.Scte35Markers); err != nil {
+			invalidParams.AddNested("Scte35Markers", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2549,6 +2594,11 @@ func validateOpUpdateProgramInput(v *UpdateProgramInput) error {
 	if v.AudienceMedia != nil {
 		if err := validate__listOfAudienceMedia(v.AudienceMedia); err != nil {
 			invalidParams.AddNested("AudienceMedia", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Scte35Markers != nil {
+		if err := validateScte35Markers(v.Scte35Markers); err != nil {
+			invalidParams.AddNested("Scte35Markers", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

@@ -107,6 +107,9 @@ type DescribeProgramOutput struct {
 	// 2021-03-27T17:48:16.751Z represents March 27, 2021 at 17:48:16.751 UTC.
 	ScheduledStartTime *time.Time
 
+	// The SCTE-35 marker configuration for the program, if configured.
+	Scte35Markers *types.Scte35Markers
+
 	// The source location name.
 	SourceLocationName *string
 
@@ -165,6 +168,11 @@ func (v *DescribeProgramOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScheduledStartTime != nil {
 		s.WriteTime(schemas.DescribeProgramResponse_ScheduledStartTime, *v.ScheduledStartTime)
 	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.DescribeProgramResponse_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.DescribeProgramResponse_SourceLocationName, *v.SourceLocationName)
 	}
@@ -206,6 +214,9 @@ func (v *DescribeProgramOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DescribeProgramResponse_ScheduledStartTime:
 			v.ScheduledStartTime = new(time.Time)
 			return d.ReadTime(schemas.DescribeProgramResponse_ScheduledStartTime, v.ScheduledStartTime)
+		case schemas.DescribeProgramResponse_Scte35Markers:
+			v.Scte35Markers = &types.Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.DescribeProgramResponse_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.DescribeProgramResponse_SourceLocationName, v.SourceLocationName)

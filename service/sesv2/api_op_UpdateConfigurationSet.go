@@ -41,6 +41,14 @@ type UpdateConfigurationSetInput struct {
 	// with the configuration set.
 	MessageSecurityOptions *types.MessageSecurityOptions
 
+	// The tracking options to update for the configuration set. Use the
+	// MessageThreading member to change the message threading options. You can specify
+	// only the message threading members that you want to change. Amazon SES API v2
+	// does not change the members that you omit.
+	//
+	// To change the custom tracking domain, use PutConfigurationSetTrackingOptions .
+	TrackingOptions *types.TrackingOptions
+
 	noSmithyDocumentSerde
 }
 
@@ -57,6 +65,11 @@ func (v *UpdateConfigurationSetInput) SerializeMembers(s smithy.ShapeSerializer)
 	if v.MessageSecurityOptions != nil {
 		s.WriteStruct(schemas.UpdateConfigurationSetRequest_MessageSecurityOptions)
 		v.MessageSecurityOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrackingOptions != nil {
+		s.WriteStruct(schemas.UpdateConfigurationSetRequest_TrackingOptions)
+		v.TrackingOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
 }

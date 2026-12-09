@@ -381,6 +381,7 @@ var eyotp,
 	e1cPY,
 	eSr5r, ewN91,
 	eW9fp, e8SED, ehXrw, eOXkV, ejq4B,
+	ehiNq,
 	eSe1n, eZqnx, euYfv,
 	ePuTb,
 	e9hy2,
@@ -402,6 +403,7 @@ var eyotp,
 	e5EzC, ejOp7,
 	eksil,
 	eytnY,
+	ez0S8, emFtp, eG4dC, eTWnN, eoldy,
 	e2AH4, eDcgY, eC0rR, ezruW, e9OuS, eKKlO, eZZrd, ewqgD, eXAEs, eJc4w, eGs2y,
 	eDDfb, efgSB, eTKAp,
 	epFXq, eC4Pc, e4o21, eLOOO,
@@ -452,6 +454,8 @@ var eyotp,
 	eamja,
 	emwTD, evSiM,
 	ekVD4, eWLrX,
+	e1CZu,
+	eyKlU,
 	eO798,
 	enepE,
 	eSwab, eXKD9,
@@ -536,7 +540,7 @@ var eyotp,
 	euuIY, ea7AE,
 	e6n5I, e9Kqn,
 	eY55n, ep3RC, eiQ6N,
-	eP3pN, ePbH4, eb05i,
+	eP3pN, ePbH4, eb05i, eIBRG,
 	e23Dh,
 	eYKEo,
 	eHIkJ,
@@ -767,7 +771,7 @@ var eyotp,
 	eR4oi,
 	ejX4F, emBM9, ewtX4, eQd4g,
 	e6oxy,
-	eyLcO, eZywA, e47lJ,
+	eyLcO, eZywA, e47lJ, eCagn,
 	eDaUZ,
 	e4U01, eFQBD, e79mo, ecEVi, ebgQr, eiw0S,
 	euFzv, ecrI9, eBG3N, ebVeI,
@@ -1123,6 +1127,7 @@ var iblMi = n("MailFromAttributes")
 var i1cPY = n("MailFromDomainName")
 var iSr5r = n("MailFromDomainNotVerifiedException")
 var iW9fp = n("MailFromDomainStatus")
+var ihiNq = n("MailManagerRuleSetArn")
 var iSe1n = n("MailType")
 var iPuTb = n("Max24HourSend")
 var i9hy2 = n("MaxDeliverySeconds")
@@ -1144,6 +1149,7 @@ var i47JD = n("MessageTag")
 var i5EzC = n("MessageTagList")
 var iksil = n("MessageTagName")
 var iytnY = n("MessageTagValue")
+var iz0S8 = n("MessageThreading")
 var i2AH4 = n("Metric")
 var iDDfb = n("MetricAggregation")
 var ipFXq = n("MetricDataError")
@@ -1194,6 +1200,8 @@ var iDPiO = n("Regions")
 var iamja = n("RenderedEmailTemplate")
 var imwTD = n("ReplacementEmailContent")
 var ikVD4 = n("ReplacementTemplate")
+var i1CZu = n("ReplyToDisplayName")
+var iyKlU = n("ReplyToLocalPartPrefix")
 var iO798 = n("ReportId")
 var inepE = n("ReportName")
 var iSwab = n("ReputationEntitiesList")
@@ -2063,6 +2071,7 @@ var mNsuj = l(&s5GN0)
 var m81oI = l(&skNLH)
 var m47JD = l(&sctzu, &sCtE3)
 var m5EzC = l(&sjOp7)
+var mz0S8 = l(&smFtp, &sG4dC, &sTWnN, &soldy)
 var m2AH4 = lh(&h2AH4, &sDcgY, &sC0rR, &szruW, &s9OuS, &sKKlO, &sZZrd, &swqgD, &sXAEs, &sJc4w, &sGs2y)
 var mDDfb = l(&sfgSB, &sTKAp)
 var mpFXq = l(&sC4Pc, &s4o21, &sLOOO)
@@ -2157,7 +2166,7 @@ var m68u1 = l(&s0FvH, &sscJw)
 var muuIY = l(&sa7AE)
 var m6n5I = l(&s9Kqn)
 var mY55n = l(&sp3RC, &siQ6N)
-var mP3pN = l(&sPbH4, &sb05i)
+var mP3pN = l(&sPbH4, &sb05i, &sIBRG)
 var mruRl = l(&sggKv, &sibrx, &sALMT)
 var mRwOo = l(&si0Gg, &sJMIP)
 var mUdx2 = lh(&hUdx2, &syOIa, &saYEx, &shqWE, &sH6hU, &st4p5, &sF43s, &s11ID, &sExNy, &saGIb, &stj9Q)
@@ -2330,7 +2339,7 @@ var mhDyk = l(&sJc3t, &sCCWD)
 var mLlui = l(&sYWzo)
 var mHL0K = l(&stqNI, &sK3Vp)
 var mjX4F = l(&smBM9, &swtX4, &sQd4g)
-var myLcO = l(&sZywA, &s47lJ)
+var myLcO = l(&sZywA, &s47lJ, &sCagn)
 var m4U01 = l(&sFQBD, &s79mo, &scEVi, &sbgQr, &siw0S)
 var muFzv = l(&scrI9, &sBG3N, &sbVeI)
 var maWa8 = l(&ss7Ey, &sQGKX, &s3Ibt, &s75Ki, &sbSOQ, &sazam)
@@ -3146,6 +3155,7 @@ var s8SED = f("PENDING", &pUnit, nil, nil, kT, &e8SED)
 var shXrw = f("SUCCESS", &pUnit, nil, nil, kT, &ehXrw)
 var sOXkV = f("FAILED", &pUnit, nil, nil, kT, &eOXkV)
 var sjq4B = f("TEMPORARY_FAILURE", &pUnit, nil, nil, kT, &ejq4B)
+var shiNq = s(&ihiNq, nil, nil, ks, &ehiNq)
 var sSe1n = s(&iSe1n, &mSe1n, nil, ke, &eSe1n)
 var sZqnx = f("MARKETING", &pUnit, nil, nil, kT, &eZqnx)
 var suYfv = f("TRANSACTIONAL", &pUnit, nil, nil, kT, &euYfv)
@@ -3193,6 +3203,11 @@ var s5EzC = s(&i5EzC, &m5EzC, nil, kL, &e5EzC)
 var sjOp7 = f("member", &i47JD, &m47JD, nil, kT, &ejOp7)
 var sksil = s(&iksil, nil, nil, ks, &eksil)
 var sytnY = s(&iytnY, nil, nil, ks, &eytnY)
+var sz0S8 = s(&iz0S8, &mz0S8, nil, kT, &ez0S8)
+var smFtp = f("Status", &iceOA, &mceOA, nil, ke, &emFtp)
+var sG4dC = f("ReplyToLocalPartPrefix", &iyKlU, nil, nil, ks, &eG4dC)
+var sTWnN = f("ReplyToDisplayName", &i1CZu, nil, nil, ks, &eTWnN)
+var soldy = f("ReplyRuleSetArn", &ihiNq, nil, nil, ks, &eoldy)
 var s2AH4 = s(&i2AH4, &m2AH4, nil, ke, &e2AH4)
 var sDcgY = f("SEND", &pUnit, nil, nil, kT, &eDcgY)
 var sC0rR = f("COMPLAINT", &pUnit, nil, nil, kT, &eC0rR)
@@ -3325,6 +3340,8 @@ var smwTD = s(&imwTD, &mmwTD, nil, kT, &emwTD)
 var svSiM = f("ReplacementTemplate", &ikVD4, &mkVD4, nil, kT, &evSiM)
 var skVD4 = s(&ikVD4, &mkVD4, nil, kT, &ekVD4)
 var sWLrX = f("ReplacementTemplateData", &isIs8, nil, nil, ks, &eWLrX)
+var s1CZu = s(&i1CZu, nil, nil, ks, &e1CZu)
+var syKlU = s(&iyKlU, nil, nil, ks, &eyKlU)
 var sO798 = s(&iO798, nil, nil, ks, &eO798)
 var snepE = s(&inepE, nil, nil, ks, &enepE)
 var sSwab = s(&iSwab, &mSwab, nil, kL, &eSwab)
@@ -3554,6 +3571,7 @@ var siQ6N = f("ClickTrackingEnabled", &iceOA, &mceOA, nil, ke, &eiQ6N)
 var sP3pN = s(&iP3pN, &mP3pN, nil, kT, &eP3pN)
 var sPbH4 = f("CustomRedirectDomain", &inbNo, nil, nil, ks, &ePbH4)
 var sb05i = f("HttpsPolicy", &iicqB, &micqB, nil, ke, &eb05i)
+var sIBRG = f("MessageThreading", &iz0S8, &mz0S8, nil, kT, &eIBRG)
 var s23Dh = s(&i23Dh, nil, nil, kz, &e23Dh)
 var sYKEo = s(&iYKEo, nil, &t120, ks, &eYKEo)
 var sHIkJ = s(&iHIkJ, nil, nil, kz, &eHIkJ)
@@ -4259,6 +4277,7 @@ var s6oxy = s(&i6oxy, nil, nil, kT, &e6oxy)
 var syLcO = s(&iyLcO, &myLcO, nil, kT, &eyLcO)
 var sZywA = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eZywA)
 var s47lJ = f("MessageSecurityOptions", &i81oI, &m81oI, nil, kT, &e47lJ)
+var sCagn = f("TrackingOptions", &iP3pN, &mP3pN, nil, kT, &eCagn)
 var sDaUZ = s(&iDaUZ, nil, nil, kT, &eDaUZ)
 var s4U01 = s(&i4U01, &m4U01, nil, kT, &e4U01)
 var sFQBD = f("ContactListName", &in9sy, nil, &t125, ks, &eFQBD)
@@ -5388,6 +5407,8 @@ var MailFromDomainStatus_SUCCESS = &shXrw
 var MailFromDomainStatus_FAILED = &sOXkV
 var MailFromDomainStatus_TEMPORARY_FAILURE = &sjq4B
 
+var _MailManagerRuleSetArn = &shiNq
+
 var MailType = &sSe1n
 var MailType_MARKETING = &sZqnx
 var MailType_TRANSACTIONAL = &suYfv
@@ -5455,6 +5476,12 @@ var _MessageTagList_member = &sjOp7
 var _MessageTagName = &sksil
 
 var _MessageTagValue = &sytnY
+
+var MessageThreading = &sz0S8
+var MessageThreading_Status = &smFtp
+var MessageThreading_ReplyToLocalPartPrefix = &sG4dC
+var MessageThreading_ReplyToDisplayName = &sTWnN
+var MessageThreading_ReplyRuleSetArn = &soldy
 
 var Metric = &s2AH4
 var Metric_SEND = &sDcgY
@@ -5637,6 +5664,10 @@ var ReplacementEmailContent_ReplacementTemplate = &svSiM
 
 var ReplacementTemplate = &skVD4
 var ReplacementTemplate_ReplacementTemplateData = &sWLrX
+
+var _ReplyToDisplayName = &s1CZu
+
+var _ReplyToLocalPartPrefix = &syKlU
 
 var _ReportId = &sO798
 
@@ -5951,6 +5982,7 @@ var TrackingConfigurationOverrides_ClickTrackingEnabled = &siQ6N
 var TrackingOptions = &sP3pN
 var TrackingOptions_CustomRedirectDomain = &sPbH4
 var TrackingOptions_HttpsPolicy = &sb05i
+var TrackingOptions_MessageThreading = &sIBRG
 
 var _UnsubscribeAll = &s23Dh
 
@@ -6887,6 +6919,7 @@ var UpdateConfigurationSetEventDestinationResponse = &s6oxy
 var UpdateConfigurationSetRequest = &syLcO
 var UpdateConfigurationSetRequest_ConfigurationSetName = &sZywA
 var UpdateConfigurationSetRequest_MessageSecurityOptions = &s47lJ
+var UpdateConfigurationSetRequest_TrackingOptions = &sCagn
 
 var UpdateConfigurationSetResponse = &sDaUZ
 

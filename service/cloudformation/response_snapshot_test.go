@@ -947,6 +947,28 @@ func TestCheckResponseSnapshot_DeleteStackSet(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteTypePolicy(t *testing.T) {
+	want := &DeleteTypePolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteTypePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteTypePolicy(context.Background(), &DeleteTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteTypePolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeregisterType(t *testing.T) {
 	want := &DeregisterTypeOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeregisterType.response")
@@ -3002,6 +3024,33 @@ func TestCheckResponseSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetTypePolicy(t *testing.T) {
+	want := &GetTypePolicyOutput{
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+		OrganizationId: ptr.String("__OrganizationId__"),
+		OwnerAccountId: ptr.String("__OwnerAccountId__"),
+		UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetTypePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetTypePolicy(context.Background(), &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetTypePolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ImportStacksToStackSet(t *testing.T) {
 	want := &ImportStacksToStackSetOutput{
 		OperationId: ptr.String("__OperationId__"),
@@ -4327,6 +4376,29 @@ func TestCheckResponseSnapshot_PublishType(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PublishType.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutTypePolicy(t *testing.T) {
+	want := &PutTypePolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutTypePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutTypePolicy(context.Background(), &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutTypePolicy.response", err)
 	}
 }
 
@@ -6508,5 +6580,62 @@ func TestCheckResponseSnapshot_Error_TypeNotFoundException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "TypeNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_TypePolicyNotFoundException(t *testing.T) {
+	want := &types.TypePolicyNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("TypePolicyNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetTypePolicy(context.Background(), &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.TypePolicyNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.TypePolicyNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "TypePolicyNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ValidationException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.PutTypePolicy(context.Background(), &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ValidationException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ValidationException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ValidationException.error", err)
 	}
 }

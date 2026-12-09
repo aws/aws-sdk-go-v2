@@ -647,6 +647,10 @@ type AlternateMedia struct {
 	// milliseconds.
 	ScheduledStartTimeMillis *int64
 
+	// The SCTE-35 marker configuration for this alternate media item. Configured
+	// independently of the parent program's markers.
+	Scte35Markers *Scte35Markers
+
 	// The name of the source location for alternateMedia.
 	SourceLocationName *string
 
@@ -680,6 +684,11 @@ func (v *AlternateMedia) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScheduledStartTimeMillis != nil {
 		s.WriteInt64(schemas.AlternateMedia_ScheduledStartTimeMillis, *v.ScheduledStartTimeMillis)
 	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.AlternateMedia_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.AlternateMedia_SourceLocationName, *v.SourceLocationName)
 	}
@@ -704,6 +713,9 @@ func (v *AlternateMedia) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AlternateMedia_ScheduledStartTimeMillis:
 			v.ScheduledStartTimeMillis = new(int64)
 			return d.ReadInt64(schemas.AlternateMedia_ScheduledStartTimeMillis, v.ScheduledStartTimeMillis)
+		case schemas.AlternateMedia_Scte35Markers:
+			v.Scte35Markers = &Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.AlternateMedia_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.AlternateMedia_SourceLocationName, v.SourceLocationName)
@@ -3739,6 +3751,57 @@ func (v *PreRollVastResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Configuration for SCTE-35 segmentation descriptors with a segmentation_type_id
+// of 0x10 (program start) and 0x11 (program end). Both SegmentationUpidType and
+// SegmentationUpid are required.
+type ProgramStartEndMarkers struct {
+
+	// The Unique Program Identifier (UPID) value in the SCTE-35 segmentation
+	// descriptor. The format depends on SegmentationUpidType . The value can be up to
+	// 255 bytes and can contain only printable ASCII characters. If
+	// SegmentationUpidType is 0, specify an empty string.
+	//
+	// This member is required.
+	SegmentationUpid *string
+
+	// An integer from 0 to 17 that identifies the format of the Unique Program
+	// Identifier (UPID), as defined in Table 20 of the SCTE-35 specification. If you
+	// specify 0 (not used), SegmentationUpid must be an empty string.
+	//
+	// This member is required.
+	SegmentationUpidType *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProgramStartEndMarkers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProgramStartEndMarkers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProgramStartEndMarkers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SegmentationUpid != nil {
+		s.WriteString(schemas.ProgramStartEndMarkers_SegmentationUpid, *v.SegmentationUpid)
+	}
+	if v.SegmentationUpidType != nil {
+		s.WriteInt32(schemas.ProgramStartEndMarkers_SegmentationUpidType, *v.SegmentationUpidType)
+	}
+}
+func (v *ProgramStartEndMarkers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProgramStartEndMarkers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProgramStartEndMarkers_SegmentationUpid:
+			v.SegmentationUpid = new(string)
+			return d.ReadString(schemas.ProgramStartEndMarkers_SegmentationUpid, v.SegmentationUpid)
+		case schemas.ProgramStartEndMarkers_SegmentationUpidType:
+			v.SegmentationUpidType = new(int32)
+			return d.ReadInt32(schemas.ProgramStartEndMarkers_SegmentationUpidType, v.SegmentationUpidType)
+		}
+		return nil
+	})
+}
+
 // The settings that determine how and when MediaTailor places prefetched ads into
 // upcoming ad breaks for recurring prefetch scedules.
 type RecurringConsumption struct {
@@ -4237,6 +4300,10 @@ type ScheduleEntry struct {
 	// The type of schedule entry.
 	ScheduleEntryType ScheduleEntryType
 
+	// The SCTE-35 marker configuration for the program in this schedule entry, if
+	// configured.
+	Scte35Markers *Scte35Markers
+
 	// The name of the VOD source.
 	VodSourceName *string
 
@@ -4277,6 +4344,11 @@ func (v *ScheduleEntry) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScheduleEntryType != "" {
 		s.WriteString(schemas.ScheduleEntry_ScheduleEntryType, string(v.ScheduleEntryType))
 	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.ScheduleEntry_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.ScheduleEntry_SourceLocationName, *v.SourceLocationName)
 	}
@@ -4316,12 +4388,52 @@ func (v *ScheduleEntry) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ScheduleEntryType = ScheduleEntryType(ev)
 			return nil
+		case schemas.ScheduleEntry_Scte35Markers:
+			v.Scte35Markers = &Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.ScheduleEntry_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.ScheduleEntry_SourceLocationName, v.SourceLocationName)
 		case schemas.ScheduleEntry_VodSourceName:
 			v.VodSourceName = new(string)
 			return d.ReadString(schemas.ScheduleEntry_VodSourceName, v.VodSourceName)
+		}
+		return nil
+	})
+}
+
+// Container for SCTE-35 marker configuration on a program or alternate media
+// item. Markers are emitted only when ProgramStartEndMarkers is specified.
+type Scte35Markers struct {
+
+	// The configuration for program start and end boundary markers. When specified,
+	// Channel Assembly emits SCTE-35 segmentation descriptors with a
+	// segmentation_type_id of 0x10 (program start) and 0x11 (program end) at the
+	// content boundaries.
+	ProgramStartEndMarkers *ProgramStartEndMarkers
+
+	noSmithyDocumentSerde
+}
+
+func (v *Scte35Markers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Scte35Markers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Scte35Markers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProgramStartEndMarkers != nil {
+		s.WriteStruct(schemas.Scte35Markers_ProgramStartEndMarkers)
+		v.ProgramStartEndMarkers.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Scte35Markers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Scte35Markers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Scte35Markers_ProgramStartEndMarkers:
+			v.ProgramStartEndMarkers = &ProgramStartEndMarkers{}
+			return v.ProgramStartEndMarkers.Deserialize(d)
 		}
 		return nil
 	})

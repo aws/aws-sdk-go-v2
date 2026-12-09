@@ -24844,6 +24844,14 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 						},
 					},
 				},
+				OwnerOrganizationPaths: []types.OwnerOrganizationPath{
+					{
+						Path: ptr.String("__Path__"),
+					},
+					{
+						Path: ptr.String("__Path__"),
+					},
+				},
 				ImageId:       ptr.String("__ImageId__"),
 				ImageLocation: ptr.String("__ImageLocation__"),
 				State:         types.ImageState("pending"),
@@ -25013,6 +25021,14 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 						{
 							InstanceType: ptr.String("__InstanceType__"),
 						},
+					},
+				},
+				OwnerOrganizationPaths: []types.OwnerOrganizationPath{
+					{
+						Path: ptr.String("__Path__"),
+					},
+					{
+						Path: ptr.String("__Path__"),
 					},
 				},
 				ImageId:       ptr.String("__ImageId__"),
@@ -57133,6 +57149,56 @@ func TestUpdateResponseSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t
 	}
 }
 
+func TestUpdateResponseSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	want := &DisableAwsOrganizationsFeatureOutput{
+		Return: ptr.Bool(true),
+	}
+	proto := restxml.New(schemas.AmazonEC2)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableAwsOrganizationsFeature, schemas.DisableAwsOrganizationsFeatureResult, schemas.DisableAwsOrganizationsFeatureResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespEC2Envelope(body, "DisableAwsOrganizationsFeature")
+	if err := serdeRespWriteSnapshot("DisableAwsOrganizationsFeature.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	want := &DisableAwsOrganizationsManagementOutput{
+		Return: ptr.Bool(true),
+	}
+	proto := restxml.New(schemas.AmazonEC2)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableAwsOrganizationsManagement, schemas.DisableAwsOrganizationsManagementResult, schemas.DisableAwsOrganizationsManagementResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespEC2Envelope(body, "DisableAwsOrganizationsManagement")
+	if err := serdeRespWriteSnapshot("DisableAwsOrganizationsManagement.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DisableCapacityManager(t *testing.T) {
 	want := &DisableCapacityManagerOutput{
 		CapacityManagerStatus: types.CapacityManagerStatus("enabled"),
@@ -58587,6 +58653,56 @@ func TestUpdateResponseSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t 
 	}
 }
 
+func TestUpdateResponseSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	want := &EnableAwsOrganizationsFeatureOutput{
+		Return: ptr.Bool(true),
+	}
+	proto := restxml.New(schemas.AmazonEC2)
+	opSchema := serdeRespQueryOpSchema(schemas.EnableAwsOrganizationsFeature, schemas.EnableAwsOrganizationsFeatureResult, schemas.EnableAwsOrganizationsFeatureResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespEC2Envelope(body, "EnableAwsOrganizationsFeature")
+	if err := serdeRespWriteSnapshot("EnableAwsOrganizationsFeature.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	want := &EnableAwsOrganizationsManagementOutput{
+		Return: ptr.Bool(true),
+	}
+	proto := restxml.New(schemas.AmazonEC2)
+	opSchema := serdeRespQueryOpSchema(schemas.EnableAwsOrganizationsManagement, schemas.EnableAwsOrganizationsManagementResult, schemas.EnableAwsOrganizationsManagementResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespEC2Envelope(body, "EnableAwsOrganizationsManagement")
+	if err := serdeRespWriteSnapshot("EnableAwsOrganizationsManagement.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_EnableCapacityManager(t *testing.T) {
 	want := &EnableCapacityManagerOutput{
 		CapacityManagerStatus: types.CapacityManagerStatus("enabled"),
@@ -59847,6 +59963,32 @@ func TestUpdateResponseSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 	}
 	body = serdeRespEC2Envelope(body, "GetAwsNetworkPerformanceData")
 	if err := serdeRespWriteSnapshot("GetAwsNetworkPerformanceData.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	want := &GetAwsOrganizationsFeatureStateOutput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		State:   types.AwsOrganizationsFeatureStateValue("enabled"),
+	}
+	proto := restxml.New(schemas.AmazonEC2)
+	opSchema := serdeRespQueryOpSchema(schemas.GetAwsOrganizationsFeatureState, schemas.GetAwsOrganizationsFeatureStateResult, schemas.GetAwsOrganizationsFeatureStateResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespEC2Envelope(body, "GetAwsOrganizationsFeatureState")
+	if err := serdeRespWriteSnapshot("GetAwsOrganizationsFeatureState.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

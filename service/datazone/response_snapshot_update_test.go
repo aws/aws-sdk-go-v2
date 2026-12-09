@@ -294,6 +294,10 @@ func TestUpdateResponseSnapshot_AcceptSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	proto := restjson1.New(schemas.DataZone)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptSubscriptionRequest, schemas.AcceptSubscriptionRequestOutput, schemas.AcceptSubscriptionRequestOutput)
@@ -600,6 +604,10 @@ func TestUpdateResponseSnapshot_CancelSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	proto := restjson1.New(schemas.DataZone)
 	opSchema := smithy.NewOperationSchema(schemas.CancelSubscription, schemas.CancelSubscriptionOutput, schemas.CancelSubscriptionOutput)
@@ -2482,6 +2490,16 @@ func TestUpdateResponseSnapshot_CreateSubscriptionGrant(t *testing.T) {
 				},
 			},
 		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
 	proto := restjson1.New(schemas.DataZone)
@@ -2630,6 +2648,10 @@ func TestUpdateResponseSnapshot_CreateSubscriptionRequest(t *testing.T) {
 				TypeRevision: ptr.String("__TypeRevision__"),
 				Content:      ptr.String("__Content__"),
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	proto := restjson1.New(schemas.DataZone)
@@ -3493,6 +3515,16 @@ func TestUpdateResponseSnapshot_DeleteSubscriptionGrant(t *testing.T) {
 					},
 				},
 			},
+		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
@@ -5943,6 +5975,10 @@ func TestUpdateResponseSnapshot_GetSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	proto := restjson1.New(schemas.DataZone)
 	opSchema := smithy.NewOperationSchema(schemas.GetSubscription, schemas.GetSubscriptionOutput, schemas.GetSubscriptionOutput)
@@ -6036,6 +6072,16 @@ func TestUpdateResponseSnapshot_GetSubscriptionGrant(t *testing.T) {
 					},
 				},
 			},
+		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
@@ -6185,6 +6231,10 @@ func TestUpdateResponseSnapshot_GetSubscriptionRequestDetails(t *testing.T) {
 				TypeRevision: ptr.String("__TypeRevision__"),
 				Content:      ptr.String("__Content__"),
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	proto := restjson1.New(schemas.DataZone)
@@ -8578,6 +8628,16 @@ func TestUpdateResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 						},
 					},
 				},
+				SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+					Value: types.SubscribedProject{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 				SubscriptionId: ptr.String("__SubscriptionId__"),
 			},
 			{
@@ -8651,6 +8711,16 @@ func TestUpdateResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 							},
 						},
 					},
+				},
+				SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+					Value: types.SubscribedProject{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
 				},
 				SubscriptionId: ptr.String("__SubscriptionId__"),
 			},
@@ -8804,6 +8874,10 @@ func TestUpdateResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 						TypeRevision: ptr.String("__TypeRevision__"),
 					},
 				},
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 			{
 				Id:            ptr.String("__Id__"),
@@ -8928,6 +9002,10 @@ func TestUpdateResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 						TypeName:     ptr.String("__TypeName__"),
 						TypeRevision: ptr.String("__TypeRevision__"),
 					},
+				},
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
 				},
 			},
 		},
@@ -9106,6 +9184,10 @@ func TestUpdateResponseSnapshot_ListSubscriptions(t *testing.T) {
 				},
 				SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 				RetainPermissions:     ptr.Bool(true),
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 			{
 				Id:        ptr.String("__Id__"),
@@ -9165,6 +9247,10 @@ func TestUpdateResponseSnapshot_ListSubscriptions(t *testing.T) {
 				},
 				SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 				RetainPermissions:     ptr.Bool(true),
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -9683,6 +9769,10 @@ func TestUpdateResponseSnapshot_RejectSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	proto := restjson1.New(schemas.DataZone)
 	opSchema := smithy.NewOperationSchema(schemas.RejectSubscriptionRequest, schemas.RejectSubscriptionRequestOutput, schemas.RejectSubscriptionRequestOutput)
@@ -9807,6 +9897,10 @@ func TestUpdateResponseSnapshot_RevokeSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	proto := restjson1.New(schemas.DataZone)
 	opSchema := smithy.NewOperationSchema(schemas.RevokeSubscription, schemas.RevokeSubscriptionOutput, schemas.RevokeSubscriptionOutput)
@@ -12312,6 +12406,16 @@ func TestUpdateResponseSnapshot_UpdateSubscriptionGrantStatus(t *testing.T) {
 				},
 			},
 		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
 	proto := restjson1.New(schemas.DataZone)
@@ -12460,6 +12564,10 @@ func TestUpdateResponseSnapshot_UpdateSubscriptionRequest(t *testing.T) {
 				TypeRevision: ptr.String("__TypeRevision__"),
 				Content:      ptr.String("__Content__"),
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	proto := restjson1.New(schemas.DataZone)

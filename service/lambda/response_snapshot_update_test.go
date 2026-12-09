@@ -890,6 +890,39 @@ func TestUpdateResponseSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateLayer(t *testing.T) {
+	want := &CreateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateLayer, schemas.CreateLayerResponse, schemas.CreateLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateLayer.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteAlias(t *testing.T) {
 	want := &DeleteAliasOutput{}
 	proto := restjson1.New(schemas.AWSGirApiService)
@@ -1314,6 +1347,34 @@ func TestUpdateResponseSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteFunctionUrlConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteLayer(t *testing.T) {
+	want := &DeleteLayerOutput{
+		LayerName:    ptr.String("__LayerName__"),
+		LayerArn:     ptr.String("__LayerArn__"),
+		Description:  ptr.String("__Description__"),
+		State:        types.LayerState("Active"),
+		LastModified: ptr.String("__LastModified__"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteLayer, schemas.DeleteLayerResponse, schemas.DeleteLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteLayer.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3062,6 +3123,39 @@ func TestUpdateResponseSnapshot_GetFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetLayer(t *testing.T) {
+	want := &GetLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.GetLayer, schemas.GetLayerResponse, schemas.GetLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetLayer.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetLayerVersion(t *testing.T) {
 	want := &GetLayerVersionOutput{
 		Content: &types.LayerVersionContentOutput{
@@ -4533,8 +4627,10 @@ func TestUpdateResponseSnapshot_ListLayers(t *testing.T) {
 		NextMarker: ptr.String("__NextMarker__"),
 		Layers: []types.LayersListItem{
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -4552,8 +4648,10 @@ func TestUpdateResponseSnapshot_ListLayers(t *testing.T) {
 				},
 			},
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -6368,6 +6466,39 @@ func TestUpdateResponseSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateFunctionUrlConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateLayer(t *testing.T) {
+	want := &UpdateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateLayer, schemas.UpdateLayerResponse, schemas.UpdateLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateLayer.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

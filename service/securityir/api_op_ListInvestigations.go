@@ -11,7 +11,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Investigation performed by an agent for a security incident...
+// Lists all investigations associated with cases that the requester has access
+// to. Investigations are performed by agents to analyze and respond to security
+// incidents.
 func (c *Client) ListInvestigations(ctx context.Context, params *ListInvestigationsInput, optFns ...func(*Options)) (*ListInvestigationsOutput, error) {
 	if params == nil {
 		params = &ListInvestigationsInput{}
@@ -29,16 +31,18 @@ func (c *Client) ListInvestigations(ctx context.Context, params *ListInvestigati
 
 type ListInvestigationsInput struct {
 
-	// Investigation performed by an agent for a security incident per caseID
+	// Required element that specifies the unique identifier of the case for which to
+	// list investigations.
 	//
 	// This member is required.
 	CaseId *string
 
-	// Investigation performed by an agent for a security incident request, returning
-	// max results
+	// Optional element for ListInvestigations to limit the number of responses.
 	MaxResults *int32
 
-	// Investigation performed by an agent for a security incident request
+	// An optional string that, if supplied, must be copied from the output of a
+	// previous call to ListInvestigations. When provided in this manner, the API
+	// fetches the next page of results.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -64,13 +68,15 @@ func (v *ListInvestigationsInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type ListInvestigationsOutput struct {
 
-	// Investigation performed by an agent for a security incid…Unique identifier for
-	// the specific investigation>
+	// A list of investigation actions associated with the returned investigations.
+	// Each action represents a specific step or activity performed during the
+	// investigation process.
 	//
 	// This member is required.
 	InvestigationActions []types.InvestigationAction
 
-	// Investigation performed by an agent for a security incident for next Token
+	// An optional string that, if supplied on subsequent calls to ListInvestigations,
+	// allows the API to fetch the next page of results.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -149,8 +155,7 @@ func (c *Client) addOperationListInvestigationsMiddlewares(stack *middleware.Sta
 // ListInvestigationsPaginatorOptions is the paginator options for
 // ListInvestigations
 type ListInvestigationsPaginatorOptions struct {
-	// Investigation performed by an agent for a security incident request, returning
-	// max results
+	// Optional element for ListInvestigations to limit the number of responses.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

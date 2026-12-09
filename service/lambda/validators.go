@@ -190,6 +190,26 @@ func (m *validateOpCreateFunctionUrlConfig) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateLayer struct {
+}
+
+func (*validateOpCreateLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateLayerInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteAlias struct {
 }
 
@@ -385,6 +405,26 @@ func (m *validateOpDeleteFunctionUrlConfig) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteFunctionUrlConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteLayer struct {
+}
+
+func (*validateOpDeleteLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteLayerInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -745,6 +785,26 @@ func (m *validateOpGetFunctionUrlConfig) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetFunctionUrlConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetLayer struct {
+}
+
+func (*validateOpGetLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetLayerInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1710,6 +1770,26 @@ func (m *validateOpUpdateFunctionUrlConfig) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateLayer struct {
+}
+
+func (*validateOpUpdateLayer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateLayer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateLayerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateLayerInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 func addOpAddLayerVersionPermissionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddLayerVersionPermission{}, middleware.After)
 }
@@ -1744,6 +1824,10 @@ func addOpCreateFunctionValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpCreateFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateFunctionUrlConfig{}, middleware.After)
+}
+
+func addOpCreateLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateLayer{}, middleware.After)
 }
 
 func addOpDeleteAliasValidationMiddleware(stack *middleware.Stack) error {
@@ -1784,6 +1868,10 @@ func addOpDeleteFunctionValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteFunctionUrlConfig{}, middleware.After)
+}
+
+func addOpDeleteLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteLayer{}, middleware.After)
 }
 
 func addOpDeleteLayerVersionValidationMiddleware(stack *middleware.Stack) error {
@@ -1856,6 +1944,10 @@ func addOpGetFunctionScalingConfigValidationMiddleware(stack *middleware.Stack) 
 
 func addOpGetFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetFunctionUrlConfig{}, middleware.After)
+}
+
+func addOpGetLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetLayer{}, middleware.After)
 }
 
 func addOpGetLayerVersionByArnValidationMiddleware(stack *middleware.Stack) error {
@@ -2048,6 +2140,10 @@ func addOpUpdateFunctionEventInvokeConfigValidationMiddleware(stack *middleware.
 
 func addOpUpdateFunctionUrlConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateFunctionUrlConfig{}, middleware.After)
+}
+
+func addOpUpdateLayerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateLayer{}, middleware.After)
 }
 
 func validateAcceleratorConfig(v *types.AcceleratorConfig) error {
@@ -2569,6 +2665,21 @@ func validateOpCreateFunctionUrlConfigInput(v *CreateFunctionUrlConfigInput) err
 	}
 }
 
+func validateOpCreateLayerInput(v *CreateLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteAliasInput(v *DeleteAliasInput) error {
 	if v == nil {
 		return nil
@@ -2714,6 +2825,21 @@ func validateOpDeleteFunctionUrlConfigInput(v *DeleteFunctionUrlConfigInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteFunctionUrlConfigInput"}
 	if v.FunctionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteLayerInput(v *DeleteLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2999,6 +3125,21 @@ func validateOpGetFunctionUrlConfigInput(v *GetFunctionUrlConfigInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetFunctionUrlConfigInput"}
 	if v.FunctionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetLayerInput(v *GetLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3811,6 +3952,21 @@ func validateOpUpdateFunctionUrlConfigInput(v *UpdateFunctionUrlConfigInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateFunctionUrlConfigInput"}
 	if v.FunctionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FunctionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateLayerInput(v *UpdateLayerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateLayerInput"}
+	if v.LayerName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LayerName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

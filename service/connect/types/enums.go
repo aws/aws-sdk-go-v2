@@ -2645,6 +2645,7 @@ const (
 	InstanceAttributeTypeEnhancedChatMonitoring    InstanceAttributeType = "ENHANCED_CHAT_MONITORING"
 	InstanceAttributeTypeMultiPartyChatConference  InstanceAttributeType = "MULTI_PARTY_CHAT_CONFERENCE"
 	InstanceAttributeTypeMessageStreaming          InstanceAttributeType = "MESSAGE_STREAMING"
+	InstanceAttributeTypeLiveScreenMonitoring      InstanceAttributeType = "LIVE_SCREEN_MONITORING"
 )
 
 // Values returns all known values for InstanceAttributeType. Note that this can
@@ -2667,6 +2668,7 @@ func (InstanceAttributeType) Values() []InstanceAttributeType {
 		"ENHANCED_CHAT_MONITORING",
 		"MULTI_PARTY_CHAT_CONFERENCE",
 		"MESSAGE_STREAMING",
+		"LIVE_SCREEN_MONITORING",
 	}
 }
 

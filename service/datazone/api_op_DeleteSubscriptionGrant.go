@@ -106,6 +106,12 @@ type DeleteSubscriptionGrantOutput struct {
 	// The ID of the environment in which the subscription grant is deleted.
 	EnvironmentId *string
 
+	// The location in which the subscription grant is fulfilled.
+	SubscribedLocation *types.SubscribedLocation
+
+	// The principal that has the subscription grant.
+	SubscribedPrincipal types.SubscribedPrincipal
+
 	// The identifier of the subsctiption whose subscription grant is to be deleted.
 	//
 	// Deprecated: Multiple subscriptions can exist for a single grant
@@ -151,6 +157,14 @@ func (v *DeleteSubscriptionGrantOutput) SerializeMembers(s smithy.ShapeSerialize
 	if v.Status != "" {
 		s.WriteString(schemas.DeleteSubscriptionGrantOutput_status, string(v.Status))
 	}
+	if v.SubscribedLocation != nil {
+		s.WriteStruct(schemas.DeleteSubscriptionGrantOutput_subscribedLocation)
+		v.SubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubscribedPrincipal != nil {
+		serializeSubscribedPrincipal(s, schemas.DeleteSubscriptionGrantOutput_subscribedPrincipal, v.SubscribedPrincipal)
+	}
 	if v.SubscriptionId != nil {
 		s.WriteString(schemas.DeleteSubscriptionGrantOutput_subscriptionId, *v.SubscriptionId)
 	}
@@ -193,6 +207,11 @@ func (v *DeleteSubscriptionGrantOutput) Deserialize(d smithy.ShapeDeserializer) 
 			}
 			v.Status = types.SubscriptionGrantOverallStatus(ev)
 			return nil
+		case schemas.DeleteSubscriptionGrantOutput_subscribedLocation:
+			v.SubscribedLocation = &types.SubscribedLocation{}
+			return v.SubscribedLocation.Deserialize(d)
+		case schemas.DeleteSubscriptionGrantOutput_subscribedPrincipal:
+			return deserializeSubscribedPrincipal(d, schemas.DeleteSubscriptionGrantOutput_subscribedPrincipal, &v.SubscribedPrincipal)
 		case schemas.DeleteSubscriptionGrantOutput_subscriptionId:
 			v.SubscriptionId = new(string)
 			return d.ReadString(schemas.DeleteSubscriptionGrantOutput_subscriptionId, v.SubscriptionId)

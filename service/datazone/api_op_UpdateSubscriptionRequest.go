@@ -117,6 +117,10 @@ type UpdateSubscriptionRequestOutput struct {
 	// The decision comment of the UpdateSubscriptionRequest action.
 	DecisionComment *string
 
+	// The default location in which subscription grants for this subscription request
+	// are fulfilled.
+	DefaultSubscribedLocation *types.SubscribedLocation
+
 	// The ID of the existing subscription.
 	ExistingSubscriptionId *string
 
@@ -150,6 +154,11 @@ func (v *UpdateSubscriptionRequestOutput) SerializeMembers(s smithy.ShapeSeriali
 	}
 	if v.DecisionComment != nil {
 		s.WriteString(schemas.UpdateSubscriptionRequestOutput_decisionComment, *v.DecisionComment)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.UpdateSubscriptionRequestOutput_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateSubscriptionRequestOutput_domainId, *v.DomainId)
@@ -197,6 +206,9 @@ func (v *UpdateSubscriptionRequestOutput) Deserialize(d smithy.ShapeDeserializer
 		case schemas.UpdateSubscriptionRequestOutput_decisionComment:
 			v.DecisionComment = new(string)
 			return d.ReadString(schemas.UpdateSubscriptionRequestOutput_decisionComment, v.DecisionComment)
+		case schemas.UpdateSubscriptionRequestOutput_defaultSubscribedLocation:
+			v.DefaultSubscribedLocation = &types.SubscribedLocation{}
+			return v.DefaultSubscribedLocation.Deserialize(d)
 		case schemas.UpdateSubscriptionRequestOutput_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.UpdateSubscriptionRequestOutput_domainId, v.DomainId)

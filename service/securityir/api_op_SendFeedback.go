@@ -10,7 +10,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Send feedback based on response investigation action
+// Submits feedback about an investigation action or result. This operation allows
+// users to provide usefulness ratings and comments to help improve the quality of
+// investigation recommendations and actions.
 func (c *Client) SendFeedback(ctx context.Context, params *SendFeedbackInput, optFns ...func(*Options)) (*SendFeedbackOutput, error) {
 	if params == nil {
 		params = &SendFeedbackInput{}
@@ -28,22 +30,27 @@ func (c *Client) SendFeedback(ctx context.Context, params *SendFeedbackInput, op
 
 type SendFeedbackInput struct {
 
-	// Send feedback based on request caseID
+	// Required element that specifies the unique identifier of the case for which to
+	// submit feedback.
 	//
 	// This member is required.
 	CaseId *string
 
-	// Send feedback based on request result ID
+	// The unique identifier of the investigation result or action for which feedback
+	// is being provided.
 	//
 	// This member is required.
 	ResultId *string
 
-	// Required enum value indicating user assessment of result q.....
+	// A rating indicating how useful the investigation result or action was. This
+	// helps improve future recommendations and investigation quality.
 	//
 	// This member is required.
 	Usefulness types.UsefulnessRating
 
-	// Send feedback based on request comments
+	// Optional text feedback providing additional context or details about the
+	// usefulness rating. This can include specific suggestions for improvement or
+	// explanations of the rating.
 	Comment *string
 
 	noSmithyDocumentSerde
@@ -70,6 +77,7 @@ func (v *SendFeedbackInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
+// The response from the SendFeedback operation.
 type SendFeedbackOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata

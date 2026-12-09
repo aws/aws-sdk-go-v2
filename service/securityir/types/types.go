@@ -403,50 +403,46 @@ func (v *IncidentResponder) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Represents an investigation action performed within a case. This structure
-// captures the details of an automated or manual investigation, including its
-// status, results, and user feedback.
+// Represents a specific action or recommendation generated during a security
+// investigation. Investigation actions provide guidance on steps to take in
+// response to security incidents.
 type InvestigationAction struct {
 
-	// The type of investigation action being performed. This categorizes the
-	// investigation method or approach used in the case.
+	// The type or category of the investigation action, indicating the nature of the
+	// recommended step (e.g., containment, remediation, analysis).
 	//
 	// This member is required.
 	ActionType ActionType
 
-	// Detailed investigation results in rich markdown format. This field contains the
-	// comprehensive findings, analysis, and conclusions from the investigation.
+	// Detailed information about the investigation action, including specific steps,
+	// context, and guidance for implementation.
 	//
 	// This member is required.
 	Content *string
 
-	// The unique identifier for this investigation action. This ID is used to track
-	// and reference the specific investigation throughout its lifecycle.
+	// The unique identifier of the investigation to which this action belongs.
 	//
 	// This member is required.
 	InvestigationId *string
 
-	// ISO 8601 timestamp of the most recent status update. This indicates when the
-	// investigation was last modified or when its status last changed.
+	// The timestamp when the investigation action was last modified or updated.
 	//
 	// This member is required.
 	LastUpdated *time.Time
 
-	// The current execution status of the investigation. This indicates whether the
-	// investigation is pending, in progress, completed, or failed.
+	// The current status of the investigation action (e.g., pending, in progress,
+	// completed, dismissed).
 	//
 	// This member is required.
 	Status ExecutionStatus
 
-	// Human-readable summary of the investigation focus. This provides a brief
-	// description of what the investigation is examining or analyzing.
+	// A brief, descriptive title summarizing the investigation action.
 	//
 	// This member is required.
 	Title *string
 
-	// User feedback for this investigation result. This contains the user's
-	// assessment and comments about the quality and usefulness of the investigation
-	// findings.
+	// User feedback associated with this investigation action, including usefulness
+	// ratings and comments.
 	Feedback *InvestigationFeedback
 
 	noSmithyDocumentSerde
@@ -520,23 +516,18 @@ func (v *InvestigationAction) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Represents user feedback for an investigation result. This structure captures
-// the user's evaluation of the investigation's quality, usefulness, and any
-// additional comments.
+// Contains user feedback about an investigation action, including ratings and
+// comments to help improve investigation quality.
 type InvestigationFeedback struct {
 
-	// Optional user comments providing additional context about the investigation
-	// feedback. This allows users to explain their rating or provide suggestions for
-	// improvement.
+	// Optional text feedback providing additional details about the usefulness rating
+	// or suggestions for improvement.
 	Comment *string
 
-	// ISO 8601 timestamp when the feedback was submitted. This records when the user
-	// provided their assessment of the investigation results.
+	// The timestamp when the feedback was submitted.
 	SubmittedAt *time.Time
 
-	// User assessment of the investigation result's quality and helpfulness. This
-	// rating indicates how valuable the investigation findings were in addressing the
-	// case.
+	// A rating indicating how useful the investigation action was to the user.
 	Usefulness UsefulnessRating
 
 	noSmithyDocumentSerde

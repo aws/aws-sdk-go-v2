@@ -1290,6 +1290,42 @@ func TestCheckResponseSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateLayer(t *testing.T) {
+	want := &CreateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateLayer(context.Background(), &CreateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateLayer.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteAlias(t *testing.T) {
 	want := &DeleteAliasOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeleteAlias.response")
@@ -1709,6 +1745,33 @@ func TestCheckResponseSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteFunctionUrlConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteLayer(t *testing.T) {
+	want := &DeleteLayerOutput{
+		LayerName:    ptr.String("__LayerName__"),
+		LayerArn:     ptr.String("__LayerArn__"),
+		Description:  ptr.String("__Description__"),
+		State:        types.LayerState("Active"),
+		LastModified: ptr.String("__LastModified__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteLayer(context.Background(), &DeleteLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteLayer.response", err)
 	}
 }
 
@@ -3452,6 +3515,38 @@ func TestCheckResponseSnapshot_GetFunctionUrlConfig(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetLayer(t *testing.T) {
+	want := &GetLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLayer(context.Background(), &GetLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLayer.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetLayerVersion(t *testing.T) {
 	want := &GetLayerVersionOutput{
 		Content: &types.LayerVersionContentOutput{
@@ -4955,8 +5050,10 @@ func TestCheckResponseSnapshot_ListLayers(t *testing.T) {
 		NextMarker: ptr.String("__NextMarker__"),
 		Layers: []types.LayersListItem{
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -4974,8 +5071,10 @@ func TestCheckResponseSnapshot_ListLayers(t *testing.T) {
 				},
 			},
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -5007,6 +5106,10 @@ func TestCheckResponseSnapshot_ListLayers(t *testing.T) {
 		CompatibleRuntime:      types.Runtime("nodejs"),
 		Marker:                 ptr.String("__Marker__"),
 		MaxItems:               ptr.Int32(1),
+		States: []types.LayerStateFilter{
+			types.LayerStateFilter("None"),
+			types.LayerStateFilter("None"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -7151,6 +7254,39 @@ func TestCheckResponseSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateFunctionUrlConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateLayer(t *testing.T) {
+	want := &UpdateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateLayer(context.Background(), &UpdateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateLayer.response", err)
 	}
 }
 

@@ -16,6 +16,10 @@ import (
 //
 //   - Submitted → Detection and Analysis
 //
+//   - Submitted → Post-incident Activities
+//
+//   - Submitted → Containment, Eradication, and Recovery
+//
 //   - Detection and Analysis → Containment, Eradication, and Recovery
 //
 //   - Detection and Analysis → Post-incident Activities

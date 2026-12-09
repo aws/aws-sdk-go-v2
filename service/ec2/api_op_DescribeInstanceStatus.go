@@ -29,6 +29,12 @@ import (
 //     status for instances, indicating whether applications running on the instance
 //     are functioning properly.
 //
+//   - Performance status checks - Amazon EC2 monitors for hardware issues that
+//     affect the performance of accelerated computing instances without making the
+//     instance unreachable. Performance status checks run only on supported
+//     accelerated instance types. For more information, see [Status checks for your instances]in the Amazon EC2 User
+//     Guide.
+//
 //   - Scheduled events - Amazon EC2 can schedule events (such as reboot, stop, or
 //     terminate) for your instances related to hardware issues, software updates, or
 //     system maintenance. For more information, see [Scheduled events for your instances]in the Amazon EC2 User Guide.
@@ -129,6 +135,15 @@ type DescribeInstanceStatusInput struct {
 	//
 	//   - application-status.status - The application status of the instance ( ok |
 	//   impaired | initializing | insufficient-data | not-applicable ).
+	//
+	//   - performance-status.status - The performance status of the instance ( ok |
+	//   impaired | initializing | insufficient-data | not-applicable ).
+	//
+	//   - performance-status.impaired-since - The date and time when the performance
+	//   status became impaired (for example, 2014-09-15T17:15:20.000Z ).
+	//
+	//   - performance-status.remediation - The recommended action to remediate the
+	//   impaired instance, if one is available (for example, reboot ).
 	Filters []types.Filter
 
 	// When true , includes the health status for all instances. When false , includes

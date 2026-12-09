@@ -99,6 +99,9 @@ type GetSubscriptionOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The default location in which grants for this subscription are fulfilled.
+	DefaultSubscribedLocation *types.SubscribedLocation
+
 	// The retain permissions of the subscription.
 	RetainPermissions *bool
 
@@ -126,6 +129,11 @@ func (v *GetSubscriptionOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreatedBy != nil {
 		s.WriteString(schemas.GetSubscriptionOutput_createdBy, *v.CreatedBy)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.GetSubscriptionOutput_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.GetSubscriptionOutput_domainId, *v.DomainId)
@@ -166,6 +174,9 @@ func (v *GetSubscriptionOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetSubscriptionOutput_createdBy:
 			v.CreatedBy = new(string)
 			return d.ReadString(schemas.GetSubscriptionOutput_createdBy, v.CreatedBy)
+		case schemas.GetSubscriptionOutput_defaultSubscribedLocation:
+			v.DefaultSubscribedLocation = &types.SubscribedLocation{}
+			return v.DefaultSubscribedLocation.Deserialize(d)
 		case schemas.GetSubscriptionOutput_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.GetSubscriptionOutput_domainId, v.DomainId)

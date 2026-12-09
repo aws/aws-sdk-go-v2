@@ -653,6 +653,29 @@ func TestUpdateResponseSnapshot_DeleteStackSet(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteTypePolicy(t *testing.T) {
+	want := &DeleteTypePolicyOutput{}
+	proto := restxml.New(schemas.CloudFormation)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteTypePolicy, schemas.DeleteTypePolicyOutput, schemas.DeleteTypePolicyOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteTypePolicy")
+	if err := serdeRespWriteSnapshot("DeleteTypePolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeregisterType(t *testing.T) {
 	want := &DeregisterTypeOutput{}
 	proto := restxml.New(schemas.CloudFormation)
@@ -2687,6 +2710,34 @@ func TestUpdateResponseSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetTypePolicy(t *testing.T) {
+	want := &GetTypePolicyOutput{
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+		OrganizationId: ptr.String("__OrganizationId__"),
+		OwnerAccountId: ptr.String("__OwnerAccountId__"),
+		UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restxml.New(schemas.CloudFormation)
+	opSchema := serdeRespQueryOpSchema(schemas.GetTypePolicy, schemas.GetTypePolicyOutput, schemas.GetTypePolicyOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetTypePolicy")
+	if err := serdeRespWriteSnapshot("GetTypePolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ImportStacksToStackSet(t *testing.T) {
 	want := &ImportStacksToStackSetOutput{
 		OperationId: ptr.String("__OperationId__"),
@@ -3922,6 +3973,29 @@ func TestUpdateResponseSnapshot_PublishType(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PutTypePolicy(t *testing.T) {
+	want := &PutTypePolicyOutput{}
+	proto := restxml.New(schemas.CloudFormation)
+	opSchema := serdeRespQueryOpSchema(schemas.PutTypePolicy, schemas.PutTypePolicyOutput, schemas.PutTypePolicyOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "PutTypePolicy")
+	if err := serdeRespWriteSnapshot("PutTypePolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RecordHandlerProgress(t *testing.T) {
 	want := &RecordHandlerProgressOutput{}
 	proto := restxml.New(schemas.CloudFormation)
@@ -5129,6 +5203,56 @@ func TestUpdateResponseSnapshot_Error_TypeNotFoundException(t *testing.T) {
 	}
 	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("TypeNotFoundException.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_TypePolicyNotFoundException(t *testing.T) {
+	want := &types.TypePolicyNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.CloudFormation)
+	opSchema := serdeRespQueryOpSchema(schemas.GetTypePolicy, schemas.TypePolicyNotFoundException, schemas.TypePolicyNotFoundException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("TypePolicyNotFoundException.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.CloudFormation)
+	opSchema := serdeRespQueryOpSchema(schemas.PutTypePolicy, schemas.ValidationException, schemas.ValidationException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ValidationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -198,7 +198,8 @@ func (v *AnalyticsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The backup configuration for the data store.
+// The backup configuration for the data store. Backup is in preview and is
+// available only to allowlisted accounts.
 type BackupConfiguration struct {
 
 	// Specifies whether tags are included in backups.
@@ -263,7 +264,8 @@ func (v *BackupConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Configuration for continuous backup (point-in-time) restore.
+// Configuration for continuous backup (point-in-time) restore. Restore is in
+// preview and is available only to allowlisted accounts.
 type ContinuousBackupRestoreConfiguration struct {
 
 	// The point in time to restore the data store to, specified as a UTC timestamp.
@@ -384,7 +386,8 @@ func (v *CreateDataTransformationProfileSourceMemberStarterProfile) Deserialize(
 	return v.Value.Deserialize(d)
 }
 
-// The backup status information for the data store.
+// The backup status information for the data store. Backup is in preview and is
+// available only to allowlisted accounts.
 type DatastoreBackupStatus struct {
 
 	// The time backup was enabled on the data store.
@@ -549,7 +552,8 @@ type DatastoreProperties struct {
 	// The analytics configuration for the data store.
 	AnalyticsConfiguration *AnalyticsConfiguration
 
-	// The backup status information for the data store.
+	// The backup status information for the data store. Backup is in preview and is
+	// available only to allowlisted accounts.
 	BackupStatusInfo *DatastoreBackupStatus
 
 	// The time the data store was created.
@@ -1984,7 +1988,8 @@ func (v *ProgressEvent) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Specifies the type and parameters for the restore operation.
+// Specifies the type and parameters for the restore operation. Restore is in
+// preview and is available only to allowlisted accounts.
 //
 // The following types satisfy this interface:
 //

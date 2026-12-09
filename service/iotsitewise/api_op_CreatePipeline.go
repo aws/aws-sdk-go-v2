@@ -55,6 +55,10 @@ type CreatePipelineInput struct {
 	// This member is required.
 	WorkspaceName *string
 
+	// Configures how long artifacts from failed executions of this pipeline are
+	// retained. If omitted, failed execution artifacts are not retained.
+	ArtifactsPersistenceConfiguration *types.ArtifactsPersistenceConfiguration
+
 	// A unique, case-sensitive identifier that you provide to ensure the idempotency
 	// of the request. If you retry a request that completed successfully using the
 	// same client token, the server returns the cached result from the original
@@ -85,6 +89,11 @@ func (v *CreatePipelineInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreatePipelineInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArtifactsPersistenceConfiguration != nil {
+		s.WriteStruct(schemas.CreatePipelineRequest_artifactsPersistenceConfiguration)
+		v.ArtifactsPersistenceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreatePipelineRequest_clientToken, *v.ClientToken)
 	}

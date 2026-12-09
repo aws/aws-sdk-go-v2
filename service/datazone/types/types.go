@@ -19892,6 +19892,53 @@ func (v *SubscribedListingItemMemberProductListing) Deserialize(d smithy.ShapeDe
 	return v.Value.Deserialize(d)
 }
 
+// The Amazon Web Services account and Region in which a subscription grant is
+// fulfilled. If you don't specify a location, the grant is fulfilled in place, in
+// the same account and Region as the published resource.
+type SubscribedLocation struct {
+
+	// The ID of the Amazon Web Services account in which the subscription grant is
+	// fulfilled.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The Amazon Web Services Region in which the subscription grant is fulfilled.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubscribedLocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubscribedLocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubscribedLocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.SubscribedLocation_accountId, *v.AccountId)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.SubscribedLocation_region, *v.Region)
+	}
+}
+func (v *SubscribedLocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubscribedLocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubscribedLocation_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.SubscribedLocation_accountId, v.AccountId)
+		case schemas.SubscribedLocation_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.SubscribedLocation_region, v.Region)
+		}
+		return nil
+	})
+}
+
 // The principal that has the subscription grant for the asset.
 //
 // The following types satisfy this interface:
@@ -20317,6 +20364,12 @@ type SubscriptionGrantSummary struct {
 	// The environment ID of the subscription grant.
 	EnvironmentId *string
 
+	// The location in which the subscription grant is fulfilled.
+	SubscribedLocation *SubscribedLocation
+
+	// The principal that has the subscription grant.
+	SubscribedPrincipal SubscribedPrincipal
+
 	// The ID of the subscription.
 	//
 	// Deprecated: Multiple subscriptions can exist for a single grant
@@ -20358,6 +20411,14 @@ func (v *SubscriptionGrantSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.SubscriptionGrantSummary_status, string(v.Status))
+	}
+	if v.SubscribedLocation != nil {
+		s.WriteStruct(schemas.SubscriptionGrantSummary_subscribedLocation)
+		v.SubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubscribedPrincipal != nil {
+		serializeSubscribedPrincipal(s, schemas.SubscriptionGrantSummary_subscribedPrincipal, v.SubscribedPrincipal)
 	}
 	if v.SubscriptionId != nil {
 		s.WriteString(schemas.SubscriptionGrantSummary_subscriptionId, *v.SubscriptionId)
@@ -20401,6 +20462,11 @@ func (v *SubscriptionGrantSummary) Deserialize(d smithy.ShapeDeserializer) error
 			}
 			v.Status = SubscriptionGrantOverallStatus(ev)
 			return nil
+		case schemas.SubscriptionGrantSummary_subscribedLocation:
+			v.SubscribedLocation = &SubscribedLocation{}
+			return v.SubscribedLocation.Deserialize(d)
+		case schemas.SubscriptionGrantSummary_subscribedPrincipal:
+			return deserializeSubscribedPrincipal(d, schemas.SubscriptionGrantSummary_subscribedPrincipal, &v.SubscribedPrincipal)
 		case schemas.SubscriptionGrantSummary_subscriptionId:
 			v.SubscriptionId = new(string)
 			return d.ReadString(schemas.SubscriptionGrantSummary_subscriptionId, v.SubscriptionId)
@@ -20470,6 +20536,10 @@ type SubscriptionRequestSummary struct {
 	// The decision comment of the subscription request.
 	DecisionComment *string
 
+	// The default location in which subscription grants for this subscription request
+	// are fulfilled.
+	DefaultSubscribedLocation *SubscribedLocation
+
 	// The ID of the existing subscription.
 	ExistingSubscriptionId *string
 
@@ -20500,6 +20570,11 @@ func (v *SubscriptionRequestSummary) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 	if v.DecisionComment != nil {
 		s.WriteString(schemas.SubscriptionRequestSummary_decisionComment, *v.DecisionComment)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.SubscriptionRequestSummary_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.SubscriptionRequestSummary_domainId, *v.DomainId)
@@ -20547,6 +20622,9 @@ func (v *SubscriptionRequestSummary) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.SubscriptionRequestSummary_decisionComment:
 			v.DecisionComment = new(string)
 			return d.ReadString(schemas.SubscriptionRequestSummary_decisionComment, v.DecisionComment)
+		case schemas.SubscriptionRequestSummary_defaultSubscribedLocation:
+			v.DefaultSubscribedLocation = &SubscribedLocation{}
+			return v.DefaultSubscribedLocation.Deserialize(d)
 		case schemas.SubscriptionRequestSummary_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.SubscriptionRequestSummary_domainId, v.DomainId)
@@ -20629,6 +20707,9 @@ type SubscriptionSummary struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The default location in which grants for this subscription are fulfilled.
+	DefaultSubscribedLocation *SubscribedLocation
+
 	// The retain permissions included in the subscription.
 	RetainPermissions *bool
 
@@ -20653,6 +20734,11 @@ func (v *SubscriptionSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreatedBy != nil {
 		s.WriteString(schemas.SubscriptionSummary_createdBy, *v.CreatedBy)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.SubscriptionSummary_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.SubscriptionSummary_domainId, *v.DomainId)
@@ -20693,6 +20779,9 @@ func (v *SubscriptionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SubscriptionSummary_createdBy:
 			v.CreatedBy = new(string)
 			return d.ReadString(schemas.SubscriptionSummary_createdBy, v.CreatedBy)
+		case schemas.SubscriptionSummary_defaultSubscribedLocation:
+			v.DefaultSubscribedLocation = &SubscribedLocation{}
+			return v.DefaultSubscribedLocation.Deserialize(d)
 		case schemas.SubscriptionSummary_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.SubscriptionSummary_domainId, v.DomainId)

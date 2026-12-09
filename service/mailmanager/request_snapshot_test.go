@@ -1648,6 +1648,9 @@ func TestCheckRequestSnapshot_ListRelays(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListRuleSets(t *testing.T) {
 	input := &ListRuleSetsInput{
+		Filter: map[string]string{
+			"key0": "__Value__",
+		},
 		NextToken: ptr.String("__NextToken__"),
 		PageSize:  ptr.Int32(1),
 	}
@@ -3874,6 +3877,9 @@ func TestUpdateRequestSnapshot_ListRelays(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListRuleSets(t *testing.T) {
 	input := &ListRuleSetsInput{
+		Filter: map[string]string{
+			"key0": "__Value__",
+		},
 		NextToken: ptr.String("__NextToken__"),
 		PageSize:  ptr.Int32(1),
 	}

@@ -12,7 +12,9 @@ import (
 
 // Updates the resolver type for a case.
 //
-// This is a one-way action and cannot be reversed.
+// This operation only supports changing a case from Self-managed to AWS-supported
+// resolution. Once a case is changed to AWS-supported, it cannot be changed back
+// to Self-managed.
 func (c *Client) UpdateResolverType(ctx context.Context, params *UpdateResolverTypeInput, optFns ...func(*Options)) (*UpdateResolverTypeOutput, error) {
 	if params == nil {
 		params = &UpdateResolverTypeInput{}
@@ -36,6 +38,10 @@ type UpdateResolverTypeInput struct {
 	CaseId *string
 
 	// Required element for UpdateResolverType to identify the new resolver.
+	//
+	// Valid values are AWS (for AWS-supported) or Self (for Self-managed). Note that
+	// you can only transition from Self-managed to AWS-supported. Attempting to change
+	// an AWS-supported case to Self-managed will result in an error.
 	//
 	// This member is required.
 	ResolverType types.ResolverType
@@ -70,6 +76,9 @@ type UpdateResolverTypeOutput struct {
 
 	// Response element for UpdateResolver identifying the current resolver of the
 	// case.
+	//
+	// This value will be AWS after a successful transition from Self-managed to
+	// AWS-supported.
 	ResolverType types.ResolverType
 
 	// Metadata pertaining to the operation's result.

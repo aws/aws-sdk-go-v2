@@ -26550,6 +26550,61 @@ func TestCheckRequestSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t *
 	}
 }
 
+func TestCheckRequestSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	input := &DisableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	input := &DisableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsManagement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DisableCapacityManager(t *testing.T) {
 	input := &DisableCapacityManagerInput{
 		DryRun:      ptr.Bool(true),
@@ -27834,6 +27889,65 @@ func TestCheckRequestSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *t
 	}
 }
 
+func TestCheckRequestSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	input := &EnableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	input := &EnableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+		Features: []types.AwsOrganizationsFeature{
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsManagement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_EnableCapacityManager(t *testing.T) {
 	input := &EnableCapacityManagerInput{
 		OrganizationsAccess: ptr.Bool(true),
@@ -28840,6 +28954,34 @@ func TestCheckRequestSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsNetworkPerformanceData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	input := &GetAwsOrganizationsFeatureStateInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetAwsOrganizationsFeatureState(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsOrganizationsFeatureState"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -69425,6 +69567,61 @@ func TestUpdateRequestSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t 
 	}
 }
 
+func TestUpdateRequestSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	input := &DisableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	input := &DisableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsManagement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DisableCapacityManager(t *testing.T) {
 	input := &DisableCapacityManagerInput{
 		DryRun:      ptr.Bool(true),
@@ -70709,6 +70906,65 @@ func TestUpdateRequestSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *
 	}
 }
 
+func TestUpdateRequestSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	input := &EnableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	input := &EnableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+		Features: []types.AwsOrganizationsFeature{
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsManagement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_EnableCapacityManager(t *testing.T) {
 	input := &EnableCapacityManagerInput{
 		OrganizationsAccess: ptr.Bool(true),
@@ -71715,6 +71971,34 @@ func TestUpdateRequestSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsNetworkPerformanceData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	input := &GetAwsOrganizationsFeatureStateInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetAwsOrganizationsFeatureState(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsOrganizationsFeatureState"); err != nil {
 		t.Fatal(err)
 	}
 }

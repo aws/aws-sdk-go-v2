@@ -6386,6 +6386,30 @@ func TestCheckSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t *testing
 	}
 }
 
+func TestCheckSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableAwsOrganizationsFeature(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisableAwsOrganizationsFeature")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableAwsOrganizationsManagement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisableAwsOrganizationsManagement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DisableCapacityManager(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisableCapacityManager(context.Background(), nil, func(o *Options) {
@@ -6902,6 +6926,30 @@ func TestCheckSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *testing.
 	}
 }
 
+func TestCheckSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableAwsOrganizationsFeature(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "EnableAwsOrganizationsFeature")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableAwsOrganizationsManagement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "EnableAwsOrganizationsManagement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_EnableCapacityManager(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.EnableCapacityManager(context.Background(), nil, func(o *Options) {
@@ -7279,6 +7327,18 @@ func TestCheckSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 	_, err := svc.GetAwsNetworkPerformanceData(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetAwsNetworkPerformanceData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAwsOrganizationsFeatureState(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAwsOrganizationsFeatureState")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -16729,6 +16789,30 @@ func TestUpdateSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t *testin
 	}
 }
 
+func TestUpdateSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableAwsOrganizationsFeature(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisableAwsOrganizationsFeature")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableAwsOrganizationsManagement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisableAwsOrganizationsManagement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DisableCapacityManager(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisableCapacityManager(context.Background(), nil, func(o *Options) {
@@ -17245,6 +17329,30 @@ func TestUpdateSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *testing
 	}
 }
 
+func TestUpdateSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableAwsOrganizationsFeature(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "EnableAwsOrganizationsFeature")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableAwsOrganizationsManagement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "EnableAwsOrganizationsManagement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_EnableCapacityManager(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.EnableCapacityManager(context.Background(), nil, func(o *Options) {
@@ -17622,6 +17730,18 @@ func TestUpdateSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 	_, err := svc.GetAwsNetworkPerformanceData(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetAwsNetworkPerformanceData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAwsOrganizationsFeatureState(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAwsOrganizationsFeatureState")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

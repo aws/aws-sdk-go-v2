@@ -316,6 +316,12 @@ func TestCheckRequestSnapshot_CreateConfigurationSet(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
 			TlsPolicy:              types.TlsPolicy("REQUIRE"),
@@ -4067,6 +4073,16 @@ func TestCheckRequestSnapshot_UpdateConfigurationSet(t *testing.T) {
 				Value: types.DefaultSigningScheme{},
 			},
 		},
+		TrackingOptions: &types.TrackingOptions{
+			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
+			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4495,6 +4511,12 @@ func TestUpdateRequestSnapshot_CreateConfigurationSet(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
 			TlsPolicy:              types.TlsPolicy("REQUIRE"),
@@ -8244,6 +8266,16 @@ func TestUpdateRequestSnapshot_UpdateConfigurationSet(t *testing.T) {
 		MessageSecurityOptions: &types.MessageSecurityOptions{
 			SigningScheme: &types.SigningSchemeMemberDefaultScheme{
 				Value: types.DefaultSigningScheme{},
+			},
+		},
+		TrackingOptions: &types.TrackingOptions{
+			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
+			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
 			},
 		},
 	}

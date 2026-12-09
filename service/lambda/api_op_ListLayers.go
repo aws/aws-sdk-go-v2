@@ -57,6 +57,11 @@ type ListLayersInput struct {
 	// The maximum number of layers to return.
 	MaxItems *int32
 
+	// Filters the list by layer state. Use None to list only layers that have
+	// versions but no layer resource. If you don't specify a state, the list includes
+	// every layer, including layers that have versions but no layer resource.
+	States []types.LayerStateFilter
+
 	noSmithyDocumentSerde
 }
 
@@ -78,6 +83,9 @@ func (v *ListLayersInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.MaxItems != nil {
 		s.WriteInt32(schemas.ListLayersRequest_MaxItems, *v.MaxItems)
+	}
+	if v.States != nil {
+		serializeLayerStateFilters(s, schemas.ListLayersRequest_States, v.States)
 	}
 }
 

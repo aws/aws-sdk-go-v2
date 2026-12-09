@@ -61,8 +61,8 @@ type CreateMembershipInput struct {
 	//   accounts.
 	CoverEntireOrganization *bool
 
-	// Optional element to enable the monitoring and investigation opt-in features for
-	// the service.
+	// A list of optional features to enable for the membership. These features
+	// provide additional capabilities beyond the standard membership functionality.
 	OptInFeatures []types.OptInFeature
 
 	// Optional element for customer configured tags.

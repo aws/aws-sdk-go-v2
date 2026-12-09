@@ -291,6 +291,94 @@ func (v *AddressList) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The Amazon Bedrock AgentCore harness that generates the reply.
+type AgentCoreHarnessReplyEngine struct {
+
+	// The Amazon Resource Name (ARN) of the AgentCore harness that generates the
+	// reply.
+	//
+	// This member is required.
+	AgentHarnessArn *string
+
+	// The name of the AgentCore harness endpoint. AgentCore uses DEFAULT when you
+	// omit this value.
+	HarnessQualifier *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreHarnessReplyEngine) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreHarnessReplyEngine)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreHarnessReplyEngine) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentHarnessArn != nil {
+		s.WriteString(schemas.AgentCoreHarnessReplyEngine_AgentHarnessArn, *v.AgentHarnessArn)
+	}
+	if v.HarnessQualifier != nil {
+		s.WriteString(schemas.AgentCoreHarnessReplyEngine_HarnessQualifier, *v.HarnessQualifier)
+	}
+}
+func (v *AgentCoreHarnessReplyEngine) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreHarnessReplyEngine, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCoreHarnessReplyEngine_AgentHarnessArn:
+			v.AgentHarnessArn = new(string)
+			return d.ReadString(schemas.AgentCoreHarnessReplyEngine_AgentHarnessArn, v.AgentHarnessArn)
+		case schemas.AgentCoreHarnessReplyEngine_HarnessQualifier:
+			v.HarnessQualifier = new(string)
+			return d.ReadString(schemas.AgentCoreHarnessReplyEngine_HarnessQualifier, v.HarnessQualifier)
+		}
+		return nil
+	})
+}
+
+// The Amazon Bedrock AgentCore Runtime that generates the reply.
+type AgentCoreRuntimeReplyEngine struct {
+
+	// The Amazon Resource Name (ARN) of the AgentCore Runtime that generates the
+	// reply.
+	//
+	// This member is required.
+	AgentRuntimeArn *string
+
+	// The name of the AgentCore Runtime endpoint. AgentCore uses DEFAULT when you
+	// omit this value.
+	RuntimeQualifier *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreRuntimeReplyEngine) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreRuntimeReplyEngine)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreRuntimeReplyEngine) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentRuntimeArn != nil {
+		s.WriteString(schemas.AgentCoreRuntimeReplyEngine_AgentRuntimeArn, *v.AgentRuntimeArn)
+	}
+	if v.RuntimeQualifier != nil {
+		s.WriteString(schemas.AgentCoreRuntimeReplyEngine_RuntimeQualifier, *v.RuntimeQualifier)
+	}
+}
+func (v *AgentCoreRuntimeReplyEngine) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreRuntimeReplyEngine, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCoreRuntimeReplyEngine_AgentRuntimeArn:
+			v.AgentRuntimeArn = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeReplyEngine_AgentRuntimeArn, v.AgentRuntimeArn)
+		case schemas.AgentCoreRuntimeReplyEngine_RuntimeQualifier:
+			v.RuntimeQualifier = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeReplyEngine_RuntimeQualifier, v.RuntimeQualifier)
+		}
+		return nil
+	})
+}
+
 // The result of an analysis can be used in conditions to trigger actions.
 // Analyses can inspect the email content and report a certain aspect of the email.
 type Analysis struct {
@@ -614,6 +702,61 @@ func (v *ArchiveFilters) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains the archived messages that belong to one conversation in one archive,
+// along with status information about completeness.
+type ArchiveMessageThread struct {
+
+	// The entries of the thread, ordered by ReceivedTimestamp and then by
+	// ArchivedMessageId . When Status is TRUNCATED , this list holds at most 100
+	// consecutive entries around the requested message.
+	//
+	// This member is required.
+	Messages []ArchiveThreadMessage
+
+	// Specifies whether Messages holds every archived message of the conversation.
+	// Valid values:
+	//
+	//   - COMPLETE – Messages holds every archived message of the conversation.
+	//
+	//   - TRUNCATED – The conversation has more archived messages than Messages holds.
+	//
+	// This member is required.
+	Status ArchiveThreadStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ArchiveMessageThread) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ArchiveMessageThread)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ArchiveMessageThread) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Messages != nil {
+		serializeArchiveThreadMessageList(s, schemas.ArchiveMessageThread_Messages, v.Messages)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ArchiveMessageThread_Status, string(v.Status))
+	}
+}
+func (v *ArchiveMessageThread) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ArchiveMessageThread, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ArchiveMessageThread_Messages:
+			return deserializeArchiveThreadMessageList(d, schemas.ArchiveMessageThread_Messages, &v.Messages)
+		case schemas.ArchiveMessageThread_Status:
+			var ev string
+			if err := d.ReadString(schemas.ArchiveMessageThread_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ArchiveThreadStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The retention policy for an email archive that specifies how long emails are
 // kept before being automatically deleted.
 //
@@ -729,6 +872,88 @@ func (v *ArchiveStringToEvaluateMemberAttribute) Deserialize(d smithy.ShapeDeser
 	}
 	v.Value = ArchiveStringEmailAttribute(s)
 	return nil
+}
+
+// Contains information about one archived message in a thread, including its
+// identifier, timestamp, and link state.
+type ArchiveThreadMessage struct {
+
+	// The archived message ID of the entry. You can use this ID with GetArchiveMessage
+	// and GetArchiveMessageContent .
+	//
+	// This member is required.
+	ArchivedMessageId *string
+
+	// How the entry relates to its parent entry in the thread. This is a logical
+	// parent-child relationship, not a hyperlink. Valid values:
+	//
+	//   - ROOT – The entry has no parent.
+	//
+	//   - LINKED – Exactly one entry of the thread is the parent.
+	//
+	//   - UNLINKED – The entry has a parent, but no entry of the thread is that parent.
+	//
+	//   - CONFLICT – The entry has a parent, and more than one entry of the thread
+	//   matches it.
+	//
+	// This member is required.
+	LinkState ArchiveThreadLinkState
+
+	// The time that orders the entry in the thread.
+	//
+	// This member is required.
+	ReceivedTimestamp *time.Time
+
+	// The archived message ID of the parent entry. This member is present only when
+	// LinkState is LINKED . When the thread Status is TRUNCATED , the parent can be
+	// outside Messages .
+	ParentArchivedMessageId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ArchiveThreadMessage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ArchiveThreadMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ArchiveThreadMessage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArchivedMessageId != nil {
+		s.WriteString(schemas.ArchiveThreadMessage_ArchivedMessageId, *v.ArchivedMessageId)
+	}
+	if v.LinkState != "" {
+		s.WriteString(schemas.ArchiveThreadMessage_LinkState, string(v.LinkState))
+	}
+	if v.ParentArchivedMessageId != nil {
+		s.WriteString(schemas.ArchiveThreadMessage_ParentArchivedMessageId, *v.ParentArchivedMessageId)
+	}
+	if v.ReceivedTimestamp != nil {
+		s.WriteTime(schemas.ArchiveThreadMessage_ReceivedTimestamp, *v.ReceivedTimestamp)
+	}
+}
+func (v *ArchiveThreadMessage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ArchiveThreadMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ArchiveThreadMessage_ArchivedMessageId:
+			v.ArchivedMessageId = new(string)
+			return d.ReadString(schemas.ArchiveThreadMessage_ArchivedMessageId, v.ArchivedMessageId)
+		case schemas.ArchiveThreadMessage_LinkState:
+			var ev string
+			if err := d.ReadString(schemas.ArchiveThreadMessage_LinkState, &ev); err != nil {
+				return err
+			}
+			v.LinkState = ArchiveThreadLinkState(ev)
+			return nil
+		case schemas.ArchiveThreadMessage_ParentArchivedMessageId:
+			v.ParentArchivedMessageId = new(string)
+			return d.ReadString(schemas.ArchiveThreadMessage_ParentArchivedMessageId, v.ParentArchivedMessageId)
+		case schemas.ArchiveThreadMessage_ReceivedTimestamp:
+			v.ReceivedTimestamp = new(time.Time)
+			return d.ReadTime(schemas.ArchiveThreadMessage_ReceivedTimestamp, v.ReceivedTimestamp)
+		}
+		return nil
+	})
 }
 
 // The action to send a bounce response for the email. When executed, this action
@@ -1751,6 +1976,13 @@ type IngressPoint struct {
 	// Mail Exchange (MX) record with this value to route emails to Mail Manager.
 	ARecord *string
 
+	// The identifier of the rule set resource associated with the ingress endpoint.
+	RuleSetId *string
+
+	// The identifier of the traffic policy resource associated with the ingress
+	// endpoint.
+	TrafficPolicyId *string
+
 	noSmithyDocumentSerde
 }
 
@@ -1770,8 +2002,14 @@ func (v *IngressPoint) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IngressPointName != nil {
 		s.WriteString(schemas.IngressPoint_IngressPointName, *v.IngressPointName)
 	}
+	if v.RuleSetId != nil {
+		s.WriteString(schemas.IngressPoint_RuleSetId, *v.RuleSetId)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.IngressPoint_Status, string(v.Status))
+	}
+	if v.TrafficPolicyId != nil {
+		s.WriteString(schemas.IngressPoint_TrafficPolicyId, *v.TrafficPolicyId)
 	}
 	if v.Type != "" {
 		s.WriteString(schemas.IngressPoint_Type, string(v.Type))
@@ -1789,6 +2027,9 @@ func (v *IngressPoint) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.IngressPoint_IngressPointName:
 			v.IngressPointName = new(string)
 			return d.ReadString(schemas.IngressPoint_IngressPointName, v.IngressPointName)
+		case schemas.IngressPoint_RuleSetId:
+			v.RuleSetId = new(string)
+			return d.ReadString(schemas.IngressPoint_RuleSetId, v.RuleSetId)
 		case schemas.IngressPoint_Status:
 			var ev string
 			if err := d.ReadString(schemas.IngressPoint_Status, &ev); err != nil {
@@ -1796,6 +2037,9 @@ func (v *IngressPoint) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = IngressPointStatus(ev)
 			return nil
+		case schemas.IngressPoint_TrafficPolicyId:
+			v.TrafficPolicyId = new(string)
+			return d.ReadString(schemas.IngressPoint_TrafficPolicyId, v.TrafficPolicyId)
 		case schemas.IngressPoint_Type:
 			var ev string
 			if err := d.ReadString(schemas.IngressPoint_Type, &ev); err != nil {
@@ -2249,6 +2493,39 @@ func (v *InvokeLambdaAction) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.InvokeLambdaAction_RoleArn:
 			v.RoleArn = new(string)
 			return d.ReadString(schemas.InvokeLambdaAction_RoleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// The Amazon Web Services Lambda function that generates the reply.
+type LambdaReplyEngine struct {
+
+	// The Amazon Resource Name (ARN) of the Lambda function to invoke.
+	//
+	// This member is required.
+	FunctionArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LambdaReplyEngine) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LambdaReplyEngine)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LambdaReplyEngine) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FunctionArn != nil {
+		s.WriteString(schemas.LambdaReplyEngine_FunctionArn, *v.FunctionArn)
+	}
+}
+func (v *LambdaReplyEngine) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LambdaReplyEngine, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LambdaReplyEngine_FunctionArn:
+			v.FunctionArn = new(string)
+			return d.ReadString(schemas.LambdaReplyEngine_FunctionArn, v.FunctionArn)
 		}
 		return nil
 	})
@@ -2937,6 +3214,167 @@ func (v *ReplaceRecipientAction) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The action to reply to the sender of the email. When executed, this action
+// sends the email to the engine that you specify. The engine generates the reply,
+// or tells the action not to send a reply. The action sends the reply with Amazon
+// SES.
+//
+// The action does not send a reply if the sender of the email is not
+// authenticated, or if the email is an automatic message, such as a bulk or
+// auto-submitted email.
+//
+// A rule can have one Reply action. A rule set can have up to 10 Reply actions.
+type ReplyAction struct {
+
+	// The engine that generates the reply.
+	//
+	// This member is required.
+	Engine ReplyEngine
+
+	// The email address that the reply is sent from. You can include a display name.
+	// For example, Example Support <support@example.com> . The value can have a
+	// maximum of 998 characters and cannot contain carriage returns or line feeds.
+	//
+	// This member is required.
+	FromEmailAddress *string
+
+	// The Amazon Resource Name (ARN) of the IAM role to use to invoke the engine and
+	// to send the reply.
+	//
+	// This member is required.
+	RoleArn *string
+
+	// A policy that states what to do in the case of failure. The action will fail if
+	// there are configuration errors. For example, the engine no longer exists.
+	ActionFailurePolicy ActionFailurePolicy
+
+	// The name of the Amazon SES configuration set to use when sending the reply.
+	ConfigurationSetName *string
+
+	// The maximum time in minutes that the email processing can be retried if the
+	// reply fails. The maximum value is 2160 minutes (36 hours).
+	RetryTimeMinutes *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ReplyAction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplyAction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReplyAction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionFailurePolicy != "" {
+		s.WriteString(schemas.ReplyAction_ActionFailurePolicy, string(v.ActionFailurePolicy))
+	}
+	if v.ConfigurationSetName != nil {
+		s.WriteString(schemas.ReplyAction_ConfigurationSetName, *v.ConfigurationSetName)
+	}
+	if v.Engine != nil {
+		serializeReplyEngine(s, schemas.ReplyAction_Engine, v.Engine)
+	}
+	if v.FromEmailAddress != nil {
+		s.WriteString(schemas.ReplyAction_FromEmailAddress, *v.FromEmailAddress)
+	}
+	if v.RetryTimeMinutes != nil {
+		s.WriteInt32(schemas.ReplyAction_RetryTimeMinutes, *v.RetryTimeMinutes)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.ReplyAction_RoleArn, *v.RoleArn)
+	}
+}
+func (v *ReplyAction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReplyAction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReplyAction_ActionFailurePolicy:
+			var ev string
+			if err := d.ReadString(schemas.ReplyAction_ActionFailurePolicy, &ev); err != nil {
+				return err
+			}
+			v.ActionFailurePolicy = ActionFailurePolicy(ev)
+			return nil
+		case schemas.ReplyAction_ConfigurationSetName:
+			v.ConfigurationSetName = new(string)
+			return d.ReadString(schemas.ReplyAction_ConfigurationSetName, v.ConfigurationSetName)
+		case schemas.ReplyAction_Engine:
+			return deserializeReplyEngine(d, schemas.ReplyAction_Engine, &v.Engine)
+		case schemas.ReplyAction_FromEmailAddress:
+			v.FromEmailAddress = new(string)
+			return d.ReadString(schemas.ReplyAction_FromEmailAddress, v.FromEmailAddress)
+		case schemas.ReplyAction_RetryTimeMinutes:
+			v.RetryTimeMinutes = new(int32)
+			return d.ReadInt32(schemas.ReplyAction_RetryTimeMinutes, v.RetryTimeMinutes)
+		case schemas.ReplyAction_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.ReplyAction_RoleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// The engine that generates the reply. You must specify exactly one member.
+//
+// The following types satisfy this interface:
+//
+//	ReplyEngineMemberAgentCoreHarness
+//	ReplyEngineMemberAgentCoreRuntime
+//	ReplyEngineMemberLambda
+type ReplyEngine interface {
+	isReplyEngine()
+}
+
+// An Amazon Bedrock AgentCore harness that generates the reply.
+type ReplyEngineMemberAgentCoreHarness struct {
+	Value AgentCoreHarnessReplyEngine
+
+	noSmithyDocumentSerde
+}
+
+func (*ReplyEngineMemberAgentCoreHarness) isReplyEngine() {}
+func (v *ReplyEngineMemberAgentCoreHarness) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplyEngine_AgentCoreHarness)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ReplyEngineMemberAgentCoreHarness) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An Amazon Bedrock AgentCore Runtime that generates the reply.
+type ReplyEngineMemberAgentCoreRuntime struct {
+	Value AgentCoreRuntimeReplyEngine
+
+	noSmithyDocumentSerde
+}
+
+func (*ReplyEngineMemberAgentCoreRuntime) isReplyEngine() {}
+func (v *ReplyEngineMemberAgentCoreRuntime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplyEngine_AgentCoreRuntime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ReplyEngineMemberAgentCoreRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An Amazon Web Services Lambda function that generates the reply.
+type ReplyEngineMemberLambda struct {
+	Value LambdaReplyEngine
+
+	noSmithyDocumentSerde
+}
+
+func (*ReplyEngineMemberLambda) isReplyEngine() {}
+func (v *ReplyEngineMemberLambda) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplyEngine_Lambda)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ReplyEngineMemberLambda) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // A result row containing metadata for an archived email message.
 type Row struct {
 
@@ -2972,6 +3410,12 @@ type Row struct {
 
 	// The timestamp of when the email was received.
 	ReceivedTimestamp *time.Time
+
+	// The message IDs in the References header. The list has at most 100 entries.
+	References []string
+
+	// The email addresses in the Reply-To header. The list has at most 100 entries.
+	ReplyTo []string
 
 	// The name of the host from which the email was received.
 	SenderHostname *string
@@ -3047,6 +3491,12 @@ func (v *Row) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ReceivedTimestamp != nil {
 		s.WriteTime(schemas.Row_ReceivedTimestamp, *v.ReceivedTimestamp)
 	}
+	if v.References != nil {
+		serializeEmailReferencesList(s, schemas.Row_References, v.References)
+	}
+	if v.ReplyTo != nil {
+		serializeEmailReplyToList(s, schemas.Row_ReplyTo, v.ReplyTo)
+	}
 	if v.SenderHostname != nil {
 		s.WriteString(schemas.Row_SenderHostname, *v.SenderHostname)
 	}
@@ -3107,6 +3557,10 @@ func (v *Row) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Row_ReceivedTimestamp:
 			v.ReceivedTimestamp = new(time.Time)
 			return d.ReadTime(schemas.Row_ReceivedTimestamp, v.ReceivedTimestamp)
+		case schemas.Row_References:
+			return deserializeEmailReferencesList(d, schemas.Row_References, &v.References)
+		case schemas.Row_ReplyTo:
+			return deserializeEmailReplyToList(d, schemas.Row_ReplyTo, &v.ReplyTo)
 		case schemas.Row_SenderHostname:
 			v.SenderHostname = new(string)
 			return d.ReadString(schemas.Row_SenderHostname, v.SenderHostname)
@@ -3138,10 +3592,12 @@ func (v *Row) Deserialize(d smithy.ShapeDeserializer) error {
 
 // A rule contains conditions, "unless conditions" and actions. For each envelope
 // recipient of an email, if all conditions match and none of the "unless
-// conditions" match, then all of the actions are executed sequentially. If no
-// conditions are provided, the rule always applies and the actions are implicitly
-// executed. If only "unless conditions" are provided, the rule applies if the
-// email does not match the evaluation of the "unless conditions".
+// conditions" match, then all of the actions are executed sequentially. Conditions
+// on TO or CC check the message headers, which are the same for every recipient;
+// use RECIPIENT to evaluate each recipient separately. If no conditions are
+// provided, the rule always applies and the actions are implicitly executed. If
+// only "unless conditions" are provided, the rule applies if the email does not
+// match the evaluation of the "unless conditions".
 type Rule struct {
 
 	// The list of actions to execute when the conditions match the incoming email,
@@ -3217,6 +3673,7 @@ func (v *Rule) Deserialize(d smithy.ShapeDeserializer) error {
 //	RuleActionMemberPublishToSns
 //	RuleActionMemberRelay
 //	RuleActionMemberReplaceRecipient
+//	RuleActionMemberReply
 //	RuleActionMemberSend
 //	RuleActionMemberWriteToS3
 type RuleAction interface {
@@ -3393,6 +3850,25 @@ func (v *RuleActionMemberReplaceRecipient) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *RuleActionMemberReplaceRecipient) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// This action sends a reply to the sender of the email. An engine that you
+// specify generates the reply. The engine is an Amazon Web Services Lambda
+// function or an Amazon Bedrock AgentCore Runtime.
+type RuleActionMemberReply struct {
+	Value ReplyAction
+
+	noSmithyDocumentSerde
+}
+
+func (*RuleActionMemberReply) isRuleAction() {}
+func (v *RuleActionMemberReply) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuleAction_Reply)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RuleActionMemberReply) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -3817,6 +4293,9 @@ type RuleIsInAddressList struct {
 	AddressLists []string
 
 	// The email attribute that needs to be evaluated against the address list.
+	// RECIPIENT checks each envelope recipient separately. TO and CC check the
+	// message headers, which are the same for every recipient, so the condition is
+	// true for all recipients if any header address is on the address list.
 	//
 	// This member is required.
 	Attribute RuleAddressListEmailAttribute
@@ -4870,6 +5349,7 @@ func (*UnknownUnionMember) isIngressTlsProtocolToEvaluate()   {}
 func (*UnknownUnionMember) isNetworkConfiguration()           {}
 func (*UnknownUnionMember) isPolicyCondition()                {}
 func (*UnknownUnionMember) isRelayAuthentication()            {}
+func (*UnknownUnionMember) isReplyEngine()                    {}
 func (*UnknownUnionMember) isRuleAction()                     {}
 func (*UnknownUnionMember) isRuleBooleanToEvaluate()          {}
 func (*UnknownUnionMember) isRuleCondition()                  {}

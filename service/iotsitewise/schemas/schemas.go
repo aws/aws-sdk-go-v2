@@ -85,6 +85,7 @@ var e65c8,
 	ewXFO,
 	eDoWN,
 	ensuX,
+	eXYNg,
 	eUEed,
 	eMyUI,
 	eGO4i,
@@ -172,6 +173,7 @@ var e65c8,
 	eZu5n,
 	eiwcJ,
 	eQe8O,
+	eLGxF,
 	eP6Tl,
 	eJaVW,
 	eNt70,
@@ -219,6 +221,8 @@ var e65c8,
 	eU6g2, ecD6s, e69as, ecHWa,
 	ennph, eFbom, emBeH, emmhK, edPOc, eatoc, eMHqa,
 	ev8pW,
+	espDp, erYI9,
+	eKR16, enfd8, eLwDY, eOKW6,
 	eJNGF, eE5CV,
 	eT1H4, eWBFc, eHsuC, eOtOz, e2Spb, eihYC, eZTDb,
 	erxhM, efie1,
@@ -380,7 +384,8 @@ var e65c8,
 	e7Gy3, eQdRV, ei0Du, eY39y, eChwU,
 	ew8M7, eZ0DZ, ePTyB,
 	eZOjZ, eE3sX, el6b1, e3wnB, eaHQV,
-	en6Ko, eP4za, eCEpa, eklYR, ecRv7, eAXje, e6ct9, e76DC, eWLp3, eqZaO, ew5Gq,
+	en6Ko, eP4za, eCEpa, eklYR, ecRv7, eDeUl, eAXje, e6ct9, e76DC, eWLp3, eqZaO, ew5Gq,
+	ezIfo,
 	eygML, eogNW,
 	eUO2V, ea8jC, eJAGG, eLfRb, eFYbf, ele6U,
 	e3Y55, eUFkn, eUjBi, eUktT,
@@ -509,6 +514,7 @@ var e65c8,
 	eFWWM, ej7HY,
 	eXYn8, eXjIu, emeXx, e9ZDy, eckhY, eGr1D, eXB3v,
 	eGAhC, ehs7T,
+	e2QRt,
 	euxLH, e6NFZ, eOxI2, eMVvy, erefa, eJbbL, eDZsb,
 	eLZtt, edNqE, enxS0, ed5B1, ez3qJ,
 	egWQy, etJ3a,
@@ -685,6 +691,7 @@ var e65c8,
 	eZovE, eOGMB,
 	e61Kg, esMNG,
 	ejcLz, e3E9g, ew62l, ewdty, eQzqD, emFTN,
+	e3qxn, e887G,
 	epHzA, etCB1,
 	eE5RQ,
 	eYnLy, eckkX,
@@ -836,7 +843,7 @@ var e65c8,
 	eM3c9, eVMMp, estaY, e8Bk2,
 	ey53g, eJ4H3, eDKgY, ev8j9, exUn2,
 	edHXi, eW7Hx, eijjC,
-	eVvIa, eYHCu, eW0Ag, eyDWP, e5PvL, eEQ4U, eh1Lj, efFEn,
+	eVvIa, eYHCu, eW0Ag, eyDWP, e5PvL, epvKp, eEQ4U, eh1Lj, efFEn,
 	eX5gs, e0zBt, e3EvN, eEciN, e4RR3,
 	eMZv8, eqruy, eAGHM, eZntc, elsrU, ecf4l, e8cpS, eCwAW, eB3qF, esR9C, e2eaF, ebsgw, eWL1M,
 	efQzy, eE3H9, ePY73, eO90F, e41HN, eB560,
@@ -865,6 +872,8 @@ var e65c8,
 	e9MlC, e78dP, eSrj8, evhLt,
 	eWmt3, eUF3t,
 	eD1FP, eOjX7,
+	eRvcn, eFXX8, e8qDT, ejrFA,
+	ep3i8, edHv4,
 	evTPQ, eCggH, e5zeN,
 	eK9d5, er2Uv,
 	eHh7w, euha8, e4WZs,
@@ -919,9 +928,9 @@ var e65c8,
 	evhcJ, ectLp,
 	eD6v3, eHR5u,
 	eLYgL, em4DD, ec3oE, eFGVx, evwXb, eUWCN,
-	egovE, eHjjP, eIrIs, es6TT, eYH30, ewnfD, enUmE, exkfr, elW8M, elRvV, eESYC, e0XUE, etoJQ,
+	egovE, eHjjP, eIrIs, es6TT, eYH30, ewnfD, enUmE, exkfr, elW8M, elRvV, eESYC, eoM3H, efUaj, eA9qs, e0XUE, etoJQ,
 	eCgXu, eKM4E, ehNLE, eSZMk,
-	e6Jzr, eEKPw, eaXfM, eqG9Q, ebgX0, e2Par, ei6a2, eWgiV, evWUP, eytXf, eyUbQ,
+	e6Jzr, eEKPw, eaXfM, eqG9Q, ebgX0, e2Par, ei6a2, eYzpk, eWgiV, evWUP, eytXf, eyUbQ,
 	enWFf, e3cgh,
 	eZbto, eTNgV, eRU1d, eWCbl, eynyY, e4Lwi, e2boo, eM9qC, eLEvD, ejIIY, eqm2m, eqjVF, eqeP3, em3Tp, enSxQ, eKWj0, ePUvX, ejmch,
 	eU3xt, emYWd,
@@ -1038,7 +1047,9 @@ var e65c8,
 	e3YSE,
 	eovMh, eQi0U, eYDZt, eHBml, eMMBF, eDWqB, eZq7v, e69pj,
 	eLvtX, eKLJp, eGREN, eqDNY, e3P0m, eY2yY, eEeZC, eAIa9, erGaR,
-	eeQDg, eSVOu, eoYLu, eyi6E, eGVqo, eLdcF, eoUZQ,
+	ezP05, eJ7ak, eGq6V, erody, ekYd0, e7A46,
+	eGyup, exmsK, evfIF,
+	eeQDg, eSVOu, eoYLu, eyi6E, eGVqo, eLdcF, epukT, eoUZQ,
 	eqRMM, e3XSJ,
 	ejYnx, eMxnh, eSy66, e72Vk,
 	erND3, e7Bva, e0oD5,
@@ -1066,7 +1077,7 @@ var e65c8,
 	e8Ado, eTTdl, ePqYn, exAfe,
 	ePZ4W, eFleP, eUX9f,
 	ewI6Q, ejhbm, e0ZXu,
-	e4YQ9, ehu2D, ea4tF, e4KVy, elhsh, eBdSH,
+	e4YQ9, ehu2D, ea4tF, e4KVy, elhsh, eMXBU, eBdSH,
 	e4mMf, eDtRz, e7MtR,
 	e9rgS, epE0J, eBQqM, ehcMi, eKQ4b, ebuaj, emiBm, e0vG9, exxF7, ed6sZ, ehqBe, e04S7,
 	e3GQM, eohWE,
@@ -1119,6 +1130,7 @@ var iqBH1 = n("DeleteDashboard")
 var iwXFO = n("DeleteDataset")
 var iDoWN = n("DeleteGateway")
 var insuX = n("DeletePipeline")
+var iXYNg = n("DeletePipelineExecutionArtifacts")
 var iUEed = n("DeletePortal")
 var iMyUI = n("DeleteProject")
 var iGO4i = n("DeleteTask")
@@ -1206,6 +1218,7 @@ var iHDz5 = n("PutAssetModelInterfaceRelationship")
 var iZu5n = n("PutDefaultEncryptionConfiguration")
 var iiwcJ = n("PutLoggingOptions")
 var iQe8O = n("PutStorageConfiguration")
+var iLGxF = n("RedrivePipelineExecution")
 var iP6Tl = n("StartPipelineExecution")
 var iJaVW = n("StartQuery")
 var iNt70 = n("StartSearch")
@@ -1253,6 +1266,8 @@ var ivCPf = n("ApplicationName")
 var iU6g2 = n("ApplicationStatus")
 var innph = n("ApplicationSummary")
 var iv8pW = n("ARN")
+var ispDp = n("ArtifactsPersistenceConfiguration")
+var iKR16 = n("ArtifactsPersistenceStatus")
 var iJNGF = n("AssetBindingValueFilter")
 var iT1H4 = n("AssetCompositeModel")
 var irxhM = n("AssetCompositeModelPath")
@@ -1415,6 +1430,7 @@ var i7Gy3 = n("ComputeNode")
 var iw8M7 = n("ComputeNodeEnvironmentVariablesMap")
 var iZOjZ = n("ComputeNodeErrorCode")
 var in6Ko = n("ComputeNodeExecutionDetails")
+var izIfo = n("ComputeNodeExecutionDetailsAttemptNumberInteger")
 var iygML = n("ComputeNodeExecutionDetailsList")
 var iUO2V = n("ComputeNodeExecutionState")
 var i3Y55 = n("ComputeNodeExecutionStateDetails")
@@ -1543,6 +1559,7 @@ var i5QOU = n("FailedDataSegmentDeletion")
 var iFWWM = n("FailedDataSegmentDeletions")
 var iXYn8 = n("FailedDataSegmentDisassociation")
 var iGAhC = n("FailedDataSegmentDisassociations")
+var i2QRt = n("FailedExecutionRetentionInHours")
 var iuxLH = n("File")
 var iLZtt = n("FileFormat")
 var igWQy = n("Files")
@@ -1719,6 +1736,7 @@ var iQZiT = n("QuerySummary")
 var iZovE = n("QuerySummaryList")
 var i61Kg = n("QueryTimeoutException")
 var ijcLz = n("RawValueType")
+var i3qxn = n("RedriveComputeNodeNameList")
 var ipHzA = n("Reference")
 var iE5RQ = n("Resolution")
 var iYnLy = n("ResolveTo")
@@ -1899,6 +1917,8 @@ var iQ2lP = n("DeleteDashboardResponse")
 var i9MlC = n("DeleteDatasetRequest")
 var iWmt3 = n("DeleteDatasetResponse")
 var iD1FP = n("DeleteGatewayRequest")
+var iRvcn = n("DeletePipelineExecutionArtifactsRequest")
+var ip3i8 = n("DeletePipelineExecutionArtifactsResponse")
 var ivTPQ = n("DeletePipelineRequest")
 var iK9d5 = n("DeletePipelineResponse")
 var iHh7w = n("DeletePortalRequest")
@@ -2072,6 +2092,8 @@ var ipy5g = n("PutLoggingOptionsRequest")
 var i3YSE = n("PutLoggingOptionsResponse")
 var iovMh = n("PutStorageConfigurationRequest")
 var iLvtX = n("PutStorageConfigurationResponse")
+var izP05 = n("RedrivePipelineExecutionRequest")
+var iGyup = n("RedrivePipelineExecutionResponse")
 var ieQDg = n("StartPipelineExecutionRequest")
 var iqRMM = n("StartPipelineExecutionResponse")
 var ijYnx = n("StartQueryRequest")
@@ -2244,414 +2266,420 @@ var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method
 	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}",
 	Code: 200}}, DirectMask: 0x2}
 var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/portals/{portalId}",
+	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/artifacts",
 	Code: 202}}, DirectMask: 0x2}
 var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/portals/{portalId}",
+	Code: 202}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/projects/{projectId}",
 	Code: 204}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workspaces/{workspaceName}/tasks/{taskName}",
 	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/timeseries/delete",
 	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workspaces/{workspaceName}",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/access-policies/{accessPolicyId}",
 	Code: 200}}, DirectMask: 0x2}
 var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/actions/{actionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/applications/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/assets/{assetId}",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/assets/{assetId}/composite-models/{assetCompositeModelId}",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/asset-models/{assetModelId}",
-	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}",
-	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship",
-	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/assets/{assetId}/properties/{propertyId}",
-	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/computation-models/{computationModelId}",
-	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/computation-models/{computationModelId}/execution-summary",
-	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/dashboards/{dashboardId}",
-	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/datasets/{datasetId}",
-	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/dataset-export-jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configuration/account/encryption",
-	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/enrichment-jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/executions/{executionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/20200301/gateways/{gatewayId}",
-	Code: 200}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/20200301/gateways/{gatewayId}/capability/{capabilityNamespace}",
-	Code: 200}}, DirectMask: 0x2}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/logging",
-	Code: 200}}, DirectMask: 0x2}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}",
-	Code: 200}}, DirectMask: 0x2}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/portals/{portalId}",
-	Code: 200}}, DirectMask: 0x2}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/projects/{projectId}",
-	Code: 200}}, DirectMask: 0x2}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/queries/{queryId}",
-	Code: 200}}, DirectMask: 0x2}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/searches/{searchId}",
-	Code: 200}}, DirectMask: 0x2}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configuration/account/storage",
-	Code: 200}}, DirectMask: 0x2}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/tasks/{taskName}",
-	Code: 200}}, DirectMask: 0x2}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/timeseries/describe",
-	Code: 200}}, DirectMask: 0x2}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}",
-	Code: 200}}, DirectMask: 0x2}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/assets/{assetId}/disassociate",
-	Code: 200}}, DirectMask: 0x2}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/timeseries/disassociate",
-	Code: 200}}, DirectMask: 0x2}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/actions",
-	Code: 202}}, DirectMask: 0x2}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/queries/execution",
-	Code: 200}}, DirectMask: 0x2}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/properties/aggregates",
-	Code: 200}}, DirectMask: 0x2}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/properties/latest",
-	Code: 200}}, DirectMask: 0x2}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/properties/history",
-	Code: 200}}, DirectMask: 0x2}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceName}/get-capture-data",
-	Code: 200}}, DirectMask: 0x2}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/properties/interpolated",
-	Code: 200}}, DirectMask: 0x2}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/queries/{queryId}/results",
-	Code: 200}}, DirectMask: 0x2}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/searches/{searchId}/results",
-	Code: 200}}, DirectMask: 0x2}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/assistant/invocation",
-	Code: 200}}, DirectMask: 0x2}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/access-policies",
-	Code: 200}}, DirectMask: 0x2}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/actions",
-	Code: 200}}, DirectMask: 0x2}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications",
-	Code: 200}}, DirectMask: 0x2}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/asset-models/{assetModelId}/composite-models",
-	Code: 200}}, DirectMask: 0x2}
-var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/asset-models/{assetModelId}/properties",
-	Code: 200}}, DirectMask: 0x2}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/asset-models",
-	Code: 200}}, DirectMask: 0x2}
-var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/assets/{assetId}/properties",
-	Code: 200}}, DirectMask: 0x2}
-var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/assets/{assetId}/assetRelationships",
-	Code: 200}}, DirectMask: 0x2}
-var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/assets",
-	Code: 200}}, DirectMask: 0x2}
-var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/assets/{assetId}/hierarchies",
-	Code: 200}}, DirectMask: 0x2}
-var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/asset-models/{assetModelId}/composition-relationships",
-	Code: 200}}, DirectMask: 0x2}
-var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/computation-models/data-binding-usages",
-	Code: 200}}, DirectMask: 0x2}
-var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/computation-models/{computationModelId}/resolve-to-resources",
-	Code: 200}}, DirectMask: 0x2}
-var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/computation-models",
-	Code: 200}}, DirectMask: 0x2}
-var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/dashboards",
-	Code: 200}}, DirectMask: 0x2}
-var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/datasets/{datasetId}/data-segment-relationships",
-	Code: 200}}, DirectMask: 0x2}
-var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/datasets/{datasetId}/data-segments",
-	Code: 200}}, DirectMask: 0x2}
-var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/dataset-export-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/datasets",
-	Code: 200}}, DirectMask: 0x2}
-var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/enrichment-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/executions",
-	Code: 200}}, DirectMask: 0x2}
-var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/20200301/gateways",
-	Code: 200}}, DirectMask: 0x2}
-var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/interface/{interfaceAssetModelId}/asset-models",
-	Code: 200}}, DirectMask: 0x2}
-var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions",
-	Code: 200}}, DirectMask: 0x2}
-var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/pipelines",
-	Code: 200}}, DirectMask: 0x2}
-var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/portals",
-	Code: 200}}, DirectMask: 0x2}
-var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/projects/{projectId}/assets",
-	Code: 200}}, DirectMask: 0x2}
-var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/projects",
-	Code: 200}}, DirectMask: 0x2}
-var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/queries",
-	Code: 200}}, DirectMask: 0x2}
-var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceName}/searches/list",
-	Code: 200}}, DirectMask: 0x2}
-var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceName}/tasks",
-	Code: 200}}, DirectMask: 0x2}
-var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/timeseries",
-	Code: 200}}, DirectMask: 0x2}
-var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces",
-	Code: 200}}, DirectMask: 0x2}
-var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship",
-	Code: 202}}, DirectMask: 0x2}
-var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/configuration/account/encryption",
-	Code: 200}}, DirectMask: 0x2}
-var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/logging",
-	Code: 200}}, DirectMask: 0x2}
-var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/configuration/account/storage",
-	Code: 200}}, DirectMask: 0x2}
-var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions",
-	Code: 202}}, DirectMask: 0x2}
-var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceName}/queries",
-	Code: 202}}, DirectMask: 0x2}
-var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceName}/searches",
-	Code: 202}}, DirectMask: 0x2}
-var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/access-policies/{accessPolicyId}",
 	Code: 200}}, DirectMask: 0x2}
-var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/actions/{actionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/applications/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/assets/{assetId}",
-	Code: 202}}, DirectMask: 0x2}
-var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/assets/{assetId}/composite-models/{assetCompositeModelId}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/asset-models/{assetModelId}",
-	Code: 202}}, DirectMask: 0x2}
-var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}",
-	Code: 202}}, DirectMask: 0x2}
-var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/assets/{assetId}/properties/{propertyId}",
 	Code: 200}}, DirectMask: 0x2}
-var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/computation-models/{computationModelId}",
-	Code: 202}}, DirectMask: 0x2}
-var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/computation-models/{computationModelId}/execution-summary",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/dashboards/{dashboardId}",
 	Code: 200}}, DirectMask: 0x2}
-var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/datasets/{datasetId}",
-	Code: 202}}, DirectMask: 0x2}
-var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/dataset-export-jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configuration/account/encryption",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/enrichment-jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/executions/{executionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/20200301/gateways/{gatewayId}",
 	Code: 200}}, DirectMask: 0x2}
-var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/20200301/gateways/{gatewayId}/capability",
-	Code: 201}}, DirectMask: 0x2}
-var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/20200301/gateways/{gatewayId}/capability/{capabilityNamespace}",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/logging",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}",
 	Code: 200}}, DirectMask: 0x2}
-var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/portals/{portalId}",
-	Code: 202}}, DirectMask: 0x2}
-var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/projects/{projectId}",
 	Code: 200}}, DirectMask: 0x2}
-var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/queries/{queryId}",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/searches/{searchId}",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configuration/account/storage",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workspaces/{workspaceName}/tasks/{taskName}",
 	Code: 200}}, DirectMask: 0x2}
-var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/timeseries/describe",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workspaces/{workspaceName}",
 	Code: 200}}, DirectMask: 0x2}
-var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t157 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t158 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t159 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t160 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t161 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t162 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t163 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t164 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t165 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t166 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t167 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t168 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t169 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t170 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t171 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "alias"}}, DirectMask: 0x10}
-var t172 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetId"}}, DirectMask: 0x10}
-var t173 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "propertyId"}}, DirectMask: 0x10}
-var t174 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Match"}}, DirectMask: 0x80}
-var t175 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-None-Match"}}, DirectMask: 0x80}
-var t176 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Match-For-Version-Type"}}, DirectMask: 0x80}
-var t177 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
-var t178 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "workspaceName"}}, DirectMask: 0x10}
-var t179 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "excludeProperties"}}, DirectMask: 0x10}
-var t180 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetModelVersion"}}, DirectMask: 0x10}
-var t181 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
-var t182 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resolveToResourceType"}}, DirectMask: 0x10}
-var t183 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resolveToResourceId"}}, DirectMask: 0x10}
-var t184 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "computationModelVersion"}}, DirectMask: 0x10}
-var t185 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datasetVersion"}}, DirectMask: 0x10}
-var t186 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t187 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t188 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
-var t189 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "propertyAlias"}}, DirectMask: 0x10}
-var t190 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "aggregateTypes"}}, DirectMask: 0x10}
-var t191 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resolution"}}, DirectMask: 0x10}
-var t192 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "qualities"}}, DirectMask: 0x10}
-var t193 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startDate"}}, DirectMask: 0x10}
-var t194 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endDate"}}, DirectMask: 0x10}
-var t195 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeOrdering"}}, DirectMask: 0x10}
-var t196 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeInSeconds"}}, DirectMask: 0x10}
-var t197 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeOffsetInNanos"}}, DirectMask: 0x10}
-var t198 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeInSeconds"}}, DirectMask: 0x10}
-var t199 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeOffsetInNanos"}}, DirectMask: 0x10}
-var t200 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "quality"}}, DirectMask: 0x10}
-var t201 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "intervalInSeconds"}}, DirectMask: 0x10}
-var t202 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
-var t203 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "intervalWindowInSeconds"}}, DirectMask: 0x10}
-var t204 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t205 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-iotsitewise-assistant-conversation-id"}}, DirectMask: 0x80}
-var t206 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identityType"}}, DirectMask: 0x10}
-var t207 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identityId"}}, DirectMask: 0x10}
-var t208 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
-var t209 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
-var t210 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "iamArn"}}, DirectMask: 0x10}
-var t211 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "targetResourceType"}}, DirectMask: 0x10}
-var t212 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "targetResourceId"}}, DirectMask: 0x10}
-var t213 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter"}}, DirectMask: 0x10}
-var t214 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetModelTypes"}}, DirectMask: 0x10}
-var t215 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "traversalType"}}, DirectMask: 0x10}
-var t216 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetModelId"}}, DirectMask: 0x10}
-var t217 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "hierarchyId"}}, DirectMask: 0x10}
-var t218 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "traversalDirection"}}, DirectMask: 0x10}
-var t219 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "computationModelType"}}, DirectMask: 0x10}
-var t220 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "projectId"}}, DirectMask: 0x10}
-var t221 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceType"}}, DirectMask: 0x10}
-var t222 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datasetType"}}, DirectMask: 0x10}
-var t223 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datasetId"}}, DirectMask: 0x10}
-var t224 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeSeriesId"}}, DirectMask: 0x10}
-var t225 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t226 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobType"}}, DirectMask: 0x10}
-var t227 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "actionType"}}, DirectMask: 0x10}
-var t228 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
-var t229 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeAfter"}}, DirectMask: 0x10}
-var t230 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeBefore"}}, DirectMask: 0x10}
-var t231 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeAfter"}}, DirectMask: 0x10}
-var t232 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeBefore"}}, DirectMask: 0x10}
-var t233 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "portalId"}}, DirectMask: 0x10}
-var t234 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t235 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "aliasPrefix"}}, DirectMask: 0x10}
-var t236 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeSeriesType"}}, DirectMask: 0x10}
-var t237 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/assets/{assetId}/disassociate",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/timeseries/disassociate",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/actions",
+	Code: 202}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/queries/execution",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/properties/aggregates",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/properties/latest",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/properties/history",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceName}/get-capture-data",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/properties/interpolated",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/queries/{queryId}/results",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/searches/{searchId}/results",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/assistant/invocation",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/access-policies",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/actions",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/asset-models/{assetModelId}/composite-models",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/asset-models/{assetModelId}/properties",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/asset-models",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/assets/{assetId}/properties",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/assets/{assetId}/assetRelationships",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/assets",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/assets/{assetId}/hierarchies",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/asset-models/{assetModelId}/composition-relationships",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/computation-models/data-binding-usages",
+	Code: 200}}, DirectMask: 0x2}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/computation-models/{computationModelId}/resolve-to-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/computation-models",
+	Code: 200}}, DirectMask: 0x2}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/dashboards",
+	Code: 200}}, DirectMask: 0x2}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/datasets/{datasetId}/data-segment-relationships",
+	Code: 200}}, DirectMask: 0x2}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/datasets/{datasetId}/data-segments",
+	Code: 200}}, DirectMask: 0x2}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/dataset-export-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/datasets",
+	Code: 200}}, DirectMask: 0x2}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/enrichment-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/executions",
+	Code: 200}}, DirectMask: 0x2}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/20200301/gateways",
+	Code: 200}}, DirectMask: 0x2}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/interface/{interfaceAssetModelId}/asset-models",
+	Code: 200}}, DirectMask: 0x2}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions",
+	Code: 200}}, DirectMask: 0x2}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/pipelines",
+	Code: 200}}, DirectMask: 0x2}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/portals",
+	Code: 200}}, DirectMask: 0x2}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/projects/{projectId}/assets",
+	Code: 200}}, DirectMask: 0x2}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/projects",
+	Code: 200}}, DirectMask: 0x2}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/queries",
+	Code: 200}}, DirectMask: 0x2}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceName}/searches/list",
+	Code: 200}}, DirectMask: 0x2}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceName}/tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/timeseries",
+	Code: 200}}, DirectMask: 0x2}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces",
+	Code: 200}}, DirectMask: 0x2}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship",
+	Code: 202}}, DirectMask: 0x2}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/configuration/account/encryption",
+	Code: 200}}, DirectMask: 0x2}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/logging",
+	Code: 200}}, DirectMask: 0x2}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/configuration/account/storage",
+	Code: 200}}, DirectMask: 0x2}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/redrive",
+	Code: 202}}, DirectMask: 0x2}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions",
+	Code: 202}}, DirectMask: 0x2}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceName}/queries",
+	Code: 202}}, DirectMask: 0x2}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceName}/searches",
+	Code: 202}}, DirectMask: 0x2}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/access-policies/{accessPolicyId}",
+	Code: 200}}, DirectMask: 0x2}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/assets/{assetId}",
+	Code: 202}}, DirectMask: 0x2}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/asset-models/{assetModelId}",
+	Code: 202}}, DirectMask: 0x2}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}",
+	Code: 202}}, DirectMask: 0x2}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/assets/{assetId}/properties/{propertyId}",
+	Code: 200}}, DirectMask: 0x2}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/computation-models/{computationModelId}",
+	Code: 202}}, DirectMask: 0x2}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/dashboards/{dashboardId}",
+	Code: 200}}, DirectMask: 0x2}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/datasets/{datasetId}",
+	Code: 202}}, DirectMask: 0x2}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/20200301/gateways/{gatewayId}",
+	Code: 200}}, DirectMask: 0x2}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/20200301/gateways/{gatewayId}/capability",
+	Code: 201}}, DirectMask: 0x2}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceName}/pipelines/{pipelineName}",
+	Code: 200}}, DirectMask: 0x2}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/portals/{portalId}",
+	Code: 202}}, DirectMask: 0x2}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/projects/{projectId}",
+	Code: 200}}, DirectMask: 0x2}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceName}/tasks/{taskName}",
+	Code: 200}}, DirectMask: 0x2}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t159 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t160 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t161 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t162 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t163 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t164 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t165 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t166 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t167 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t168 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t169 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t170 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t171 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t172 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t173 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "alias"}}, DirectMask: 0x10}
+var t174 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetId"}}, DirectMask: 0x10}
+var t175 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "propertyId"}}, DirectMask: 0x10}
+var t176 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Match"}}, DirectMask: 0x80}
+var t177 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-None-Match"}}, DirectMask: 0x80}
+var t178 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Match-For-Version-Type"}}, DirectMask: 0x80}
+var t179 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t180 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "workspaceName"}}, DirectMask: 0x10}
+var t181 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "excludeProperties"}}, DirectMask: 0x10}
+var t182 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetModelVersion"}}, DirectMask: 0x10}
+var t183 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
+var t184 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resolveToResourceType"}}, DirectMask: 0x10}
+var t185 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resolveToResourceId"}}, DirectMask: 0x10}
+var t186 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "computationModelVersion"}}, DirectMask: 0x10}
+var t187 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datasetVersion"}}, DirectMask: 0x10}
+var t188 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t189 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t190 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
+var t191 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "propertyAlias"}}, DirectMask: 0x10}
+var t192 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "aggregateTypes"}}, DirectMask: 0x10}
+var t193 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resolution"}}, DirectMask: 0x10}
+var t194 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "qualities"}}, DirectMask: 0x10}
+var t195 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startDate"}}, DirectMask: 0x10}
+var t196 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endDate"}}, DirectMask: 0x10}
+var t197 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeOrdering"}}, DirectMask: 0x10}
+var t198 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeInSeconds"}}, DirectMask: 0x10}
+var t199 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeOffsetInNanos"}}, DirectMask: 0x10}
+var t200 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeInSeconds"}}, DirectMask: 0x10}
+var t201 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeOffsetInNanos"}}, DirectMask: 0x10}
+var t202 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "quality"}}, DirectMask: 0x10}
+var t203 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "intervalInSeconds"}}, DirectMask: 0x10}
+var t204 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t205 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "intervalWindowInSeconds"}}, DirectMask: 0x10}
+var t206 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t207 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-iotsitewise-assistant-conversation-id"}}, DirectMask: 0x80}
+var t208 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identityType"}}, DirectMask: 0x10}
+var t209 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identityId"}}, DirectMask: 0x10}
+var t210 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t211 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
+var t212 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "iamArn"}}, DirectMask: 0x10}
+var t213 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "targetResourceType"}}, DirectMask: 0x10}
+var t214 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "targetResourceId"}}, DirectMask: 0x10}
+var t215 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter"}}, DirectMask: 0x10}
+var t216 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetModelTypes"}}, DirectMask: 0x10}
+var t217 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "traversalType"}}, DirectMask: 0x10}
+var t218 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assetModelId"}}, DirectMask: 0x10}
+var t219 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "hierarchyId"}}, DirectMask: 0x10}
+var t220 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "traversalDirection"}}, DirectMask: 0x10}
+var t221 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "computationModelType"}}, DirectMask: 0x10}
+var t222 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "projectId"}}, DirectMask: 0x10}
+var t223 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceType"}}, DirectMask: 0x10}
+var t224 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datasetType"}}, DirectMask: 0x10}
+var t225 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datasetId"}}, DirectMask: 0x10}
+var t226 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeSeriesId"}}, DirectMask: 0x10}
+var t227 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t228 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobType"}}, DirectMask: 0x10}
+var t229 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "actionType"}}, DirectMask: 0x10}
+var t230 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t231 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeAfter"}}, DirectMask: 0x10}
+var t232 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTimeBefore"}}, DirectMask: 0x10}
+var t233 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeAfter"}}, DirectMask: 0x10}
+var t234 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTimeBefore"}}, DirectMask: 0x10}
+var t235 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "portalId"}}, DirectMask: 0x10}
+var t236 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t237 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "aliasPrefix"}}, DirectMask: 0x10}
+var t238 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "timeSeriesType"}}, DirectMask: 0x10}
+var t239 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
 var mrhKV = l(&seVOu)
 var mOs40 = l(&sOY6X)
@@ -2670,6 +2698,8 @@ var mbHpL = l(&sotTW, &sZFWG)
 var mzHcs = l(&s6yKz)
 var mU6g2 = l(&scD6s, &s69as, &scHWa)
 var mnnph = l(&sFbom, &smBeH, &smmhK, &sdPOc, &satoc, &sMHqa)
+var mspDp = l(&srYI9)
+var mKR16 = l(&snfd8, &sLwDY, &sOKW6)
 var mJNGF = l(&sE5CV)
 var mT1H4 = l(&sWBFc, &sHsuC, &sOtOz, &s2Spb, &sihYC, &sZTDb)
 var mrxhM = l(&sfie1)
@@ -2811,7 +2841,7 @@ var moewM = l(&s1rgg, &szNm3)
 var m7Gy3 = l(&sQdRV, &si0Du, &sY39y, &sChwU)
 var mw8M7 = l(&sZ0DZ, &sPTyB)
 var mZOjZ = l(&sE3sX, &sl6b1, &s3wnB, &saHQV)
-var mn6Ko = lh(&hn6Ko, &sP4za, &sCEpa, &sklYR, &scRv7, &sAXje, &s6ct9, &s76DC, &sWLp3, &sqZaO, &sw5Gq)
+var mn6Ko = lh(&hn6Ko, &sP4za, &sCEpa, &sklYR, &scRv7, &sDeUl, &sAXje, &s6ct9, &s76DC, &sWLp3, &sqZaO, &sw5Gq)
 var mygML = l(&sogNW)
 var mUO2V = l(&sa8jC, &sJAGG, &sLfRb, &sFYbf, &sle6U)
 var m3Y55 = l(&sUFkn, &sUjBi, &sUktT)
@@ -3015,6 +3045,7 @@ var mQZiT = l(&s7Uhj, &smzpY, &sxQYv, &s5RGG)
 var mZovE = l(&sOGMB)
 var m61Kg = l(&ssMNG)
 var mjcLz = l(&s3E9g, &sw62l, &swdty, &sQzqD, &smFTN)
+var m3qxn = l(&s887G)
 var mpHzA = l(&stCB1)
 var mYnLy = l(&sckkX)
 var muczy = l(&sR89H)
@@ -3141,7 +3172,7 @@ var mARLA = l(&svqbe, &s7X8q, &ssWGr)
 var mM3c9 = l(&sVMMp, &sstaY, &s8Bk2)
 var my53g = l(&sJ4H3, &sDKgY, &sv8j9, &sxUn2)
 var mdHXi = l(&sW7Hx, &sijjC)
-var mVvIa = l(&sYHCu, &sW0Ag, &syDWP, &s5PvL, &sEQ4U, &sh1Lj, &sfFEn)
+var mVvIa = l(&sYHCu, &sW0Ag, &syDWP, &s5PvL, &spvKp, &sEQ4U, &sh1Lj, &sfFEn)
 var mX5gs = l(&s0zBt, &s3EvN, &sEciN, &s4RR3)
 var mMZv8 = lh(&hMZv8, &sqruy, &sAGHM, &sZntc, &slsrU, &scf4l, &s8cpS, &sCwAW, &sB3qF, &ssR9C, &s2eaF, &sbsgw, &sWL1M)
 var mfQzy = l(&sE3H9, &sPY73, &sO90F, &s41HN, &sB560)
@@ -3167,6 +3198,8 @@ var mXoUg = l(&sOQ2T, &s8V2h)
 var m9MlC = l(&s78dP, &sSrj8, &svhLt)
 var mWmt3 = l(&sUF3t)
 var mD1FP = l(&sOjX7)
+var mRvcn = l(&sFXX8, &s8qDT, &sjrFA)
+var mp3i8 = l(&sdHv4)
 var mvTPQ = l(&sCggH, &s5zeN)
 var mK9d5 = l(&sr2Uv)
 var mHh7w = l(&suha8, &s4WZs)
@@ -3219,9 +3252,9 @@ var mXbMx = l(&sVmgG, &s8igC, &sp7tq, &s4Anm, &s44Ws, &saRDm, &sFlel, &s4Y4n)
 var mvhcJ = l(&sctLp)
 var mD6v3 = l(&sHR5u)
 var mLYgL = l(&sm4DD, &sc3oE, &sFGVx, &svwXb, &sUWCN)
-var mgovE = lh(&hgovE, &sHjjP, &sIrIs, &ss6TT, &sYH30, &swnfD, &snUmE, &sxkfr, &slW8M, &slRvV, &sESYC, &s0XUE, &stoJQ)
+var mgovE = lh(&hgovE, &sHjjP, &sIrIs, &ss6TT, &sYH30, &swnfD, &snUmE, &sxkfr, &slW8M, &slRvV, &sESYC, &soM3H, &sfUaj, &sA9qs, &s0XUE, &stoJQ)
 var mCgXu = l(&sKM4E, &shNLE, &sSZMk)
-var m6Jzr = lh(&h6Jzr, &sEKPw, &saXfM, &sqG9Q, &sbgX0, &s2Par, &si6a2, &sWgiV, &svWUP, &sytXf, &syUbQ)
+var m6Jzr = lh(&h6Jzr, &sEKPw, &saXfM, &sqG9Q, &sbgX0, &s2Par, &si6a2, &sYzpk, &sWgiV, &svWUP, &sytXf, &syUbQ)
 var mnWFf = l(&s3cgh)
 var mZbto = lh(&hZbto, &sTNgV, &sRU1d, &sWCbl, &synyY, &s4Lwi, &s2boo, &sM9qC, &sLEvD, &sjIIY, &sqm2m, &sqjVF, &sqeP3, &sm3Tp, &snSxQ, &sKWj0, &sPUvX, &sjmch)
 var mU3xt = l(&smYWd)
@@ -3336,7 +3369,9 @@ var mHM8d = l(&soyOL, &skHiM, &sXSbI)
 var mpy5g = l(&s7dfH, &sJ3Do)
 var movMh = l(&sQi0U, &sYDZt, &sHBml, &sMMBF, &sDWqB, &sZq7v, &s69pj)
 var mLvtX = l(&sKLJp, &sGREN, &sqDNY, &s3P0m, &sY2yY, &sEeZC, &sAIa9, &srGaR)
-var meQDg = l(&sSVOu, &soYLu, &syi6E, &sGVqo, &sLdcF, &soUZQ)
+var mzP05 = l(&sJ7ak, &sGq6V, &srody, &skYd0, &s7A46)
+var mGyup = l(&sxmsK, &svfIF)
+var meQDg = l(&sSVOu, &soYLu, &syi6E, &sGVqo, &sLdcF, &spukT, &soUZQ)
 var mqRMM = l(&s3XSJ)
 var mjYnx = l(&sMxnh, &sSy66, &s72Vk)
 var mrND3 = l(&s7Bva, &s0oD5)
@@ -3360,7 +3395,7 @@ var mbIhR = l(&stYvH, &s5kat, &s2rJA)
 var m8Ado = l(&sTTdl, &sPqYn, &sxAfe)
 var mPZ4W = l(&sFleP, &sUX9f)
 var mwI6Q = l(&sjhbm, &s0ZXu)
-var m4YQ9 = l(&shu2D, &sa4tF, &s4KVy, &slhsh, &sBdSH)
+var m4YQ9 = l(&shu2D, &sa4tF, &s4KVy, &slhsh, &sMXBU, &sBdSH)
 var m4mMf = l(&sDtRz, &s7MtR)
 var m9rgS = lh(&h9rgS, &spE0J, &sBQqM, &shcMi, &sKQ4b, &sbuaj, &smiBm, &s0vG9, &sxxF7, &sd6sZ, &shqBe, &s04S7)
 var m3GQM = l(&sohWE)
@@ -3403,7 +3438,7 @@ var huMo4 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 4, 0, 0,
 }}
 var hn6Ko = smithy.MemberHash{Seed: 16, Slots: []uint16{
-	0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 0, 2, 0, 0, 10, 0, 0, 6, 7, 9, 3, 0, 5, 0,
+	0, 0, 0, 0, 0, 9, 0, 0, 5, 1, 0, 2, 0, 0, 11, 0, 0, 7, 8, 10, 3, 0, 6, 0,
 	0, 0, 0, 4, 0, 0, 0, 0,
 }}
 var hgjyd = smithy.MemberHash{Seed: 2, Slots: []uint16{
@@ -3507,12 +3542,12 @@ var hs2Mr = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 1, 0, 0, 0, 0,
 }}
 var hgovE = smithy.MemberHash{Seed: 2, Slots: []uint16{
-	0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 7, 4, 0, 3, 0, 8, 0, 0, 5, 0, 0, 0, 6, 0,
-	2, 12, 0, 0, 9, 10, 0, 1,
+	0, 0, 12, 0, 0, 0, 0, 0, 14, 0, 7, 4, 0, 3, 0, 8, 13, 11, 5, 0, 0, 0, 6, 0,
+	2, 15, 0, 0, 9, 10, 0, 1,
 }}
 var h6Jzr = smithy.MemberHash{Seed: 4, Slots: []uint16{
-	0, 0, 0, 0, 10, 0, 0, 5, 0, 8, 3, 0, 0, 9, 6, 0, 0, 0, 4, 0, 1, 0, 0, 0,
-	0, 7, 0, 0, 0, 0, 0, 2,
+	0, 0, 0, 0, 11, 0, 0, 5, 0, 9, 3, 0, 7, 10, 6, 0, 0, 0, 4, 0, 1, 0, 0, 0,
+	0, 8, 0, 0, 0, 0, 0, 2,
 }}
 var hZbto = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 15, 17, 0, 0, 7, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -3606,115 +3641,117 @@ var sqBH1 = s(&iqBH1, nil, &t39, kO, &eqBH1)
 var swXFO = s(&iwXFO, nil, &t40, kO, &ewXFO)
 var sDoWN = s(&iDoWN, nil, &t41, kO, &eDoWN)
 var snsuX = s(&insuX, nil, &t42, kO, &ensuX)
-var sUEed = s(&iUEed, nil, &t43, kO, &eUEed)
-var sMyUI = s(&iMyUI, nil, &t44, kO, &eMyUI)
-var sGO4i = s(&iGO4i, nil, &t45, kO, &eGO4i)
-var sM0Is = s(&iM0Is, nil, &t46, kO, &eM0Is)
-var s3hPt = s(&i3hPt, nil, &t47, kO, &e3hPt)
-var sPU85 = s(&iPU85, nil, &t48, kO, &ePU85)
-var sWMWy = s(&iWMWy, nil, &t49, kO, &eWMWy)
-var sbRMH = s(&ibRMH, nil, &t50, kO, &ebRMH)
-var szR9P = s(&izR9P, nil, &t51, kO, &ezR9P)
-var sc2Qz = s(&ic2Qz, nil, &t52, kO, &ec2Qz)
-var st8yc = s(&it8yc, nil, &t53, kO, &et8yc)
-var sFFiO = s(&iFFiO, nil, &t54, kO, &eFFiO)
-var s8euG = s(&i8euG, nil, &t55, kO, &e8euG)
-var sLjL5 = s(&iLjL5, nil, &t56, kO, &eLjL5)
-var st65A = s(&it65A, nil, &t57, kO, &et65A)
-var sV9Fe = s(&iV9Fe, nil, &t58, kO, &eV9Fe)
-var sik6x = s(&iik6x, nil, &t59, kO, &eik6x)
-var skpC5 = s(&ikpC5, nil, &t60, kO, &ekpC5)
-var saShK = s(&iaShK, nil, &t61, kO, &eaShK)
-var sxils = s(&ixils, nil, &t62, kO, &exils)
-var sQKJM = s(&iQKJM, nil, &t63, kO, &eQKJM)
-var sAj2k = s(&iAj2k, nil, &t64, kO, &eAj2k)
-var sAzUG = s(&iAzUG, nil, &t65, kO, &eAzUG)
-var sYE48 = s(&iYE48, nil, &t66, kO, &eYE48)
-var s8pJw = s(&i8pJw, nil, &t67, kO, &e8pJw)
-var sntpD = s(&intpD, nil, &t68, kO, &entpD)
-var sQ1rD = s(&iQ1rD, nil, &t69, kO, &eQ1rD)
-var sXXMT = s(&iXXMT, nil, &t70, kO, &eXXMT)
-var sFGBU = s(&iFGBU, nil, &t71, kO, &eFGBU)
-var swjvM = s(&iwjvM, nil, &t72, kO, &ewjvM)
-var srNEy = s(&irNEy, nil, &t73, kO, &erNEy)
-var smten = s(&imten, nil, &t74, kO, &emten)
-var sCvT0 = s(&iCvT0, nil, &t75, kO, &eCvT0)
-var sQ0lY = s(&iQ0lY, nil, &t76, kO, &eQ0lY)
-var s2imE = s(&i2imE, nil, &t77, kO, &e2imE)
-var skb8G = s(&ikb8G, nil, &t78, kO, &ekb8G)
-var sXdm6 = s(&iXdm6, nil, &t79, kO, &eXdm6)
-var s1Lcz = s(&i1Lcz, nil, &t80, kO, &e1Lcz)
-var sNj9m = s(&iNj9m, nil, &t81, kO, &eNj9m)
-var sdJzn = s(&idJzn, nil, &t82, kO, &edJzn)
-var sbtaz = s(&ibtaz, nil, &t83, kO, &ebtaz)
-var sYUhx = s(&iYUhx, nil, &t84, kO, &eYUhx)
-var s4fCq = s(&i4fCq, nil, &t85, kO, &e4fCq)
-var s7Zt0 = s(&i7Zt0, nil, &t86, kO, &e7Zt0)
-var s6r98 = s(&i6r98, nil, &t87, kO, &e6r98)
-var sECv4 = s(&iECv4, nil, &t88, kO, &eECv4)
-var siOkP = s(&iiOkP, nil, &t89, kO, &eiOkP)
-var swl0H = s(&iwl0H, nil, &t90, kO, &ewl0H)
-var slSGa = s(&ilSGa, nil, &t91, kO, &elSGa)
-var sYcsb = s(&iYcsb, nil, &t92, kO, &eYcsb)
-var svyQH = s(&ivyQH, nil, &t93, kO, &evyQH)
-var s1q0b = s(&i1q0b, nil, &t94, kO, &e1q0b)
-var seSdx = s(&ieSdx, nil, &t95, kO, &eeSdx)
-var sCUev = s(&iCUev, nil, &t96, kO, &eCUev)
-var s2Tw1 = s(&i2Tw1, nil, &t97, kO, &e2Tw1)
-var svy8t = s(&ivy8t, nil, &t98, kO, &evy8t)
-var s3ATS = s(&i3ATS, nil, &t99, kO, &e3ATS)
-var sheUw = s(&iheUw, nil, &t100, kO, &eheUw)
-var sliFE = s(&iliFE, nil, &t101, kO, &eliFE)
-var s6Aao = s(&i6Aao, nil, &t102, kO, &e6Aao)
-var sUs6A = s(&iUs6A, nil, &t103, kO, &eUs6A)
-var sF6zm = s(&iF6zm, nil, &t104, kO, &eF6zm)
-var syVeg = s(&iyVeg, nil, &t105, kO, &eyVeg)
-var sfz6Z = s(&ifz6Z, nil, &t106, kO, &efz6Z)
-var st9cB = s(&it9cB, nil, &t107, kO, &et9cB)
-var sx1fS = s(&ix1fS, nil, &t108, kO, &ex1fS)
-var sRldR = s(&iRldR, nil, &t109, kO, &eRldR)
-var sVarM = s(&iVarM, nil, &t110, kO, &eVarM)
-var svJM4 = s(&ivJM4, nil, &t111, kO, &evJM4)
-var sVO1L = s(&iVO1L, nil, &t112, kO, &eVO1L)
-var supte = s(&iupte, nil, &t113, kO, &eupte)
-var sbsLK = s(&ibsLK, nil, &t114, kO, &ebsLK)
-var sD5kX = s(&iD5kX, nil, &t115, kO, &eD5kX)
-var sNnQx = s(&iNnQx, nil, &t116, kO, &eNnQx)
-var s15vh = s(&i15vh, nil, &t117, kO, &e15vh)
-var s0dbt = s(&i0dbt, nil, &t118, kO, &e0dbt)
-var s0zve = s(&i0zve, nil, &t119, kO, &e0zve)
-var sEzRU = s(&iEzRU, nil, &t120, kO, &eEzRU)
-var sTr6P = s(&iTr6P, nil, &t121, kO, &eTr6P)
-var sM9Sf = s(&iM9Sf, nil, &t122, kO, &eM9Sf)
-var sppHE = s(&ippHE, nil, &t123, kO, &eppHE)
-var sfgHS = s(&ifgHS, nil, &t124, kO, &efgHS)
-var sL6Tp = s(&iL6Tp, nil, &t125, kO, &eL6Tp)
-var sHDz5 = s(&iHDz5, nil, &t126, kO, &eHDz5)
-var sZu5n = s(&iZu5n, nil, &t127, kO, &eZu5n)
-var siwcJ = s(&iiwcJ, nil, &t128, kO, &eiwcJ)
-var sQe8O = s(&iQe8O, nil, &t129, kO, &eQe8O)
-var sP6Tl = s(&iP6Tl, nil, &t130, kO, &eP6Tl)
-var sJaVW = s(&iJaVW, nil, &t131, kO, &eJaVW)
-var sNt70 = s(&iNt70, nil, &t132, kO, &eNt70)
-var sTF9d = s(&iTF9d, nil, &t133, kO, &eTF9d)
-var sdZFM = s(&idZFM, nil, &t134, kO, &edZFM)
-var sYFoU = s(&iYFoU, nil, &t135, kO, &eYFoU)
-var s1LwE = s(&i1LwE, nil, &t136, kO, &e1LwE)
-var snZej = s(&inZej, nil, &t137, kO, &enZej)
-var sBZWm = s(&iBZWm, nil, &t138, kO, &eBZWm)
-var sI0S8 = s(&iI0S8, nil, &t139, kO, &eI0S8)
-var sM2MB = s(&iM2MB, nil, &t140, kO, &eM2MB)
-var s3WbB = s(&i3WbB, nil, &t141, kO, &e3WbB)
-var smbi9 = s(&imbi9, nil, &t142, kO, &embi9)
-var s7J96 = s(&i7J96, nil, &t143, kO, &e7J96)
-var spwu9 = s(&ipwu9, nil, &t144, kO, &epwu9)
-var sUqCl = s(&iUqCl, nil, &t145, kO, &eUqCl)
-var spjUi = s(&ipjUi, nil, &t146, kO, &epjUi)
-var sXfB7 = s(&iXfB7, nil, &t147, kO, &eXfB7)
-var sdxg4 = s(&idxg4, nil, &t148, kO, &edxg4)
-var sRRJ9 = s(&iRRJ9, nil, &t149, kO, &eRRJ9)
+var sXYNg = s(&iXYNg, nil, &t43, kO, &eXYNg)
+var sUEed = s(&iUEed, nil, &t44, kO, &eUEed)
+var sMyUI = s(&iMyUI, nil, &t45, kO, &eMyUI)
+var sGO4i = s(&iGO4i, nil, &t46, kO, &eGO4i)
+var sM0Is = s(&iM0Is, nil, &t47, kO, &eM0Is)
+var s3hPt = s(&i3hPt, nil, &t48, kO, &e3hPt)
+var sPU85 = s(&iPU85, nil, &t49, kO, &ePU85)
+var sWMWy = s(&iWMWy, nil, &t50, kO, &eWMWy)
+var sbRMH = s(&ibRMH, nil, &t51, kO, &ebRMH)
+var szR9P = s(&izR9P, nil, &t52, kO, &ezR9P)
+var sc2Qz = s(&ic2Qz, nil, &t53, kO, &ec2Qz)
+var st8yc = s(&it8yc, nil, &t54, kO, &et8yc)
+var sFFiO = s(&iFFiO, nil, &t55, kO, &eFFiO)
+var s8euG = s(&i8euG, nil, &t56, kO, &e8euG)
+var sLjL5 = s(&iLjL5, nil, &t57, kO, &eLjL5)
+var st65A = s(&it65A, nil, &t58, kO, &et65A)
+var sV9Fe = s(&iV9Fe, nil, &t59, kO, &eV9Fe)
+var sik6x = s(&iik6x, nil, &t60, kO, &eik6x)
+var skpC5 = s(&ikpC5, nil, &t61, kO, &ekpC5)
+var saShK = s(&iaShK, nil, &t62, kO, &eaShK)
+var sxils = s(&ixils, nil, &t63, kO, &exils)
+var sQKJM = s(&iQKJM, nil, &t64, kO, &eQKJM)
+var sAj2k = s(&iAj2k, nil, &t65, kO, &eAj2k)
+var sAzUG = s(&iAzUG, nil, &t66, kO, &eAzUG)
+var sYE48 = s(&iYE48, nil, &t67, kO, &eYE48)
+var s8pJw = s(&i8pJw, nil, &t68, kO, &e8pJw)
+var sntpD = s(&intpD, nil, &t69, kO, &entpD)
+var sQ1rD = s(&iQ1rD, nil, &t70, kO, &eQ1rD)
+var sXXMT = s(&iXXMT, nil, &t71, kO, &eXXMT)
+var sFGBU = s(&iFGBU, nil, &t72, kO, &eFGBU)
+var swjvM = s(&iwjvM, nil, &t73, kO, &ewjvM)
+var srNEy = s(&irNEy, nil, &t74, kO, &erNEy)
+var smten = s(&imten, nil, &t75, kO, &emten)
+var sCvT0 = s(&iCvT0, nil, &t76, kO, &eCvT0)
+var sQ0lY = s(&iQ0lY, nil, &t77, kO, &eQ0lY)
+var s2imE = s(&i2imE, nil, &t78, kO, &e2imE)
+var skb8G = s(&ikb8G, nil, &t79, kO, &ekb8G)
+var sXdm6 = s(&iXdm6, nil, &t80, kO, &eXdm6)
+var s1Lcz = s(&i1Lcz, nil, &t81, kO, &e1Lcz)
+var sNj9m = s(&iNj9m, nil, &t82, kO, &eNj9m)
+var sdJzn = s(&idJzn, nil, &t83, kO, &edJzn)
+var sbtaz = s(&ibtaz, nil, &t84, kO, &ebtaz)
+var sYUhx = s(&iYUhx, nil, &t85, kO, &eYUhx)
+var s4fCq = s(&i4fCq, nil, &t86, kO, &e4fCq)
+var s7Zt0 = s(&i7Zt0, nil, &t87, kO, &e7Zt0)
+var s6r98 = s(&i6r98, nil, &t88, kO, &e6r98)
+var sECv4 = s(&iECv4, nil, &t89, kO, &eECv4)
+var siOkP = s(&iiOkP, nil, &t90, kO, &eiOkP)
+var swl0H = s(&iwl0H, nil, &t91, kO, &ewl0H)
+var slSGa = s(&ilSGa, nil, &t92, kO, &elSGa)
+var sYcsb = s(&iYcsb, nil, &t93, kO, &eYcsb)
+var svyQH = s(&ivyQH, nil, &t94, kO, &evyQH)
+var s1q0b = s(&i1q0b, nil, &t95, kO, &e1q0b)
+var seSdx = s(&ieSdx, nil, &t96, kO, &eeSdx)
+var sCUev = s(&iCUev, nil, &t97, kO, &eCUev)
+var s2Tw1 = s(&i2Tw1, nil, &t98, kO, &e2Tw1)
+var svy8t = s(&ivy8t, nil, &t99, kO, &evy8t)
+var s3ATS = s(&i3ATS, nil, &t100, kO, &e3ATS)
+var sheUw = s(&iheUw, nil, &t101, kO, &eheUw)
+var sliFE = s(&iliFE, nil, &t102, kO, &eliFE)
+var s6Aao = s(&i6Aao, nil, &t103, kO, &e6Aao)
+var sUs6A = s(&iUs6A, nil, &t104, kO, &eUs6A)
+var sF6zm = s(&iF6zm, nil, &t105, kO, &eF6zm)
+var syVeg = s(&iyVeg, nil, &t106, kO, &eyVeg)
+var sfz6Z = s(&ifz6Z, nil, &t107, kO, &efz6Z)
+var st9cB = s(&it9cB, nil, &t108, kO, &et9cB)
+var sx1fS = s(&ix1fS, nil, &t109, kO, &ex1fS)
+var sRldR = s(&iRldR, nil, &t110, kO, &eRldR)
+var sVarM = s(&iVarM, nil, &t111, kO, &eVarM)
+var svJM4 = s(&ivJM4, nil, &t112, kO, &evJM4)
+var sVO1L = s(&iVO1L, nil, &t113, kO, &eVO1L)
+var supte = s(&iupte, nil, &t114, kO, &eupte)
+var sbsLK = s(&ibsLK, nil, &t115, kO, &ebsLK)
+var sD5kX = s(&iD5kX, nil, &t116, kO, &eD5kX)
+var sNnQx = s(&iNnQx, nil, &t117, kO, &eNnQx)
+var s15vh = s(&i15vh, nil, &t118, kO, &e15vh)
+var s0dbt = s(&i0dbt, nil, &t119, kO, &e0dbt)
+var s0zve = s(&i0zve, nil, &t120, kO, &e0zve)
+var sEzRU = s(&iEzRU, nil, &t121, kO, &eEzRU)
+var sTr6P = s(&iTr6P, nil, &t122, kO, &eTr6P)
+var sM9Sf = s(&iM9Sf, nil, &t123, kO, &eM9Sf)
+var sppHE = s(&ippHE, nil, &t124, kO, &eppHE)
+var sfgHS = s(&ifgHS, nil, &t125, kO, &efgHS)
+var sL6Tp = s(&iL6Tp, nil, &t126, kO, &eL6Tp)
+var sHDz5 = s(&iHDz5, nil, &t127, kO, &eHDz5)
+var sZu5n = s(&iZu5n, nil, &t128, kO, &eZu5n)
+var siwcJ = s(&iiwcJ, nil, &t129, kO, &eiwcJ)
+var sQe8O = s(&iQe8O, nil, &t130, kO, &eQe8O)
+var sLGxF = s(&iLGxF, nil, &t131, kO, &eLGxF)
+var sP6Tl = s(&iP6Tl, nil, &t132, kO, &eP6Tl)
+var sJaVW = s(&iJaVW, nil, &t133, kO, &eJaVW)
+var sNt70 = s(&iNt70, nil, &t134, kO, &eNt70)
+var sTF9d = s(&iTF9d, nil, &t135, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t136, kO, &edZFM)
+var sYFoU = s(&iYFoU, nil, &t137, kO, &eYFoU)
+var s1LwE = s(&i1LwE, nil, &t138, kO, &e1LwE)
+var snZej = s(&inZej, nil, &t139, kO, &enZej)
+var sBZWm = s(&iBZWm, nil, &t140, kO, &eBZWm)
+var sI0S8 = s(&iI0S8, nil, &t141, kO, &eI0S8)
+var sM2MB = s(&iM2MB, nil, &t142, kO, &eM2MB)
+var s3WbB = s(&i3WbB, nil, &t143, kO, &e3WbB)
+var smbi9 = s(&imbi9, nil, &t144, kO, &embi9)
+var s7J96 = s(&i7J96, nil, &t145, kO, &e7J96)
+var spwu9 = s(&ipwu9, nil, &t146, kO, &epwu9)
+var sUqCl = s(&iUqCl, nil, &t147, kO, &eUqCl)
+var spjUi = s(&ipjUi, nil, &t148, kO, &epjUi)
+var sXfB7 = s(&iXfB7, nil, &t149, kO, &eXfB7)
+var sdxg4 = s(&idxg4, nil, &t150, kO, &edxg4)
+var sRRJ9 = s(&iRRJ9, nil, &t151, kO, &eRRJ9)
 var sa50D = s(&ia50D, nil, nil, kV, &ea50D)
-var srhKV = s(&irhKV, &mrhKV, &t150, kT, &erhKV)
+var srhKV = s(&irhKV, &mrhKV, &t152, kT, &erhKV)
 var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
 var sOs40 = s(&iOs40, &mOs40, nil, kL, &eOs40)
 var sOY6X = f("member", &iIUqY, &mIUqY, nil, kT, &eOY6X)
@@ -3787,6 +3824,12 @@ var sdPOc = f("status", &iU6g2, &mU6g2, nil, ke, &edPOc)
 var satoc = f("createdAt", &pTimestamp, nil, nil, kt, &eatoc)
 var sMHqa = f("workspaceName", &iAjFQ, nil, nil, ks, &eMHqa)
 var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var sspDp = s(&ispDp, &mspDp, nil, kT, &espDp)
+var srYI9 = f("failedExecutionRetentionInHours", &i2QRt, nil, nil, ki, &erYI9)
+var sKR16 = s(&iKR16, &mKR16, nil, ke, &eKR16)
+var snfd8 = f("AVAILABLE", &pUnit, nil, nil, kT, &enfd8)
+var sLwDY = f("DELETING", &pUnit, nil, nil, kT, &eLwDY)
+var sOKW6 = f("DELETED", &pUnit, nil, nil, kT, &eOKW6)
 var sJNGF = s(&iJNGF, &mJNGF, nil, kT, &eJNGF)
 var sE5CV = f("assetId", &iYx3Q, nil, nil, ks, &eE5CV)
 var sT1H4 = s(&iT1H4, &mT1H4, nil, kT, &eT1H4)
@@ -4230,7 +4273,7 @@ var sZw5x = f("member", &iw33C, &mw33C, nil, kT, &eZw5x)
 var sbQ8l = s(&ibQ8l, &mbQ8l, nil, kT, &ebQ8l)
 var sV6CA = f("scalarType", &ijXCd, &mjXCd, nil, ke, &eV6CA)
 var suouM = s(&iuouM, nil, nil, ks, &euouM)
-var svJIL = s(&ivJIL, &mvJIL, &t151, kL, &evJIL)
+var svJIL = s(&ivJIL, &mvJIL, &t153, kL, &evJIL)
 var sOQhf = f("member", &pString, nil, nil, ks, &eOQhf)
 var sNxWI = s(&iNxWI, &mNxWI, nil, kT, &eNxWI)
 var sKNbW = f("name", &iLDAO, nil, nil, ks, &eKNbW)
@@ -4309,11 +4352,11 @@ var szNm3 = f("CLOUD", &pUnit, nil, nil, kT, &ezNm3)
 var s7Gy3 = s(&i7Gy3, &m7Gy3, nil, kT, &e7Gy3)
 var sQdRV = f("computeNodeName", &iSKtp, nil, nil, ks, &eQdRV)
 var si0Du = f("taskName", &iSKtp, nil, nil, ks, &ei0Du)
-var sY39y = f("environmentVariables", &iWxvw, &mWxvw, &t152, kM, &eY39y)
+var sY39y = f("environmentVariables", &iWxvw, &mWxvw, &t154, kM, &eY39y)
 var sChwU = f("dependsOn", &i1xxm, &m1xxm, nil, kL, &eChwU)
 var sw8M7 = s(&iw8M7, &mw8M7, nil, kM, &ew8M7)
 var sZ0DZ = f("key", &iSKtp, nil, nil, ks, &eZ0DZ)
-var sPTyB = f("value", &iWxvw, &mWxvw, &t152, kM, &ePTyB)
+var sPTyB = f("value", &iWxvw, &mWxvw, &t154, kM, &ePTyB)
 var sZOjZ = s(&iZOjZ, &mZOjZ, nil, ke, &eZOjZ)
 var sE3sX = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eE3sX)
 var sl6b1 = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &el6b1)
@@ -4324,12 +4367,14 @@ var sP4za = f("computeNodeName", &iSKtp, nil, nil, ks, &eP4za)
 var sCEpa = f("taskName", &iSKtp, nil, nil, ks, &eCEpa)
 var sklYR = f("taskArn", &iv8pW, nil, nil, ks, &eklYR)
 var scRv7 = f("taskVersion", &io6Dg, nil, nil, ks, &ecRv7)
+var sDeUl = f("attemptNumber", &izIfo, nil, nil, ki, &eDeUl)
 var sAXje = f("dependsOn", &i1xxm, &m1xxm, nil, kL, &eAXje)
 var s6ct9 = f("status", &iRpmL, &mRpmL, nil, kT, &e6ct9)
 var s76DC = f("startTime", &inIVj, nil, nil, kt, &e76DC)
 var sWLp3 = f("endTime", &inIVj, nil, nil, kt, &eWLp3)
-var sqZaO = f("executionEnvironmentVariables", &ifUX1, &mfUX1, &t152, kM, &eqZaO)
+var sqZaO = f("executionEnvironmentVariables", &ifUX1, &mfUX1, &t154, kM, &eqZaO)
 var sw5Gq = f("executionMounts", &i1uJm, &m1uJm, nil, kL, &ew5Gq)
+var szIfo = s(&izIfo, nil, nil, ki, &ezIfo)
 var sygML = s(&iygML, &mygML, nil, kL, &eygML)
 var sogNW = f("member", &in6Ko, &mn6Ko, nil, kT, &eogNW)
 var sUO2V = s(&iUO2V, &mUO2V, nil, ke, &eUO2V)
@@ -4362,19 +4407,19 @@ var swCgV = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &ewCgV)
 var sgt6R = s(&igt6R, &mgt6R, nil, kT, &egt6R)
 var s00aV = f("state", &i1MQZ, &m1MQZ, nil, ke, &e00aV)
 var s6SSx = f("error", &iEm6d, &mEm6d, nil, kT, &e6SSx)
-var sm2o8 = s(&im2o8, &mm2o8, &t153, kT, &em2o8)
+var sm2o8 = s(&im2o8, &mm2o8, &t155, kT, &em2o8)
 var sw9tv = f("message", &iuPT3, nil, nil, ks, &ew9tv)
 var stdlX = f("resourceId", &ieUog, nil, nil, ks, &etdlX)
 var suoh0 = f("resourceArn", &iL3Ec, nil, nil, ks, &euoh0)
 var sgjyd = s(&igjyd, &mgjyd, nil, kT, &egjyd)
-var syCmp = f("ecrUri", &i2hoX, nil, &t152, ks, &eyCmp)
-var sEZiT = f("taskExecutionRole", &iXW48, nil, &t152, ks, &eEZiT)
+var syCmp = f("ecrUri", &i2hoX, nil, &t154, ks, &eyCmp)
+var sEZiT = f("taskExecutionRole", &iXW48, nil, &t154, ks, &eEZiT)
 var sBIxA = f("processingType", &ibZP5, &mbZP5, nil, ke, &eBIxA)
 var sJWqS = f("processingUnit", &isa0X, &msa0X, nil, ke, &eJWqS)
 var s83pK = f("ephemeralStorageConfiguration", &iwLe7, &mwLe7, nil, kT, &e83pK)
-var sb2Ji = f("command", &ivJIL, &mvJIL, &t152, kL, &eb2Ji)
+var sb2Ji = f("command", &ivJIL, &mvJIL, &t154, kL, &eb2Ji)
 var sxLDS = f("timeoutSeconds", &iEW3N, nil, nil, kl, &exLDS)
-var sFeqe = f("environmentVariables", &iWxvw, &mWxvw, &t152, kM, &eFeqe)
+var sFeqe = f("environmentVariables", &iWxvw, &mWxvw, &t154, kM, &eFeqe)
 var sD0Qs = f("mounts", &i1uJm, &m1uJm, nil, kL, &eD0Qs)
 var sUEid = s(&iUEid, &mUEid, nil, kT, &eUEid)
 var sQKqg = f("text", &iLdlk, nil, nil, ks, &eQKqg)
@@ -4557,8 +4602,8 @@ var sYsHU = s(&iYsHU, &mYsHU, nil, ke, &eYsHU)
 var sEoAd = f("ENABLED", &pUnit, nil, nil, kT, &eEoAd)
 var sXXu0 = f("DISABLED", &pUnit, nil, nil, kT, &eXXu0)
 var sOyH1 = s(&iOyH1, nil, nil, ks, &eOyH1)
-var s2hoX = s(&i2hoX, nil, &t151, ks, &e2hoX)
-var sBLO0 = s(&iBLO0, nil, &t151, ks, &eBLO0)
+var s2hoX = s(&i2hoX, nil, &t153, ks, &e2hoX)
+var sBLO0 = s(&iBLO0, nil, &t153, ks, &eBLO0)
 var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
 var snS6Z = f("SITEWISE_DEFAULT_ENCRYPTION", &pUnit, nil, nil, kT, &enS6Z)
 var solyb = f("KMS_BASED_ENCRYPTION", &pUnit, nil, nil, kT, &eolyb)
@@ -4591,7 +4636,7 @@ var szeyN = f("startTime", &iJ84I, &mJ84I, nil, kT, &ezeyN)
 var sRe4s = f("endTime", &iJ84I, &mJ84I, nil, kT, &eRe4s)
 var s2bz1 = s(&i2bz1, nil, nil, ks, &e2bz1)
 var scGhi = s(&icGhi, nil, nil, ks, &ecGhi)
-var sWxvw = s(&iWxvw, &mWxvw, &t151, kM, &eWxvw)
+var sWxvw = s(&iWxvw, &mWxvw, &t153, kM, &eWxvw)
 var sH08L = f("key", &icGhi, nil, nil, ks, &eH08L)
 var sd5lv = f("value", &iCJrO, nil, nil, ks, &ed5lv)
 var sCJrO = s(&iCJrO, nil, nil, ks, &eCJrO)
@@ -4625,10 +4670,10 @@ var sCGzE = f("key", &iCd0X, nil, nil, ks, &eCGzE)
 var sVAyG = f("value", &i3L4D, nil, nil, ks, &eVAyG)
 var sCd0X = s(&iCd0X, nil, nil, ks, &eCd0X)
 var s3L4D = s(&i3L4D, nil, nil, ks, &e3L4D)
-var sPiPU = s(&iPiPU, &mPiPU, &t151, kT, &ePiPU)
-var sBhfc = f("global", &iWxvw, &mWxvw, &t152, kM, &eBhfc)
+var sPiPU = s(&iPiPU, &mPiPU, &t153, kT, &ePiPU)
+var sBhfc = f("global", &iWxvw, &mWxvw, &t154, kM, &eBhfc)
 var s4RI5 = f("computeNodes", &iw8M7, &mw8M7, nil, kM, &e4RI5)
-var sfUX1 = s(&ifUX1, &mfUX1, &t151, kM, &efUX1)
+var sfUX1 = s(&ifUX1, &mfUX1, &t153, kM, &efUX1)
 var sah7w = f("key", &ilial, nil, nil, ks, &eah7w)
 var soWiz = f("value", &iTI1C, nil, nil, ks, &eoWiz)
 var slial = s(&ilial, nil, nil, ks, &elial)
@@ -4707,6 +4752,7 @@ var sGr1D = f("errorCode", &idn6t, &mdn6t, nil, ke, &eGr1D)
 var sXB3v = f("errorMessage", &i2WTS, nil, nil, ks, &eXB3v)
 var sGAhC = s(&iGAhC, &mGAhC, nil, kL, &eGAhC)
 var shs7T = f("member", &iXYn8, &mXYn8, nil, kT, &ehs7T)
+var s2QRt = s(&i2QRt, nil, nil, ki, &e2QRt)
 var suxLH = s(&iuxLH, &muxLH, nil, kT, &euxLH)
 var s6NFZ = f("bucket", &iMGay, nil, nil, ks, &e6NFZ)
 var sOxI2 = f("key", &iLdlk, nil, nil, ks, &eOxI2)
@@ -4771,7 +4817,7 @@ var slHbP = f("interfaceAssetModelHierarchyId", &iYx3Q, nil, nil, ks, &elHbP)
 var s0DtP = s(&i0DtP, &m0DtP, nil, kL, &e0DtP)
 var sgPQm = f("member", &iGA1M, &mGA1M, nil, kT, &egPQm)
 var s0x3X = s(&i0x3X, nil, nil, ks, &e0x3X)
-var sXW48 = s(&iXW48, nil, &t151, ks, &eXW48)
+var sXW48 = s(&iXW48, nil, &t153, ks, &eXW48)
 var svVPf = s(&ivVPf, &mvVPf, nil, kT, &evVPf)
 var sK9F0 = f("arn", &i0x3X, nil, nil, ks, &eK9F0)
 var sZ7dV = s(&iZ7dV, &mZ7dV, nil, kT, &eZ7dV)
@@ -4815,7 +4861,7 @@ var sEWug = f("member", &iR5lt, &mR5lt, nil, kT, &eEWug)
 var sR5lt = s(&iR5lt, &mR5lt, nil, kT, &eR5lt)
 var snzsC = f("interfaceAssetModelId", &iYx3Q, nil, nil, ks, &enzsC)
 var spFnu = f("interfaceAssetModelPropertyId", &iYx3Q, nil, nil, ks, &epFnu)
-var sOYX5 = s(&iOYX5, &mOYX5, &t154, kT, &eOYX5)
+var sOYX5 = s(&iOYX5, &mOYX5, &t156, kT, &eOYX5)
 var sL8CD = f("message", &iuPT3, nil, nil, ks, &eL8CD)
 var sDVyv = s(&iDVyv, &mDVyv, nil, kT, &eDVyv)
 var sRLwt = f("timestamp", &iJ84I, &mJ84I, nil, kT, &eRLwt)
@@ -4826,7 +4872,7 @@ var s08eg = s(&i08eg, nil, nil, ks, &e08eg)
 var snbsU = s(&inbsU, nil, nil, ks, &enbsU)
 var sEOO4 = s(&iEOO4, nil, nil, kl, &eEOO4)
 var sZsvw = s(&iZsvw, nil, nil, kl, &eZsvw)
-var sZR0K = s(&iZR0K, &mZR0K, &t155, kT, &eZR0K)
+var sZR0K = s(&iZR0K, &mZR0K, &t157, kT, &eZR0K)
 var sqwdQ = f("message", &iuPT3, nil, nil, ks, &eqwdQ)
 var sLAB4 = s(&iLAB4, &mLAB4, nil, kT, &eLAB4)
 var sbKrT = f("message", &iLdlk, nil, nil, ks, &ebKrT)
@@ -4853,7 +4899,7 @@ var sA42v = s(&iA42v, &mA42v, nil, kT, &eA42v)
 var sGM6h = f("knowledgeBaseArn", &iv8pW, nil, nil, ks, &eGM6h)
 var srg3b = f("roleArn", &iv8pW, nil, nil, ks, &erg3b)
 var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
-var seC8n = s(&ieC8n, &meC8n, &t156, kT, &eeC8n)
+var seC8n = s(&ieC8n, &meC8n, &t158, kT, &eeC8n)
 var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
 var sfd63 = s(&ifd63, &mfd63, nil, ke, &efd63)
 var s9GxX = f("ALL", &pUnit, nil, nil, kT, &e9GxX)
@@ -4907,7 +4953,7 @@ var sJj0h = s(&iJj0h, &mJj0h, nil, kT, &eJj0h)
 var sNWY1 = f("processingConfig", &iASjI, &mASjI, nil, kT, &eNWY1)
 var sASjI = s(&iASjI, &mASjI, nil, kT, &eASjI)
 var stPip = f("forwardingConfig", &isfQe, &msfQe, nil, kT, &etPip)
-var sAV0W = s(&iAV0W, nil, &t151, ks, &eAV0W)
+var sAV0W = s(&iAV0W, nil, &t153, ks, &eAV0W)
 var sAobr = s(&iAobr, &mAobr, nil, kM, &eAobr)
 var srDg5 = f("key", &iTL6s, nil, nil, ks, &erDg5)
 var smqdo = f("value", &iGVF2, nil, nil, ks, &emqdo)
@@ -5035,7 +5081,7 @@ var s92qs = s(&i92qs, &m92qs, nil, kT, &e92qs)
 var s4m2Y = f("portalTools", &iSvFn, &mSvFn, nil, kL, &e4m2Y)
 var sEWW7 = s(&iEWW7, nil, nil, ks, &eEWW7)
 var s3j1L = s(&i3j1L, nil, nil, ki, &e3j1L)
-var sMFwH = s(&iMFwH, &mMFwH, &t157, kT, &eMFwH)
+var sMFwH = s(&iMFwH, &mMFwH, &t159, kT, &eMFwH)
 var snb6z = f("message", &iuPT3, nil, nil, ks, &enb6z)
 var sWFLM = f("resourceId", &ieUog, nil, nil, ks, &eWFLM)
 var skZQs = f("resourceArn", &iL3Ec, nil, nil, ks, &ekZQs)
@@ -5138,7 +5184,7 @@ var sL7cJ = s(&iL7cJ, nil, nil, ks, &eL7cJ)
 var sV2sn = s(&iV2sn, nil, nil, ks, &eV2sn)
 var s65HP = s(&i65HP, nil, nil, ki, &e65HP)
 var s2SuA = s(&i2SuA, nil, nil, ks, &e2SuA)
-var srSNF = s(&irSNF, nil, &t151, ks, &erSNF)
+var srSNF = s(&irSNF, nil, &t153, ks, &erSNF)
 var sLEY0 = s(&iLEY0, &mLEY0, nil, kT, &eLEY0)
 var swTvb = f("rowCount", &pLong, nil, nil, kl, &ewTvb)
 var sENaD = f("bytesScanned", &pLong, nil, nil, kl, &eENaD)
@@ -5150,7 +5196,7 @@ var slD8Q = f("COMPLETED", &pUnit, nil, nil, kT, &elD8Q)
 var s2KFK = f("FAILED", &pUnit, nil, nil, kT, &e2KFK)
 var sbVBK = f("CANCELED", &pUnit, nil, nil, kT, &ebVBK)
 var sQUAK = f("CANCELING", &pUnit, nil, nil, kT, &eQUAK)
-var s83MO = s(&i83MO, nil, &t151, ks, &e83MO)
+var s83MO = s(&i83MO, nil, &t153, ks, &e83MO)
 var sQZiT = s(&iQZiT, &mQZiT, nil, kT, &eQZiT)
 var s7Uhj = f("queryId", &iL7cJ, nil, nil, ks, &e7Uhj)
 var smzpY = f("status", &iycBs, &mycBs, nil, ke, &emzpY)
@@ -5158,7 +5204,7 @@ var sxQYv = f("submittedAt", &pTimestamp, nil, nil, kt, &exQYv)
 var s5RGG = f("completedAt", &pTimestamp, nil, nil, kt, &e5RGG)
 var sZovE = s(&iZovE, &mZovE, nil, kL, &eZovE)
 var sOGMB = f("member", &iQZiT, &mQZiT, nil, kT, &eOGMB)
-var s61Kg = s(&i61Kg, &m61Kg, &t155, kT, &e61Kg)
+var s61Kg = s(&i61Kg, &m61Kg, &t157, kT, &e61Kg)
 var ssMNG = f("message", &iuPT3, nil, nil, ks, &esMNG)
 var sjcLz = s(&ijcLz, &mjcLz, nil, ke, &ejcLz)
 var s3E9g = f("DOUBLE", &pUnit, nil, nil, kT, &e3E9g)
@@ -5166,6 +5212,8 @@ var sw62l = f("BOOLEAN", &pUnit, nil, nil, kT, &ew62l)
 var swdty = f("STRING", &pUnit, nil, nil, kT, &ewdty)
 var sQzqD = f("INTEGER", &pUnit, nil, nil, kT, &eQzqD)
 var smFTN = f("UNKNOWN", &pUnit, nil, nil, kT, &emFTN)
+var s3qxn = s(&i3qxn, &m3qxn, nil, kL, &e3qxn)
+var s887G = f("member", &iSKtp, nil, nil, ks, &e887G)
 var spHzA = s(&ipHzA, &mpHzA, nil, kT, &epHzA)
 var stCB1 = f("dataset", &iE0OH, &mE0OH, nil, kT, &etCB1)
 var sE5RQ = s(&iE5RQ, nil, nil, ks, &eE5RQ)
@@ -5176,7 +5224,7 @@ var sR89H = f("ASSET", &pUnit, nil, nil, kT, &eR89H)
 var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
 var s0U8M = f("portal", &i5DHR, &m5DHR, nil, kT, &e0U8M)
 var sfvjM = f("project", &iVYuO, &mVYuO, nil, kT, &efvjM)
-var smHkZ = s(&imHkZ, &mmHkZ, &t153, kT, &emHkZ)
+var smHkZ = s(&imHkZ, &mmHkZ, &t155, kT, &emHkZ)
 var sc2lS = f("message", &iuPT3, nil, nil, ks, &ec2lS)
 var s1xbD = f("resourceId", &ieUog, nil, nil, ks, &e1xbD)
 var saRw0 = f("resourceArn", &iL3Ec, nil, nil, ks, &eaRw0)
@@ -5189,7 +5237,7 @@ var s0yxj = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &e0yxj)
 var s3fIK = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &e3fIK)
 var seUog = s(&ieUog, nil, nil, ks, &eeUog)
 var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
-var svunP = s(&ivunP, &mvunP, &t158, kT, &evunP)
+var svunP = s(&ivunP, &mvunP, &t160, kT, &evunP)
 var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
 var sbWEr = s(&ibWEr, &mbWEr, nil, ke, &ebWEr)
 var sB9Q9 = f("CREATING", &pUnit, nil, nil, kT, &eB9Q9)
@@ -5203,16 +5251,16 @@ var sUpNC = f("state", &ibWEr, &mbWEr, nil, ke, &eUpNC)
 var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
 var s81LH = f("PORTAL", &pUnit, nil, nil, kT, &e81LH)
 var sfevJ = f("PROJECT", &pUnit, nil, nil, kT, &efevJ)
-var sD1uL = s(&iD1uL, &mD1uL, &t159, kU, &eD1uL)
+var sD1uL = s(&iD1uL, &mD1uL, &t161, kU, &eD1uL)
 var sO0El = f("trace", &ibvag, &mbvag, nil, kT, &eO0El)
 var sQTvr = f("output", &iLAB4, &mLAB4, nil, kT, &eQTvr)
-var smZVA = f("accessDeniedException", &irhKV, &mrhKV, &t160, kT, &emZVA)
-var svBZk = f("conflictingOperationException", &im2o8, &mm2o8, &t161, kT, &evBZk)
-var sjUqE = f("internalFailureException", &iOYX5, &mOYX5, &t162, kT, &ejUqE)
-var sasYe = f("invalidRequestException", &iZR0K, &mZR0K, &t163, kT, &easYe)
-var sO7Ho = f("limitExceededException", &ieC8n, &meC8n, &t164, kT, &eO7Ho)
-var shezP = f("resourceNotFoundException", &ivunP, &mvunP, &t165, kT, &ehezP)
-var svtp4 = f("throttlingException", &iOkKV, &mOkKV, &t166, kT, &evtp4)
+var smZVA = f("accessDeniedException", &irhKV, &mrhKV, &t162, kT, &emZVA)
+var svBZk = f("conflictingOperationException", &im2o8, &mm2o8, &t163, kT, &evBZk)
+var sjUqE = f("internalFailureException", &iOYX5, &mOYX5, &t164, kT, &ejUqE)
+var sasYe = f("invalidRequestException", &iZR0K, &mZR0K, &t165, kT, &easYe)
+var sO7Ho = f("limitExceededException", &ieC8n, &meC8n, &t166, kT, &eO7Ho)
+var shezP = f("resourceNotFoundException", &ivunP, &mvunP, &t167, kT, &ehezP)
+var svtp4 = f("throttlingException", &iOkKV, &mOkKV, &t168, kT, &evtp4)
 var sdlEU = s(&idlEU, nil, nil, ks, &edlEU)
 var sqnjT = s(&iqnjT, nil, nil, ks, &eqnjT)
 var sAKSr = s(&iAKSr, &mAKSr, nil, kL, &eAKSr)
@@ -5243,7 +5291,7 @@ var saJTJ = f("timeSeriesIds", &iVG6c, &mVG6c, nil, kL, &eaJTJ)
 var s4mS2 = f("datasetIds", &ir22W, &mr22W, nil, kL, &e4mS2)
 var sfGn8 = f("timeIntervals", &iCFuA, &mCFuA, nil, kL, &efGn8)
 var sg4Xp = s(&ig4Xp, nil, nil, ks, &eg4Xp)
-var sDUcs = s(&iDUcs, nil, &t151, ks, &eDUcs)
+var sDUcs = s(&iDUcs, nil, &t153, ks, &eDUcs)
 var sHbr4 = s(&iHbr4, &mHbr4, nil, kT, &eHbr4)
 var stHyU = f("searchId", &ig4Xp, nil, nil, ks, &etHyU)
 var sDfsI = f("workspaceName", &iAjFQ, nil, nil, ks, &eDfsI)
@@ -5268,7 +5316,7 @@ var sDigz = s(&iDigz, &mDigz, nil, kT, &eDigz)
 var sGlW9 = f("searchId", &ig4Xp, nil, nil, ks, &eGlW9)
 var sfrOs = f("workspaceName", &iAjFQ, nil, nil, ks, &efrOs)
 var sS6LJ = f("status", &iAueZ, &mAueZ, nil, ke, &eS6LJ)
-var suRgV = f("queryStatement", &iDUcs, nil, &t152, ks, &euRgV)
+var suRgV = f("queryStatement", &iDUcs, nil, &t154, ks, &euRgV)
 var sFNtI = f("searchType", &inoEf, &mnoEf, nil, ke, &eFNtI)
 var sAY9I = f("statusReason", &pString, nil, nil, ks, &eAY9I)
 var sRX1E = f("startedAt", &pTimestamp, nil, nil, kt, &eRX1E)
@@ -5279,7 +5327,7 @@ var swRQK = f("QUICK", &pUnit, nil, nil, kT, &ewRQK)
 var sjLwi = s(&ijLwi, &mjLwi, nil, kL, &ejLwi)
 var s34TD = f("member", &inoEf, &mnoEf, nil, ke, &e34TD)
 var s3VLi = s(&i3VLi, nil, nil, ks, &e3VLi)
-var sywKk = s(&iywKk, &mywKk, &t167, kT, &eywKk)
+var sywKk = s(&iywKk, &mywKk, &t169, kT, &eywKk)
 var slNco = f("message", &iuPT3, nil, nil, ks, &elNco)
 var szB9a = s(&izB9a, &mzB9a, nil, kT, &ezB9a)
 var suow2 = f("sessionStartTimestamp", &iJ84I, &mJ84I, nil, kT, &euow2)
@@ -5326,7 +5374,7 @@ var suAQd = f("version", &io6Dg, nil, nil, ks, &euAQd)
 var s1Qev = f("status", &iG4rh, &mG4rh, nil, kT, &e1Qev)
 var sxToK = f("createdAt", &inIVj, nil, nil, kt, &exToK)
 var sLPMC = f("updatedAt", &inIVj, nil, nil, kt, &eLPMC)
-var sOkKV = s(&iOkKV, &mOkKV, &t168, kT, &eOkKV)
+var sOkKV = s(&iOkKV, &mOkKV, &t170, kT, &eOkKV)
 var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
 var sJ84I = s(&iJ84I, &mJ84I, nil, kT, &eJ84I)
 var sLxjb = f("timeInSeconds", &iZnYW, nil, nil, kl, &eLxjb)
@@ -5366,7 +5414,7 @@ var sBU4b = f("timeSeriesArn", &iv8pW, nil, nil, ks, &eBU4b)
 var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
 var stfZq = s(&itfZq, &mtfZq, nil, kL, &etfZq)
 var sFicw = f("member", &iJ84I, &mJ84I, nil, kT, &eFicw)
-var sMPOC = s(&iMPOC, &mMPOC, &t155, kT, &eMPOC)
+var sMPOC = s(&iMPOC, &mMPOC, &t157, kT, &eMPOC)
 var sj1Vo = f("message", &i9iqi, nil, nil, ks, &ej1Vo)
 var sBL81 = f("resourceName", &i5dau, nil, nil, ks, &eBL81)
 var sbvag = s(&ibvag, &mbvag, nil, kT, &ebvag)
@@ -5389,13 +5437,13 @@ var s3o5P = f("endTime", &iJ84I, &mJ84I, nil, kT, &e3o5P)
 var sI6jF = s(&iI6jF, &mI6jF, nil, kT, &eI6jF)
 var stP5P = f("interval", &inbsU, nil, nil, ks, &etP5P)
 var sOxe3 = f("offset", &i03uf, nil, nil, ks, &eOxe3)
-var sZNCy = s(&iZNCy, &mZNCy, &t169, kT, &eZNCy)
+var sZNCy = s(&iZNCy, &mZNCy, &t171, kT, &eZNCy)
 var s0Bcp = f("message", &iuPT3, nil, nil, ks, &e0Bcp)
 var smgEy = s(&imgEy, nil, nil, kz, &emgEy)
 var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
 var smjJV = s(&imjJV, &mmjJV, nil, kT, &emjJV)
 var skTAP = f("id", &iNgEp, nil, nil, ks, &ekTAP)
-var sOfYK = s(&iOfYK, &mOfYK, &t155, kT, &eOfYK)
+var sOfYK = s(&iOfYK, &mOfYK, &t157, kT, &eOfYK)
 var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
 var s4Kje = s(&i4Kje, nil, nil, ks, &e4Kje)
 var sumAd = s(&iumAd, &mumAd, nil, kT, &eumAd)
@@ -5445,17 +5493,17 @@ var s0czi = f("status", &ieUx6, &meUx6, nil, kT, &e0czi)
 var si0gU = f("createdAt", &inIVj, nil, nil, kt, &ei0gU)
 var syNoK = f("updatedAt", &inIVj, nil, nil, kt, &eyNoK)
 var sIgX8 = s(&iIgX8, &mIgX8, nil, kT, &eIgX8)
-var sfdUi = f("assetId", &iHX4r, nil, &t170, ks, &efdUi)
+var sfdUi = f("assetId", &iHX4r, nil, &t172, ks, &efdUi)
 var sFcLt = f("hierarchyId", &iHX4r, nil, nil, ks, &eFcLt)
 var sTukz = f("childAssetId", &iHX4r, nil, nil, ks, &eTukz)
 var sQzIU = f("clientToken", &iMQq9, nil, nil, ks, &eQzIU)
 var spZWD = s(&ipZWD, &mpZWD, nil, kT, &epZWD)
-var sskp9 = f("alias", &iZz5U, nil, &t171, ks, &eskp9)
-var sYhYm = f("assetId", &iHX4r, nil, &t172, ks, &eYhYm)
-var se8Pm = f("propertyId", &iHX4r, nil, &t173, ks, &ee8Pm)
+var sskp9 = f("alias", &iZz5U, nil, &t173, ks, &eskp9)
+var sYhYm = f("assetId", &iHX4r, nil, &t174, ks, &eYhYm)
+var se8Pm = f("propertyId", &iHX4r, nil, &t175, ks, &ee8Pm)
 var s9fBH = f("clientToken", &iMQq9, nil, nil, ks, &e9fBH)
 var shqGk = s(&ihqGk, &mhqGk, nil, kT, &ehqGk)
-var saFt6 = f("datasetId", &iYx3Q, nil, &t170, ks, &eaFt6)
+var saFt6 = f("datasetId", &iYx3Q, nil, &t172, ks, &eaFt6)
 var sW9wZ = f("workspaceName", &iAjFQ, nil, nil, ks, &eW9wZ)
 var s54XQ = f("associateDataSegmentEntries", &i6z6F, &m6z6F, nil, kL, &e54XQ)
 var s4UzT = f("clientToken", &iMQq9, nil, nil, ks, &e4UzT)
@@ -5464,13 +5512,13 @@ var sDE94 = f("datasetId", &iYx3Q, nil, nil, ks, &eDE94)
 var s26nH = f("datasetVersion", &io6Dg, nil, nil, ks, &e26nH)
 var syJIU = f("failedAssociations", &ijP7Z, &mjP7Z, nil, kL, &eyJIU)
 var se28d = s(&ie28d, &me28d, nil, kT, &ee28d)
-var sRbqs = f("projectId", &iYx3Q, nil, &t170, ks, &eRbqs)
+var sRbqs = f("projectId", &iYx3Q, nil, &t172, ks, &eRbqs)
 var sY4pL = f("assetIds", &i3WAh, &m3WAh, nil, kL, &eY4pL)
 var s4zu7 = f("clientToken", &iMQq9, nil, nil, ks, &e4zu7)
 var sxDse = s(&ixDse, &mxDse, nil, kT, &exDse)
 var sNpa9 = f("errors", &i5dL3, &m5dL3, nil, kL, &eNpa9)
 var s27Ir = s(&i27Ir, &m27Ir, nil, kT, &e27Ir)
-var s6Lin = f("datasetId", &iYx3Q, nil, &t170, ks, &e6Lin)
+var s6Lin = f("datasetId", &iYx3Q, nil, &t172, ks, &e6Lin)
 var sfuMq = f("workspaceName", &iAjFQ, nil, nil, ks, &efuMq)
 var smYGH = f("deleteDataSegmentEntries", &icUE8, &mcUE8, nil, kL, &emYGH)
 var sQUcr = f("clientToken", &iMQq9, nil, nil, ks, &eQUcr)
@@ -5479,7 +5527,7 @@ var sLBHN = f("datasetId", &iYx3Q, nil, nil, ks, &eLBHN)
 var sVgxl = f("datasetVersion", &io6Dg, nil, nil, ks, &eVgxl)
 var sKc1M = f("errors", &iFWWM, &mFWWM, nil, kL, &eKc1M)
 var s1n1f = s(&i1n1f, &m1n1f, nil, kT, &e1n1f)
-var skNMJ = f("datasetId", &iYx3Q, nil, &t170, ks, &ekNMJ)
+var skNMJ = f("datasetId", &iYx3Q, nil, &t172, ks, &ekNMJ)
 var sSOhn = f("workspaceName", &iAjFQ, nil, nil, ks, &eSOhn)
 var sryMj = f("disassociateDataSegmentEntries", &iRbH5, &mRbH5, nil, kL, &eryMj)
 var sUVYG = f("clientToken", &iMQq9, nil, nil, ks, &eUVYG)
@@ -5488,7 +5536,7 @@ var sbM62 = f("datasetId", &iYx3Q, nil, nil, ks, &ebM62)
 var sqfU9 = f("datasetVersion", &io6Dg, nil, nil, ks, &eqfU9)
 var smIYp = f("failedDisassociations", &iGAhC, &mGAhC, nil, kL, &emIYp)
 var sDZ4w = s(&iDZ4w, &mDZ4w, nil, kT, &eDZ4w)
-var skXEE = f("projectId", &iYx3Q, nil, &t170, ks, &ekXEE)
+var skXEE = f("projectId", &iYx3Q, nil, &t172, ks, &ekXEE)
 var sxo0Y = f("assetIds", &i3WAh, &m3WAh, nil, kL, &exo0Y)
 var sPaNp = f("clientToken", &iMQq9, nil, nil, ks, &ePaNp)
 var sIilU = s(&iIilU, &mIilU, nil, kT, &eIilU)
@@ -5525,21 +5573,21 @@ var scRpb = f("entries", &iVCRl, &mVCRl, nil, kL, &ecRpb)
 var sycih = s(&iycih, &mycih, nil, kT, &eycih)
 var sVPge = f("errorEntries", &i1T3a, &m1T3a, nil, kL, &eVPge)
 var s0iwb = s(&i0iwb, &m0iwb, nil, kT, &e0iwb)
-var s3yYN = f("workspaceName", &iAjFQ, nil, &t170, ks, &e3yYN)
-var sS7Hd = f("jobId", &iYx3Q, nil, &t170, ks, &eS7Hd)
+var s3yYN = f("workspaceName", &iAjFQ, nil, &t172, ks, &e3yYN)
+var sS7Hd = f("jobId", &iYx3Q, nil, &t172, ks, &eS7Hd)
 var syQ2s = s(&iyQ2s, &myQ2s, nil, kT, &eyQ2s)
 var sA7KB = f("jobId", &iYx3Q, nil, nil, ks, &eA7KB)
 var skbbZ = f("status", &ipNfj, &mpNfj, nil, ke, &ekbbZ)
 var s3V8b = s(&i3V8b, &m3V8b, nil, kT, &e3V8b)
-var sfjvX = f("workspaceName", &iAjFQ, nil, &t170, ks, &efjvX)
-var scwcb = f("pipelineName", &iSKtp, nil, &t170, ks, &ecwcb)
-var sJOqY = f("pipelineExecutionId", &iYx3Q, nil, &t170, ks, &eJOqY)
+var sfjvX = f("workspaceName", &iAjFQ, nil, &t172, ks, &efjvX)
+var scwcb = f("pipelineName", &iSKtp, nil, &t172, ks, &ecwcb)
+var sJOqY = f("pipelineExecutionId", &iYx3Q, nil, &t172, ks, &eJOqY)
 var scgxo = f("reason", &iDmSs, nil, nil, ks, &ecgxo)
 var sQJ2h = s(&iQJ2h, &mQJ2h, nil, kT, &eQJ2h)
 var sZ6E2 = f("state", &iR7gS, &mR7gS, nil, ke, &eZ6E2)
 var sSlD8 = s(&iSlD8, &mSlD8, nil, kT, &eSlD8)
-var s1Z85 = f("workspaceName", &iAjFQ, nil, &t170, ks, &e1Z85)
-var sOwzK = f("queryId", &iL7cJ, nil, &t170, ks, &eOwzK)
+var s1Z85 = f("workspaceName", &iAjFQ, nil, &t172, ks, &e1Z85)
+var sOwzK = f("queryId", &iL7cJ, nil, &t172, ks, &eOwzK)
 var sIZVb = s(&iIZVb, &mIZVb, nil, kT, &eIZVb)
 var sA31j = f("queryId", &iL7cJ, nil, nil, ks, &eA31j)
 var sd1B1 = f("status", &iycBs, &mycBs, nil, ke, &ed1B1)
@@ -5574,7 +5622,7 @@ var sfU5s = f("clientToken", &iMQq9, nil, nil, ks, &efU5s)
 var sOcxC = f("tags", &i3suJ, &m3suJ, nil, kM, &eOcxC)
 var sAQ9w = f("assetDescription", &iaKgY, nil, nil, ks, &eAQ9w)
 var sCOXO = s(&iCOXO, &mCOXO, nil, kT, &eCOXO)
-var sevjn = f("assetModelId", &iHX4r, nil, &t170, ks, &eevjn)
+var sevjn = f("assetModelId", &iHX4r, nil, &t172, ks, &eevjn)
 var spTiT = f("assetModelCompositeModelExternalId", &iAbOw, nil, nil, ks, &epTiT)
 var sleDU = f("parentAssetModelCompositeModelId", &iHX4r, nil, nil, ks, &eleDU)
 var spEnO = f("assetModelCompositeModelId", &iYx3Q, nil, nil, ks, &epEnO)
@@ -5584,9 +5632,9 @@ var suvPx = f("assetModelCompositeModelType", &iLDAO, nil, nil, ks, &euvPx)
 var sUtDC = f("clientToken", &iMQq9, nil, nil, ks, &eUtDC)
 var spaAV = f("composedAssetModelId", &iHX4r, nil, nil, ks, &epaAV)
 var s7EVW = f("assetModelCompositeModelProperties", &inODu, &mnODu, nil, kL, &e7EVW)
-var sF0hJ = f("ifMatch", &i5YMn, nil, &t174, ks, &eF0hJ)
-var sQsMS = f("ifNoneMatch", &i3VLi, nil, &t175, ks, &eQsMS)
-var s0MWn = f("matchForVersionType", &ijkHF, &mjkHF, &t176, ke, &e0MWn)
+var sF0hJ = f("ifMatch", &i5YMn, nil, &t176, ks, &eF0hJ)
+var sQsMS = f("ifNoneMatch", &i3VLi, nil, &t177, ks, &eQsMS)
+var s0MWn = f("matchForVersionType", &ijkHF, &mjkHF, &t178, ke, &e0MWn)
 var siw8s = s(&iiw8s, &miw8s, nil, kT, &eiw8s)
 var sVl9B = f("assetModelCompositeModelId", &iYx3Q, nil, nil, ks, &eVl9B)
 var sFdJO = f("assetModelCompositeModelPath", &iZWRv, &mZWRv, nil, kL, &eFdJO)
@@ -5647,7 +5695,7 @@ var sAT5h = s(&iAT5h, &mAT5h, nil, kT, &eAT5h)
 var svkda = f("dashboardId", &iYx3Q, nil, nil, ks, &evkda)
 var swDHp = f("dashboardArn", &iv8pW, nil, nil, ks, &ewDHp)
 var sdNBA = s(&idNBA, &mdNBA, nil, kT, &edNBA)
-var sLwKl = f("workspaceName", &iAjFQ, nil, &t170, ks, &eLwKl)
+var sLwKl = f("workspaceName", &iAjFQ, nil, &t172, ks, &eLwKl)
 var sqsuO = f("clientToken", &iMQq9, nil, nil, ks, &eqsuO)
 var sPwyK = f("destinationS3Uri", &io8vO, nil, nil, ks, &ePwyK)
 var sljRE = f("input", &iND9a, &mND9a, nil, kU, &eljRE)
@@ -5672,7 +5720,7 @@ var ssfUh = f("datasetId", &iYx3Q, nil, nil, ks, &esfUh)
 var sCQl8 = f("datasetArn", &iv8pW, nil, nil, ks, &eCQl8)
 var sFsyn = f("datasetStatus", &iTdsX, &mTdsX, nil, kT, &eFsyn)
 var sARLA = s(&iARLA, &mARLA, nil, kT, &eARLA)
-var svqbe = f("workspaceName", &iAjFQ, nil, &t170, ks, &evqbe)
+var svqbe = f("workspaceName", &iAjFQ, nil, &t172, ks, &evqbe)
 var s7X8q = f("jobConfiguration", &iLd85, &mLd85, nil, kU, &e7X8q)
 var ssWGr = f("clientToken", &iMQq9, nil, nil, ks, &esWGr)
 var sM3c9 = s(&iM3c9, &mM3c9, nil, kT, &eM3c9)
@@ -5688,10 +5736,11 @@ var sdHXi = s(&idHXi, &mdHXi, nil, kT, &edHXi)
 var sW7Hx = f("gatewayId", &iYx3Q, nil, nil, ks, &eW7Hx)
 var sijjC = f("gatewayArn", &iv8pW, nil, nil, ks, &eijjC)
 var sVvIa = s(&iVvIa, &mVvIa, nil, kT, &eVvIa)
-var sYHCu = f("workspaceName", &iAjFQ, nil, &t170, ks, &eYHCu)
+var sYHCu = f("workspaceName", &iAjFQ, nil, &t172, ks, &eYHCu)
 var sW0Ag = f("pipelineName", &iSKtp, nil, nil, ks, &eW0Ag)
 var syDWP = f("description", &iaKgY, nil, nil, ks, &eyDWP)
-var s5PvL = f("environmentVariables", &iWxvw, &mWxvw, &t152, kM, &e5PvL)
+var s5PvL = f("environmentVariables", &iWxvw, &mWxvw, &t154, kM, &e5PvL)
+var spvKp = f("artifactsPersistenceConfiguration", &ispDp, &mspDp, nil, kT, &epvKp)
 var sEQ4U = f("computations", &iocSW, &mocSW, nil, kL, &eEQ4U)
 var sh1Lj = f("tags", &i3suJ, &m3suJ, nil, kM, &eh1Lj)
 var sfFEn = f("clientToken", &iMQq9, nil, nil, ks, &efFEn)
@@ -5703,13 +5752,13 @@ var s4RR3 = f("status", &iG4rh, &mG4rh, nil, kT, &e4RR3)
 var sMZv8 = s(&iMZv8, &mMZv8, nil, kT, &eMZv8)
 var sqruy = f("portalName", &iLDAO, nil, nil, ks, &eqruy)
 var sAGHM = f("portalDescription", &iaKgY, nil, nil, ks, &eAGHM)
-var sZntc = f("portalContactEmail", &iBLO0, nil, &t152, ks, &eZntc)
+var sZntc = f("portalContactEmail", &iBLO0, nil, &t154, ks, &eZntc)
 var slsrU = f("clientToken", &iMQq9, nil, nil, ks, &elsrU)
 var scf4l = f("portalLogoImageFile", &iztoi, &mztoi, nil, kT, &ecf4l)
 var s8cpS = f("roleArn", &i0x3X, nil, nil, ks, &e8cpS)
 var sCwAW = f("tags", &i3suJ, &m3suJ, nil, kM, &eCwAW)
 var sB3qF = f("portalAuthMode", &iYx7F, &mYx7F, nil, ke, &eB3qF)
-var ssR9C = f("notificationSenderEmail", &iBLO0, nil, &t152, ks, &esR9C)
+var ssR9C = f("notificationSenderEmail", &iBLO0, nil, &t154, ks, &esR9C)
 var s2eaF = f("alarms", &ibHpL, &mbHpL, nil, kT, &e2eaF)
 var sbsgw = f("portalType", &iStBy, &mStBy, nil, ke, &ebsgw)
 var sWL1M = f("portalTypeConfiguration", &imT4e, &mmT4e, nil, kM, &eWL1M)
@@ -5729,7 +5778,7 @@ var spam8 = s(&ipam8, &mpam8, nil, kT, &epam8)
 var srKZb = f("projectId", &iYx3Q, nil, nil, ks, &erKZb)
 var sdNir = f("projectArn", &iv8pW, nil, nil, ks, &edNir)
 var sdBMP = s(&idBMP, &mdBMP, nil, kT, &edBMP)
-var s7fjY = f("workspaceName", &iAjFQ, nil, &t170, ks, &e7fjY)
+var s7fjY = f("workspaceName", &iAjFQ, nil, &t172, ks, &e7fjY)
 var sGD3J = f("taskName", &iSKtp, nil, nil, ks, &eGD3J)
 var s8Al8 = f("description", &iaKgY, nil, nil, ks, &e8Al8)
 var spzPk = f("taskConfiguration", &ilcZU, &mlcZU, nil, kU, &epzPk)
@@ -5751,36 +5800,36 @@ var s4TEY = f("workspaceName", &iAjFQ, nil, nil, ks, &e4TEY)
 var sdeFs = f("workspaceArn", &iv8pW, nil, nil, ks, &edeFs)
 var smBUa = f("workspaceStatus", &ieUx6, &meUx6, nil, kT, &emBUa)
 var s371n = s(&i371n, &m371n, nil, kT, &e371n)
-var s3E3O = f("accessPolicyId", &iYx3Q, nil, &t170, ks, &e3E3O)
-var sVCAH = f("clientToken", &iMQq9, nil, &t177, ks, &eVCAH)
+var s3E3O = f("accessPolicyId", &iYx3Q, nil, &t172, ks, &e3E3O)
+var sVCAH = f("clientToken", &iMQq9, nil, &t179, ks, &eVCAH)
 var sj4Lv = s(&ij4Lv, nil, nil, kT, &ej4Lv)
 var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
-var s6uCz = f("workspaceName", &iAjFQ, nil, &t170, ks, &e6uCz)
-var s1tCi = f("id", &iDU8A, nil, &t170, ks, &e1tCi)
+var s6uCz = f("workspaceName", &iAjFQ, nil, &t172, ks, &e6uCz)
+var s1tCi = f("id", &iDU8A, nil, &t172, ks, &e1tCi)
 var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
 var sLsBc = s(&iLsBc, &mLsBc, nil, kT, &eLsBc)
-var sJojz = f("assetId", &iHX4r, nil, &t170, ks, &eJojz)
-var sn5cW = f("clientToken", &iMQq9, nil, &t177, ks, &en5cW)
+var sJojz = f("assetId", &iHX4r, nil, &t172, ks, &eJojz)
+var sn5cW = f("clientToken", &iMQq9, nil, &t179, ks, &en5cW)
 var s4bpO = s(&i4bpO, &m4bpO, nil, kT, &e4bpO)
-var sJhMW = f("assetModelId", &iHX4r, nil, &t170, ks, &eJhMW)
-var seNrg = f("assetModelCompositeModelId", &iHX4r, nil, &t170, ks, &eeNrg)
-var sEoe7 = f("clientToken", &iMQq9, nil, &t177, ks, &eEoe7)
-var stuqc = f("ifMatch", &i5YMn, nil, &t174, ks, &etuqc)
-var sMcGE = f("ifNoneMatch", &i3VLi, nil, &t175, ks, &eMcGE)
-var sHxa2 = f("matchForVersionType", &ijkHF, &mjkHF, &t176, ke, &eHxa2)
+var sJhMW = f("assetModelId", &iHX4r, nil, &t172, ks, &eJhMW)
+var seNrg = f("assetModelCompositeModelId", &iHX4r, nil, &t172, ks, &eeNrg)
+var sEoe7 = f("clientToken", &iMQq9, nil, &t179, ks, &eEoe7)
+var stuqc = f("ifMatch", &i5YMn, nil, &t176, ks, &etuqc)
+var sMcGE = f("ifNoneMatch", &i3VLi, nil, &t177, ks, &eMcGE)
+var sHxa2 = f("matchForVersionType", &ijkHF, &mjkHF, &t178, ke, &eHxa2)
 var srLrJ = s(&irLrJ, &mrLrJ, nil, kT, &erLrJ)
 var sQtV1 = f("assetModelStatus", &ik6IX, &mk6IX, nil, kT, &eQtV1)
 var sgMPQ = f("assetModelId", &iYx3Q, nil, nil, ks, &egMPQ)
 var sfJEk = s(&ifJEk, &mfJEk, nil, kT, &efJEk)
-var sIGI2 = f("assetModelId", &iHX4r, nil, &t170, ks, &eIGI2)
-var sDtRT = f("clientToken", &iMQq9, nil, &t177, ks, &eDtRT)
-var sfJ8f = f("ifMatch", &i5YMn, nil, &t174, ks, &efJ8f)
-var sTRNU = f("ifNoneMatch", &i3VLi, nil, &t175, ks, &eTRNU)
-var sUql6 = f("matchForVersionType", &ijkHF, &mjkHF, &t176, ke, &eUql6)
+var sIGI2 = f("assetModelId", &iHX4r, nil, &t172, ks, &eIGI2)
+var sDtRT = f("clientToken", &iMQq9, nil, &t179, ks, &eDtRT)
+var sfJ8f = f("ifMatch", &i5YMn, nil, &t176, ks, &efJ8f)
+var sTRNU = f("ifNoneMatch", &i3VLi, nil, &t177, ks, &eTRNU)
+var sUql6 = f("matchForVersionType", &ijkHF, &mjkHF, &t178, ke, &eUql6)
 var sNBYq = s(&iNBYq, &mNBYq, nil, kT, &eNBYq)
-var sQ8VQ = f("assetModelId", &iHX4r, nil, &t170, ks, &eQ8VQ)
-var siERP = f("interfaceAssetModelId", &iHX4r, nil, &t170, ks, &eiERP)
-var sRW2d = f("clientToken", &iMQq9, nil, &t177, ks, &eRW2d)
+var sQ8VQ = f("assetModelId", &iHX4r, nil, &t172, ks, &eQ8VQ)
+var siERP = f("interfaceAssetModelId", &iHX4r, nil, &t172, ks, &eiERP)
+var sRW2d = f("clientToken", &iMQq9, nil, &t179, ks, &eRW2d)
 var sN1hg = s(&iN1hg, &mN1hg, nil, kT, &eN1hg)
 var s9585 = f("assetModelId", &iYx3Q, nil, nil, ks, &e9585)
 var sDoDP = f("interfaceAssetModelId", &iYx3Q, nil, nil, ks, &eDoDP)
@@ -5793,54 +5842,60 @@ var sg6od = s(&ig6od, &mg6od, nil, kT, &eg6od)
 var sTa31 = f("assetId", &iYx3Q, nil, nil, ks, &eTa31)
 var sWByl = f("assetStatus", &iS5nK, &mS5nK, nil, kT, &eWByl)
 var sxwbM = s(&ixwbM, &mxwbM, nil, kT, &exwbM)
-var skTAT = f("computationModelId", &iYx3Q, nil, &t170, ks, &ekTAT)
-var sQopo = f("clientToken", &iMQq9, nil, &t177, ks, &eQopo)
+var skTAT = f("computationModelId", &iYx3Q, nil, &t172, ks, &ekTAT)
+var sQopo = f("clientToken", &iMQq9, nil, &t179, ks, &eQopo)
 var sJA7v = s(&iJA7v, &mJA7v, nil, kT, &eJA7v)
 var sgksr = f("computationModelStatus", &ioEcz, &moEcz, nil, kT, &egksr)
 var sXoUg = s(&iXoUg, &mXoUg, nil, kT, &eXoUg)
-var sOQ2T = f("dashboardId", &iYx3Q, nil, &t170, ks, &eOQ2T)
-var s8V2h = f("clientToken", &iMQq9, nil, &t177, ks, &e8V2h)
+var sOQ2T = f("dashboardId", &iYx3Q, nil, &t172, ks, &eOQ2T)
+var s8V2h = f("clientToken", &iMQq9, nil, &t179, ks, &e8V2h)
 var sQ2lP = s(&iQ2lP, nil, nil, kT, &eQ2lP)
 var s9MlC = s(&i9MlC, &m9MlC, nil, kT, &e9MlC)
-var s78dP = f("datasetId", &iYx3Q, nil, &t170, ks, &e78dP)
-var sSrj8 = f("workspaceName", &iAjFQ, nil, &t178, ks, &eSrj8)
-var svhLt = f("clientToken", &iMQq9, nil, &t177, ks, &evhLt)
+var s78dP = f("datasetId", &iYx3Q, nil, &t172, ks, &e78dP)
+var sSrj8 = f("workspaceName", &iAjFQ, nil, &t180, ks, &eSrj8)
+var svhLt = f("clientToken", &iMQq9, nil, &t179, ks, &evhLt)
 var sWmt3 = s(&iWmt3, &mWmt3, nil, kT, &eWmt3)
 var sUF3t = f("datasetStatus", &iTdsX, &mTdsX, nil, kT, &eUF3t)
 var sD1FP = s(&iD1FP, &mD1FP, nil, kT, &eD1FP)
-var sOjX7 = f("gatewayId", &iYx3Q, nil, &t170, ks, &eOjX7)
+var sOjX7 = f("gatewayId", &iYx3Q, nil, &t172, ks, &eOjX7)
+var sRvcn = s(&iRvcn, &mRvcn, nil, kT, &eRvcn)
+var sFXX8 = f("workspaceName", &iAjFQ, nil, &t172, ks, &eFXX8)
+var s8qDT = f("pipelineName", &iSKtp, nil, &t172, ks, &e8qDT)
+var sjrFA = f("pipelineExecutionId", &iYx3Q, nil, &t172, ks, &ejrFA)
+var sp3i8 = s(&ip3i8, &mp3i8, nil, kT, &ep3i8)
+var sdHv4 = f("artifactsPersistenceStatus", &iKR16, &mKR16, nil, ke, &edHv4)
 var svTPQ = s(&ivTPQ, &mvTPQ, nil, kT, &evTPQ)
-var sCggH = f("workspaceName", &iAjFQ, nil, &t170, ks, &eCggH)
-var s5zeN = f("pipelineName", &iSKtp, nil, &t170, ks, &e5zeN)
+var sCggH = f("workspaceName", &iAjFQ, nil, &t172, ks, &eCggH)
+var s5zeN = f("pipelineName", &iSKtp, nil, &t172, ks, &e5zeN)
 var sK9d5 = s(&iK9d5, &mK9d5, nil, kT, &eK9d5)
 var sr2Uv = f("status", &iG4rh, &mG4rh, nil, kT, &er2Uv)
 var sHh7w = s(&iHh7w, &mHh7w, nil, kT, &eHh7w)
-var suha8 = f("portalId", &iYx3Q, nil, &t170, ks, &euha8)
-var s4WZs = f("clientToken", &iMQq9, nil, &t177, ks, &e4WZs)
+var suha8 = f("portalId", &iYx3Q, nil, &t172, ks, &euha8)
+var s4WZs = f("clientToken", &iMQq9, nil, &t179, ks, &e4WZs)
 var sk15R = s(&ik15R, &mk15R, nil, kT, &ek15R)
 var svtHW = f("portalStatus", &iCOkR, &mCOkR, nil, kT, &evtHW)
 var sNwmg = s(&iNwmg, &mNwmg, nil, kT, &eNwmg)
-var sVjkE = f("projectId", &iYx3Q, nil, &t170, ks, &eVjkE)
-var sXpmz = f("clientToken", &iMQq9, nil, &t177, ks, &eXpmz)
+var sVjkE = f("projectId", &iYx3Q, nil, &t172, ks, &eVjkE)
+var sXpmz = f("clientToken", &iMQq9, nil, &t179, ks, &eXpmz)
 var sYUr1 = s(&iYUr1, nil, nil, kT, &eYUr1)
 var suOIo = s(&iuOIo, &muOIo, nil, kT, &euOIo)
-var sDIBC = f("workspaceName", &iAjFQ, nil, &t170, ks, &eDIBC)
-var sHlcW = f("taskName", &iSKtp, nil, &t170, ks, &eHlcW)
+var sDIBC = f("workspaceName", &iAjFQ, nil, &t172, ks, &eDIBC)
+var sHlcW = f("taskName", &iSKtp, nil, &t172, ks, &eHlcW)
 var skCg5 = s(&ikCg5, &mkCg5, nil, kT, &ekCg5)
 var s6FQG = f("status", &iG4rh, &mG4rh, nil, kT, &e6FQG)
 var sqvcv = s(&iqvcv, &mqvcv, nil, kT, &eqvcv)
-var sKxYI = f("alias", &iZz5U, nil, &t171, ks, &eKxYI)
-var sUF9u = f("assetId", &iHX4r, nil, &t172, ks, &eUF9u)
-var sKIAd = f("propertyId", &iHX4r, nil, &t173, ks, &eKIAd)
+var sKxYI = f("alias", &iZz5U, nil, &t173, ks, &eKxYI)
+var sUF9u = f("assetId", &iHX4r, nil, &t174, ks, &eUF9u)
+var sKIAd = f("propertyId", &iHX4r, nil, &t175, ks, &eKIAd)
 var szGCg = f("clientToken", &iMQq9, nil, nil, ks, &ezGCg)
-var sbZMb = f("workspaceName", &iAjFQ, nil, &t178, ks, &ebZMb)
+var sbZMb = f("workspaceName", &iAjFQ, nil, &t180, ks, &ebZMb)
 var sDISc = s(&iDISc, &mDISc, nil, kT, &eDISc)
-var sMDc3 = f("workspaceName", &iAjFQ, nil, &t170, ks, &eMDc3)
-var soMFW = f("clientToken", &iMQq9, nil, &t177, ks, &eoMFW)
+var sMDc3 = f("workspaceName", &iAjFQ, nil, &t172, ks, &eMDc3)
+var soMFW = f("clientToken", &iMQq9, nil, &t179, ks, &eoMFW)
 var sZI2x = s(&iZI2x, &mZI2x, nil, kT, &eZI2x)
 var s3UUC = f("workspaceStatus", &ieUx6, &meUx6, nil, kT, &e3UUC)
 var s7VU5 = s(&i7VU5, &m7VU5, nil, kT, &e7VU5)
-var sAdik = f("accessPolicyId", &iYx3Q, nil, &t170, ks, &eAdik)
+var sAdik = f("accessPolicyId", &iYx3Q, nil, &t172, ks, &eAdik)
 var sO6HY = s(&iO6HY, &mO6HY, nil, kT, &eO6HY)
 var sOhAO = f("accessPolicyId", &iYx3Q, nil, nil, ks, &eOhAO)
 var sNOwd = f("accessPolicyArn", &iv8pW, nil, nil, ks, &eNOwd)
@@ -5850,7 +5905,7 @@ var sW3xW = f("accessPolicyPermission", &iKCmR, &mKCmR, nil, ke, &eW3xW)
 var sw4pc = f("accessPolicyCreationDate", &inIVj, nil, nil, kt, &ew4pc)
 var sbaWN = f("accessPolicyLastUpdateDate", &inIVj, nil, nil, kt, &ebaWN)
 var sK7Ep = s(&iK7Ep, &mK7Ep, nil, kT, &eK7Ep)
-var sSRMP = f("actionId", &iYx3Q, nil, &t170, ks, &eSRMP)
+var sSRMP = f("actionId", &iYx3Q, nil, &t172, ks, &eSRMP)
 var sb1jW = s(&ib1jW, &mb1jW, nil, kT, &eb1jW)
 var sEd8i = f("actionId", &iYx3Q, nil, nil, ks, &eEd8i)
 var sjp3N = f("targetResource", &iL0aP, &mL0aP, nil, kT, &ejp3N)
@@ -5859,8 +5914,8 @@ var sp7Ai = f("actionPayload", &i3FsP, &m3FsP, nil, kT, &ep7Ai)
 var s8eRo = f("executionTime", &inIVj, nil, nil, kt, &e8eRo)
 var sSSp2 = f("resolveTo", &iYnLy, &mYnLy, nil, kT, &eSSp2)
 var sBetu = s(&iBetu, &mBetu, nil, kT, &eBetu)
-var s4E1n = f("workspaceName", &iAjFQ, nil, &t170, ks, &e4E1n)
-var sAqcx = f("id", &iDU8A, nil, &t170, ks, &eAqcx)
+var s4E1n = f("workspaceName", &iAjFQ, nil, &t172, ks, &e4E1n)
+var sAqcx = f("id", &iDU8A, nil, &t172, ks, &eAqcx)
 var srBka = s(&irBka, &mrBka, nil, kT, &erBka)
 var s5Md7 = f("arn", &iv8pW, nil, nil, ks, &e5Md7)
 var sE4kL = f("createdAt", &pTimestamp, nil, nil, kt, &eE4kL)
@@ -5873,8 +5928,8 @@ var sclYS = f("status", &iU6g2, &mU6g2, nil, ke, &eclYS)
 var s3R7F = f("updatedAt", &pTimestamp, nil, nil, kt, &e3R7F)
 var seumB = f("workspaceName", &iAjFQ, nil, nil, ks, &eeumB)
 var sW7O6 = s(&iW7O6, &mW7O6, nil, kT, &eW7O6)
-var sSUiJ = f("assetId", &iHX4r, nil, &t170, ks, &eSUiJ)
-var sExYx = f("assetCompositeModelId", &iHX4r, nil, &t170, ks, &eExYx)
+var sSUiJ = f("assetId", &iHX4r, nil, &t172, ks, &eSUiJ)
+var sExYx = f("assetCompositeModelId", &iHX4r, nil, &t172, ks, &eExYx)
 var sWA1g = s(&iWA1g, &mWA1g, nil, kT, &eWA1g)
 var suC7f = f("assetId", &iYx3Q, nil, nil, ks, &euC7f)
 var siEAq = f("assetCompositeModelId", &iYx3Q, nil, nil, ks, &eiEAq)
@@ -5887,12 +5942,12 @@ var sqqXl = f("assetCompositeModelProperties", &imOKg, &mmOKg, nil, kL, &eqqXl)
 var sMiXO = f("assetCompositeModelSummaries", &iKPSm, &mKPSm, nil, kL, &eMiXO)
 var soKw9 = f("actionDefinitions", &iaKaD, &maKaD, nil, kL, &eoKw9)
 var sVnBo = s(&iVnBo, &mVnBo, nil, kT, &eVnBo)
-var sVFlu = f("assetId", &iHX4r, nil, &t170, ks, &eVFlu)
-var sF69x = f("excludeProperties", &i9vYU, nil, &t179, kz, &eF69x)
+var sVFlu = f("assetId", &iHX4r, nil, &t172, ks, &eVFlu)
+var sF69x = f("excludeProperties", &i9vYU, nil, &t181, kz, &eF69x)
 var sBkdM = s(&iBkdM, &mBkdM, nil, kT, &eBkdM)
-var sSYI5 = f("assetModelId", &iHX4r, nil, &t170, ks, &eSYI5)
-var swuVf = f("assetModelCompositeModelId", &iHX4r, nil, &t170, ks, &ewuVf)
-var sDMSu = f("assetModelVersion", &isQje, nil, &t180, ks, &eDMSu)
+var sSYI5 = f("assetModelId", &iHX4r, nil, &t172, ks, &eSYI5)
+var swuVf = f("assetModelCompositeModelId", &iHX4r, nil, &t172, ks, &ewuVf)
+var sDMSu = f("assetModelVersion", &isQje, nil, &t182, ks, &eDMSu)
 var sRNpf = s(&iRNpf, &mRNpf, nil, kT, &eRNpf)
 var sqRgS = f("assetModelId", &iYx3Q, nil, nil, ks, &eqRgS)
 var sIRFS = f("assetModelCompositeModelId", &iYx3Q, nil, nil, ks, &eIRFS)
@@ -5906,12 +5961,12 @@ var sucfv = f("compositionDetails", &iL43y, &mL43y, nil, kT, &eucfv)
 var s1fj9 = f("assetModelCompositeModelSummaries", &iusfq, &musfq, nil, kL, &e1fj9)
 var sD4jg = f("actionDefinitions", &iaKaD, &maKaD, nil, kL, &eD4jg)
 var skUjp = s(&ikUjp, &mkUjp, nil, kT, &ekUjp)
-var sNVrW = f("assetModelId", &iHX4r, nil, &t170, ks, &eNVrW)
-var seIUF = f("excludeProperties", &i9vYU, nil, &t179, kz, &eeIUF)
-var sK1HR = f("assetModelVersion", &isQje, nil, &t180, ks, &eK1HR)
+var sNVrW = f("assetModelId", &iHX4r, nil, &t172, ks, &eNVrW)
+var seIUF = f("excludeProperties", &i9vYU, nil, &t181, kz, &eeIUF)
+var sK1HR = f("assetModelVersion", &isQje, nil, &t182, ks, &eK1HR)
 var sdb34 = s(&idb34, &mdb34, nil, kT, &edb34)
-var sbSWf = f("assetModelId", &iHX4r, nil, &t170, ks, &ebSWf)
-var sBHie = f("interfaceAssetModelId", &iHX4r, nil, &t170, ks, &eBHie)
+var sbSWf = f("assetModelId", &iHX4r, nil, &t172, ks, &ebSWf)
+var sBHie = f("interfaceAssetModelId", &iHX4r, nil, &t172, ks, &eBHie)
 var snS6y = s(&inS6y, &mnS6y, nil, kT, &enS6y)
 var sMT3K = f("assetModelId", &iYx3Q, nil, nil, ks, &eMT3K)
 var sqiR2 = f("interfaceAssetModelId", &iYx3Q, nil, nil, ks, &eqiR2)
@@ -5933,7 +5988,7 @@ var sGrBW = f("assetModelLastUpdateDate", &inIVj, nil, nil, kt, &eGrBW)
 var syqDO = f("assetModelStatus", &ik6IX, &mk6IX, nil, kT, &eyqDO)
 var s5VsZ = f("assetModelVersion", &io6Dg, nil, nil, ks, &e5VsZ)
 var sxhBB = f("interfaceDetails", &iICZz, &mICZz, nil, kL, &exhBB)
-var sz7wV = f("eTag", &i5YMn, nil, &t181, ks, &ez7wV)
+var sz7wV = f("eTag", &i5YMn, nil, &t183, ks, &ez7wV)
 var sBba7 = s(&iBba7, &mBba7, nil, kT, &eBba7)
 var sbnGm = f("assetId", &iYx3Q, nil, nil, ks, &ebnGm)
 var s40tu = f("assetExternalId", &iAbOw, nil, nil, ks, &e40tu)
@@ -5949,8 +6004,8 @@ var szana = f("assetStatus", &iS5nK, &mS5nK, nil, kT, &ezana)
 var sG6GY = f("assetDescription", &iaKgY, nil, nil, ks, &eG6GY)
 var sYqR3 = f("assetCompositeModelSummaries", &iKPSm, &mKPSm, nil, kL, &eYqR3)
 var sBo6R = s(&iBo6R, &mBo6R, nil, kT, &eBo6R)
-var sPxrQ = f("assetId", &iHX4r, nil, &t170, ks, &ePxrQ)
-var seHex = f("propertyId", &iHX4r, nil, &t170, ks, &eeHex)
+var sPxrQ = f("assetId", &iHX4r, nil, &t172, ks, &ePxrQ)
+var seHex = f("propertyId", &iHX4r, nil, &t172, ks, &eeHex)
 var sTZPy = s(&iTZPy, &mTZPy, nil, kT, &eTZPy)
 var slrqE = f("assetId", &iYx3Q, nil, nil, ks, &elrqE)
 var sciEM = f("assetExternalId", &iAbOw, nil, nil, ks, &eciEM)
@@ -5959,8 +6014,8 @@ var sX7vk = f("assetModelId", &iYx3Q, nil, nil, ks, &eX7vk)
 var siF64 = f("assetProperty", &itHbg, &mtHbg, nil, kT, &eiF64)
 var szivp = f("compositeModel", &iNxWI, &mNxWI, nil, kT, &ezivp)
 var sT56Q = s(&iT56Q, &mT56Q, nil, kT, &eT56Q)
-var syoxs = f("jobId", &iYx3Q, nil, &t170, ks, &eyoxs)
-var sHnUz = f("workspaceName", &iAjFQ, nil, &t178, ks, &eHnUz)
+var syoxs = f("jobId", &iYx3Q, nil, &t172, ks, &eyoxs)
+var sHnUz = f("workspaceName", &iAjFQ, nil, &t180, ks, &eHnUz)
 var ssNwx = s(&isNwx, &msNwx, nil, kT, &esNwx)
 var sqkp5 = f("jobId", &iYx3Q, nil, nil, ks, &eqkp5)
 var sAIvQ = f("jobName", &iLDAO, nil, nil, ks, &eAIvQ)
@@ -5976,16 +6031,16 @@ var smscV = f("deleteFilesAfterImport", &iGTay, nil, nil, kz, &emscV)
 var s1VGi = f("datasetId", &iYx3Q, nil, nil, ks, &e1VGi)
 var sl6YY = f("workspaceName", &iAjFQ, nil, nil, ks, &el6YY)
 var sfaOw = s(&ifaOw, &mfaOw, nil, kT, &efaOw)
-var sw2vX = f("computationModelId", &iYx3Q, nil, &t170, ks, &ew2vX)
-var s3oK9 = f("resolveToResourceType", &iuczy, &muczy, &t182, ke, &e3oK9)
-var s52jh = f("resolveToResourceId", &iYx3Q, nil, &t183, ks, &e52jh)
+var sw2vX = f("computationModelId", &iYx3Q, nil, &t172, ks, &ew2vX)
+var s3oK9 = f("resolveToResourceType", &iuczy, &muczy, &t184, ke, &e3oK9)
+var s52jh = f("resolveToResourceId", &iYx3Q, nil, &t185, ks, &e52jh)
 var sN9my = s(&iN9my, &mN9my, nil, kT, &eN9my)
 var s1Nqf = f("computationModelId", &iYx3Q, nil, nil, ks, &e1Nqf)
 var s5N30 = f("resolveTo", &iYnLy, &mYnLy, nil, kT, &e5N30)
 var sResX = f("computationModelExecutionSummary", &iARgr, &mARgr, nil, kM, &eResX)
 var sTZoO = s(&iTZoO, &mTZoO, nil, kT, &eTZoO)
-var sPB2f = f("computationModelId", &iYx3Q, nil, &t170, ks, &ePB2f)
-var sBTcD = f("computationModelVersion", &ipZsS, nil, &t184, ks, &eBTcD)
+var sPB2f = f("computationModelId", &iYx3Q, nil, &t172, ks, &ePB2f)
+var sBTcD = f("computationModelVersion", &ipZsS, nil, &t186, ks, &eBTcD)
 var s32AQ = s(&i32AQ, &m32AQ, nil, kT, &e32AQ)
 var s1SBC = f("computationModelId", &iYx3Q, nil, nil, ks, &e1SBC)
 var sWGZ2 = f("computationModelArn", &iv8pW, nil, nil, ks, &eWGZ2)
@@ -5999,7 +6054,7 @@ var sCySY = f("computationModelStatus", &ioEcz, &moEcz, nil, kT, &eCySY)
 var s54AN = f("computationModelVersion", &io6Dg, nil, nil, ks, &e54AN)
 var ssaMj = f("actionDefinitions", &iaKaD, &maKaD, nil, kL, &esaMj)
 var s23ch = s(&i23ch, &m23ch, nil, kT, &e23ch)
-var sLZvs = f("dashboardId", &iYx3Q, nil, &t170, ks, &eLZvs)
+var sLZvs = f("dashboardId", &iYx3Q, nil, &t172, ks, &eLZvs)
 var sGJt0 = s(&iGJt0, &mGJt0, nil, kT, &eGJt0)
 var sXw6J = f("dashboardId", &iYx3Q, nil, nil, ks, &eXw6J)
 var s1WMv = f("dashboardArn", &iv8pW, nil, nil, ks, &e1WMv)
@@ -6010,8 +6065,8 @@ var sfUiR = f("dashboardDefinition", &ifhG9, nil, nil, ks, &efUiR)
 var sy85v = f("dashboardCreationDate", &inIVj, nil, nil, kt, &ey85v)
 var sEJtj = f("dashboardLastUpdateDate", &inIVj, nil, nil, kt, &eEJtj)
 var smHj5 = s(&imHj5, &mmHj5, nil, kT, &emHj5)
-var sMUpk = f("workspaceName", &iAjFQ, nil, &t170, ks, &eMUpk)
-var s0J1i = f("jobId", &iKdd0, nil, &t170, ks, &e0J1i)
+var sMUpk = f("workspaceName", &iAjFQ, nil, &t172, ks, &eMUpk)
+var s0J1i = f("jobId", &iKdd0, nil, &t172, ks, &e0J1i)
 var sibLZ = s(&iibLZ, &mibLZ, nil, kT, &eibLZ)
 var sHo1O = f("jobId", &iKdd0, nil, nil, ks, &eHo1O)
 var sTm7w = f("workspaceName", &iAjFQ, nil, nil, ks, &eTm7w)
@@ -6023,9 +6078,9 @@ var s5tER = f("destinationS3Uri", &io8vO, nil, nil, ks, &e5tER)
 var sCwoW = f("errorReportLocation", &iBDzq, &mBDzq, nil, kT, &eCwoW)
 var sq2KC = f("input", &iND9a, &mND9a, nil, kU, &eq2KC)
 var sahkt = s(&iahkt, &mahkt, nil, kT, &eahkt)
-var sK1Fq = f("datasetId", &iYx3Q, nil, &t170, ks, &eK1Fq)
-var sbdRA = f("workspaceName", &iAjFQ, nil, &t178, ks, &ebdRA)
-var srTau = f("datasetVersion", &io6Dg, nil, &t185, ks, &erTau)
+var sK1Fq = f("datasetId", &iYx3Q, nil, &t172, ks, &eK1Fq)
+var sbdRA = f("workspaceName", &iAjFQ, nil, &t180, ks, &ebdRA)
+var srTau = f("datasetVersion", &io6Dg, nil, &t187, ks, &erTau)
 var s9Ofd = s(&i9Ofd, &m9Ofd, nil, kT, &e9Ofd)
 var s1WOa = f("datasetId", &iYx3Q, nil, nil, ks, &e1WOa)
 var s1sXN = f("datasetArn", &iv8pW, nil, nil, ks, &e1sXN)
@@ -6047,8 +6102,8 @@ var sutNo = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &eutNo)
 var s4dAV = f("kmsKeyArn", &iv8pW, nil, nil, ks, &e4dAV)
 var sg1pf = f("configurationStatus", &igt6R, &mgt6R, nil, kT, &eg1pf)
 var sTL9l = s(&iTL9l, &mTL9l, nil, kT, &eTL9l)
-var sTJ1q = f("workspaceName", &iAjFQ, nil, &t170, ks, &eTJ1q)
-var sJh2l = f("jobId", &iYx3Q, nil, &t170, ks, &eJh2l)
+var sTJ1q = f("workspaceName", &iAjFQ, nil, &t172, ks, &eTJ1q)
+var sJh2l = f("jobId", &iYx3Q, nil, &t172, ks, &eJh2l)
 var s1mH5 = s(&i1mH5, &m1mH5, nil, kT, &e1mH5)
 var scqYp = f("jobId", &iYx3Q, nil, nil, ks, &ecqYp)
 var sgBMu = f("status", &ipNfj, &mpNfj, nil, ke, &egBMu)
@@ -6061,7 +6116,7 @@ var spjMp = f("completedAt", &pTimestamp, nil, nil, kt, &epjMp)
 var sJAvB = f("cancelledAt", &pTimestamp, nil, nil, kt, &eJAvB)
 var sUwd3 = f("failureMessage", &pString, nil, nil, ks, &eUwd3)
 var sJB3c = s(&iJB3c, &mJB3c, nil, kT, &eJB3c)
-var sXlhb = f("executionId", &iYx3Q, nil, &t170, ks, &eXlhb)
+var sXlhb = f("executionId", &iYx3Q, nil, &t172, ks, &eXlhb)
 var ss2Mr = s(&is2Mr, &ms2Mr, nil, kT, &es2Mr)
 var sn15I = f("executionId", &iYx3Q, nil, nil, ks, &en15I)
 var szQiO = f("actionType", &iLDAO, nil, nil, ks, &ezQiO)
@@ -6075,15 +6130,15 @@ var sVRNx = f("executionResult", &iBIpb, &mBIpb, nil, kM, &eVRNx)
 var sZQzo = f("executionDetails", &iUowy, &mUowy, nil, kM, &eZQzo)
 var sSiXI = f("executionEntityVersion", &io6Dg, nil, nil, ks, &eSiXI)
 var sQW97 = s(&iQW97, &mQW97, nil, kT, &eQW97)
-var sgGj6 = f("gatewayId", &iYx3Q, nil, &t170, ks, &egGj6)
-var sVtdw = f("capabilityNamespace", &inMPd, nil, &t170, ks, &eVtdw)
+var sgGj6 = f("gatewayId", &iYx3Q, nil, &t172, ks, &egGj6)
+var sVtdw = f("capabilityNamespace", &inMPd, nil, &t172, ks, &eVtdw)
 var sUWQF = s(&iUWQF, &mUWQF, nil, kT, &eUWQF)
 var s5cTJ = f("gatewayId", &iYx3Q, nil, nil, ks, &e5cTJ)
 var scN72 = f("capabilityNamespace", &inMPd, nil, nil, ks, &ecN72)
 var sDAaW = f("capabilityConfiguration", &i4xKu, nil, nil, ks, &eDAaW)
 var sAI6Z = f("capabilitySyncStatus", &ibtDJ, &mbtDJ, nil, ke, &eAI6Z)
 var s9I8b = s(&i9I8b, &m9I8b, nil, kT, &e9I8b)
-var sRkO8 = f("gatewayId", &iYx3Q, nil, &t170, ks, &eRkO8)
+var sRkO8 = f("gatewayId", &iYx3Q, nil, &t172, ks, &eRkO8)
 var sXbMx = s(&iXbMx, &mXbMx, nil, kT, &eXbMx)
 var sVmgG = f("gatewayId", &iYx3Q, nil, nil, ks, &eVmgG)
 var s8igC = f("gatewayName", &ibxsa, nil, nil, ks, &e8igC)
@@ -6094,15 +6149,15 @@ var saRDm = f("gatewayCapabilitySummaries", &izhXN, &mzhXN, nil, kL, &eaRDm)
 var sFlel = f("creationDate", &inIVj, nil, nil, kt, &eFlel)
 var s4Y4n = f("lastUpdateDate", &inIVj, nil, nil, kt, &e4Y4n)
 var svhcJ = s(&ivhcJ, &mvhcJ, nil, kT, &evhcJ)
-var sctLp = f("workspaceName", &iAjFQ, nil, &t178, ks, &ectLp)
+var sctLp = f("workspaceName", &iAjFQ, nil, &t180, ks, &ectLp)
 var sD6v3 = s(&iD6v3, &mD6v3, nil, kT, &eD6v3)
 var sHR5u = f("loggingOptions", &iC34x, &mC34x, nil, kT, &eHR5u)
 var sLYgL = s(&iLYgL, &mLYgL, nil, kT, &eLYgL)
-var sm4DD = f("workspaceName", &iAjFQ, nil, &t170, ks, &em4DD)
-var sc3oE = f("pipelineName", &iSKtp, nil, &t170, ks, &ec3oE)
-var sFGVx = f("pipelineExecutionId", &iYx3Q, nil, &t170, ks, &eFGVx)
-var svwXb = f("nextToken", &iMfLZ, nil, &t186, ks, &evwXb)
-var sUWCN = f("maxResults", &iEfxU, nil, &t187, ki, &eUWCN)
+var sm4DD = f("workspaceName", &iAjFQ, nil, &t172, ks, &em4DD)
+var sc3oE = f("pipelineName", &iSKtp, nil, &t172, ks, &ec3oE)
+var sFGVx = f("pipelineExecutionId", &iYx3Q, nil, &t172, ks, &eFGVx)
+var svwXb = f("nextToken", &iMfLZ, nil, &t188, ks, &evwXb)
+var sUWCN = f("maxResults", &iEfxU, nil, &t189, ki, &eUWCN)
 var sgovE = s(&igovE, &mgovE, nil, kT, &egovE)
 var sHjjP = f("pipelineExecutionId", &iYx3Q, nil, nil, ks, &eHjjP)
 var sIrIs = f("pipelineName", &iSKtp, nil, nil, ks, &eIrIs)
@@ -6111,28 +6166,32 @@ var sYH30 = f("pipelineVersion", &io6Dg, nil, nil, ks, &eYH30)
 var swnfD = f("status", &iUcSX, &mUcSX, nil, kT, &ewnfD)
 var snUmE = f("startTime", &pTimestamp, nil, nil, kt, &enUmE)
 var sxkfr = f("endTime", &pTimestamp, nil, nil, kt, &exkfr)
-var slW8M = f("requestEnvironmentVariables", &iPiPU, &mPiPU, &t152, kT, &elW8M)
+var slW8M = f("requestEnvironmentVariables", &iPiPU, &mPiPU, &t154, kT, &elW8M)
 var slRvV = f("requestMountOverrides", &iUfpi, &mUfpi, nil, kT, &elRvV)
 var sESYC = f("executionPriority", &i1xIV, nil, nil, ki, &eESYC)
+var soM3H = f("artifactsPersistenceConfiguration", &ispDp, &mspDp, nil, kT, &eoM3H)
+var sfUaj = f("artifactsPersistenceStatus", &iKR16, &mKR16, nil, ke, &efUaj)
+var sA9qs = f("artifactsPersistenceExpiresAt", &pTimestamp, nil, nil, kt, &eA9qs)
 var s0XUE = f("computeNodeExecutionDetails", &iygML, &mygML, nil, kL, &e0XUE)
 var stoJQ = f("nextToken", &iMfLZ, nil, nil, ks, &etoJQ)
 var sCgXu = s(&iCgXu, &mCgXu, nil, kT, &eCgXu)
-var sKM4E = f("workspaceName", &iAjFQ, nil, &t170, ks, &eKM4E)
-var shNLE = f("pipelineName", &iSKtp, nil, &t170, ks, &ehNLE)
-var sSZMk = f("pipelineVersion", &io6Dg, nil, &t188, ks, &eSZMk)
+var sKM4E = f("workspaceName", &iAjFQ, nil, &t172, ks, &eKM4E)
+var shNLE = f("pipelineName", &iSKtp, nil, &t172, ks, &ehNLE)
+var sSZMk = f("pipelineVersion", &io6Dg, nil, &t190, ks, &eSZMk)
 var s6Jzr = s(&i6Jzr, &m6Jzr, nil, kT, &e6Jzr)
 var sEKPw = f("pipelineName", &iSKtp, nil, nil, ks, &eEKPw)
 var saXfM = f("workspaceName", &iAjFQ, nil, nil, ks, &eaXfM)
 var sqG9Q = f("description", &iaKgY, nil, nil, ks, &eqG9Q)
 var sbgX0 = f("pipelineArn", &iv8pW, nil, nil, ks, &ebgX0)
 var s2Par = f("version", &io6Dg, nil, nil, ks, &e2Par)
-var si6a2 = f("environmentVariables", &iWxvw, &mWxvw, &t152, kM, &ei6a2)
+var si6a2 = f("environmentVariables", &iWxvw, &mWxvw, &t154, kM, &ei6a2)
+var sYzpk = f("artifactsPersistenceConfiguration", &ispDp, &mspDp, nil, kT, &eYzpk)
 var sWgiV = f("computations", &iocSW, &mocSW, nil, kL, &eWgiV)
 var svWUP = f("status", &iG4rh, &mG4rh, nil, kT, &evWUP)
 var sytXf = f("createdAt", &inIVj, nil, nil, kt, &eytXf)
 var syUbQ = f("updatedAt", &inIVj, nil, nil, kt, &eyUbQ)
 var snWFf = s(&inWFf, &mnWFf, nil, kT, &enWFf)
-var s3cgh = f("portalId", &iYx3Q, nil, &t170, ks, &e3cgh)
+var s3cgh = f("portalId", &iYx3Q, nil, &t172, ks, &e3cgh)
 var sZbto = s(&iZbto, &mZbto, nil, kT, &eZbto)
 var sTNgV = f("portalId", &iYx3Q, nil, nil, ks, &eTNgV)
 var sRU1d = f("portalArn", &iv8pW, nil, nil, ks, &eRU1d)
@@ -6140,19 +6199,19 @@ var sWCbl = f("portalName", &iLDAO, nil, nil, ks, &eWCbl)
 var synyY = f("portalDescription", &iaKgY, nil, nil, ks, &eynyY)
 var s4Lwi = f("portalClientId", &ipdtY, nil, nil, ks, &e4Lwi)
 var s2boo = f("portalStartUrl", &i0vDA, nil, nil, ks, &e2boo)
-var sM9qC = f("portalContactEmail", &iBLO0, nil, &t152, ks, &eM9qC)
+var sM9qC = f("portalContactEmail", &iBLO0, nil, &t154, ks, &eM9qC)
 var sLEvD = f("portalStatus", &iCOkR, &mCOkR, nil, kT, &eLEvD)
 var sjIIY = f("portalCreationDate", &inIVj, nil, nil, kt, &ejIIY)
 var sqm2m = f("portalLastUpdateDate", &inIVj, nil, nil, kt, &eqm2m)
 var sqjVF = f("portalLogoImageLocation", &iwBqm, &mwBqm, nil, kT, &eqjVF)
 var sqeP3 = f("roleArn", &i0x3X, nil, nil, ks, &eqeP3)
 var sm3Tp = f("portalAuthMode", &iYx7F, &mYx7F, nil, ke, &em3Tp)
-var snSxQ = f("notificationSenderEmail", &iBLO0, nil, &t152, ks, &enSxQ)
+var snSxQ = f("notificationSenderEmail", &iBLO0, nil, &t154, ks, &enSxQ)
 var sKWj0 = f("alarms", &ibHpL, &mbHpL, nil, kT, &eKWj0)
 var sPUvX = f("portalType", &iStBy, &mStBy, nil, ke, &ePUvX)
 var sjmch = f("portalTypeConfiguration", &imT4e, &mmT4e, nil, kM, &ejmch)
 var sU3xt = s(&iU3xt, &mU3xt, nil, kT, &eU3xt)
-var smYWd = f("projectId", &iYx3Q, nil, &t170, ks, &emYWd)
+var smYWd = f("projectId", &iYx3Q, nil, &t172, ks, &emYWd)
 var s9CMf = s(&i9CMf, &m9CMf, nil, kT, &e9CMf)
 var sXvDc = f("projectId", &iYx3Q, nil, nil, ks, &eXvDc)
 var sRmUv = f("projectArn", &iv8pW, nil, nil, ks, &eRmUv)
@@ -6162,8 +6221,8 @@ var si1Ne = f("projectDescription", &iaKgY, nil, nil, ks, &ei1Ne)
 var sr3sH = f("projectCreationDate", &inIVj, nil, nil, kt, &er3sH)
 var sSiM4 = f("projectLastUpdateDate", &inIVj, nil, nil, kt, &eSiM4)
 var syu1b = s(&iyu1b, &myu1b, nil, kT, &eyu1b)
-var svZhi = f("workspaceName", &iAjFQ, nil, &t170, ks, &evZhi)
-var sPeyt = f("queryId", &iL7cJ, nil, &t170, ks, &ePeyt)
+var svZhi = f("workspaceName", &iAjFQ, nil, &t172, ks, &evZhi)
+var sPeyt = f("queryId", &iL7cJ, nil, &t172, ks, &ePeyt)
 var sUMMK = s(&iUMMK, &mUMMK, nil, kT, &eUMMK)
 var s70sX = f("queryId", &iL7cJ, nil, nil, ks, &e70sX)
 var sOg1e = f("status", &iycBs, &mycBs, nil, ke, &eOg1e)
@@ -6172,13 +6231,13 @@ var su13r = f("completedAt", &pTimestamp, nil, nil, kt, &eu13r)
 var smKh4 = f("statistics", &iLEY0, &mLEY0, nil, kT, &emKh4)
 var sx5gQ = f("errorMessage", &iNCsp, nil, nil, ks, &ex5gQ)
 var s3yEW = s(&i3yEW, &m3yEW, nil, kT, &e3yEW)
-var sCx2X = f("workspaceName", &iAjFQ, nil, &t170, ks, &eCx2X)
-var sIdBo = f("searchId", &ig4Xp, nil, &t170, ks, &eIdBo)
+var sCx2X = f("workspaceName", &iAjFQ, nil, &t172, ks, &eCx2X)
+var sIdBo = f("searchId", &ig4Xp, nil, &t172, ks, &eIdBo)
 var sAuOZ = s(&iAuOZ, &mAuOZ, nil, kT, &eAuOZ)
 var sPaYZ = f("searchId", &ig4Xp, nil, nil, ks, &ePaYZ)
 var sKL6n = f("workspaceName", &iAjFQ, nil, nil, ks, &eKL6n)
 var sqYcu = f("status", &iAueZ, &mAueZ, nil, ke, &eqYcu)
-var sliQM = f("queryStatement", &iDUcs, nil, &t152, ks, &eliQM)
+var sliQM = f("queryStatement", &iDUcs, nil, &t154, ks, &eliQM)
 var sXazT = f("searchType", &inoEf, &mnoEf, nil, ke, &eXazT)
 var suS5C = f("statusReason", &pString, nil, nil, ks, &euS5C)
 var sfvLw = f("startedAt", &pTimestamp, nil, nil, kt, &efvLw)
@@ -6195,9 +6254,9 @@ var seAWj = f("warmTier", &iYfnR, &mYfnR, nil, ke, &eeAWj)
 var sZVKR = f("warmTierRetentionPeriod", &io8W3, &mo8W3, nil, kT, &eZVKR)
 var sLbYU = f("disallowIngestNullNaN", &iPI0d, nil, nil, kz, &eLbYU)
 var sTzOm = s(&iTzOm, &mTzOm, nil, kT, &eTzOm)
-var sA5jO = f("workspaceName", &iAjFQ, nil, &t170, ks, &eA5jO)
-var s40Er = f("taskName", &iSKtp, nil, &t170, ks, &e40Er)
-var szINq = f("taskVersion", &io6Dg, nil, &t188, ks, &ezINq)
+var sA5jO = f("workspaceName", &iAjFQ, nil, &t172, ks, &eA5jO)
+var s40Er = f("taskName", &iSKtp, nil, &t172, ks, &e40Er)
+var szINq = f("taskVersion", &io6Dg, nil, &t190, ks, &ezINq)
 var sXPlS = s(&iXPlS, &mXPlS, nil, kT, &eXPlS)
 var ssOwV = f("workspaceName", &iAjFQ, nil, nil, ks, &esOwV)
 var s750q = f("taskName", &iSKtp, nil, nil, ks, &e750q)
@@ -6209,10 +6268,10 @@ var sV64H = f("status", &iG4rh, &mG4rh, nil, kT, &eV64H)
 var skNwU = f("createdAt", &inIVj, nil, nil, kt, &ekNwU)
 var s6F23 = f("updatedAt", &inIVj, nil, nil, kt, &e6F23)
 var stWmJ = s(&itWmJ, &mtWmJ, nil, kT, &etWmJ)
-var sRCyb = f("alias", &iZz5U, nil, &t171, ks, &eRCyb)
-var sdLWD = f("assetId", &iHX4r, nil, &t172, ks, &edLWD)
-var sJr7K = f("propertyId", &iHX4r, nil, &t173, ks, &eJr7K)
-var sTHzD = f("workspaceName", &iAjFQ, nil, &t178, ks, &eTHzD)
+var sRCyb = f("alias", &iZz5U, nil, &t173, ks, &eRCyb)
+var sdLWD = f("assetId", &iHX4r, nil, &t174, ks, &edLWD)
+var sJr7K = f("propertyId", &iHX4r, nil, &t175, ks, &eJr7K)
+var sTHzD = f("workspaceName", &iAjFQ, nil, &t180, ks, &eTHzD)
 var stKHC = s(&itKHC, &mtKHC, nil, kT, &etKHC)
 var s6EJl = f("assetId", &iYx3Q, nil, nil, ks, &e6EJl)
 var sjqFW = f("propertyId", &iYx3Q, nil, nil, ks, &ejqFW)
@@ -6225,7 +6284,7 @@ var stYBx = f("timeSeriesLastUpdateDate", &inIVj, nil, nil, kt, &etYBx)
 var sG5uN = f("timeSeriesArn", &iv8pW, nil, nil, ks, &eG5uN)
 var siktv = f("workspaceName", &iAjFQ, nil, nil, ks, &eiktv)
 var s9SJK = s(&i9SJK, &m9SJK, nil, kT, &e9SJK)
-var s9eeN = f("workspaceName", &iAjFQ, nil, &t170, ks, &e9eeN)
+var s9eeN = f("workspaceName", &iAjFQ, nil, &t172, ks, &e9eeN)
 var sIlpI = s(&iIlpI, &mIlpI, nil, kT, &eIlpI)
 var s48K5 = f("workspaceArn", &iv8pW, nil, nil, ks, &e48K5)
 var sN1uJ = f("workspaceName", &iAjFQ, nil, nil, ks, &eN1uJ)
@@ -6235,14 +6294,14 @@ var s2HbS = f("encryptionConfiguration", &i9cxu, &m9cxu, nil, kT, &e2HbS)
 var s0D5v = f("createdAt", &inIVj, nil, nil, kt, &e0D5v)
 var s0Ixp = f("updatedAt", &inIVj, nil, nil, kt, &e0Ixp)
 var sO26T = s(&iO26T, &mO26T, nil, kT, &eO26T)
-var sGCN7 = f("assetId", &iHX4r, nil, &t170, ks, &eGCN7)
+var sGCN7 = f("assetId", &iHX4r, nil, &t172, ks, &eGCN7)
 var sBsZe = f("hierarchyId", &iHX4r, nil, nil, ks, &eBsZe)
 var slk9d = f("childAssetId", &iHX4r, nil, nil, ks, &elk9d)
 var suuxH = f("clientToken", &iMQq9, nil, nil, ks, &euuxH)
 var s8TXX = s(&i8TXX, &m8TXX, nil, kT, &e8TXX)
-var scCnE = f("alias", &iZz5U, nil, &t171, ks, &ecCnE)
-var sZzRk = f("assetId", &iHX4r, nil, &t172, ks, &eZzRk)
-var saXFU = f("propertyId", &iHX4r, nil, &t173, ks, &eaXFU)
+var scCnE = f("alias", &iZz5U, nil, &t173, ks, &ecCnE)
+var sZzRk = f("assetId", &iHX4r, nil, &t174, ks, &eZzRk)
+var saXFU = f("propertyId", &iHX4r, nil, &t175, ks, &eaXFU)
 var sDOzd = f("clientToken", &iMQq9, nil, nil, ks, &eDOzd)
 var s4Rh2 = s(&i4Rh2, &m4Rh2, nil, kT, &e4Rh2)
 var sAcoL = f("targetResource", &iL0aP, &mL0aP, nil, kT, &eAcoL)
@@ -6253,7 +6312,7 @@ var sWBsd = f("resolveTo", &iYnLy, &mYnLy, nil, kT, &eWBsd)
 var sx3ot = s(&ix3ot, &mx3ot, nil, kT, &ex3ot)
 var sxC8t = f("actionId", &iYx3Q, nil, nil, ks, &exC8t)
 var s59G0 = s(&i59G0, &m59G0, nil, kT, &e59G0)
-var sxVFI = f("queryStatement", &irSNF, nil, &t152, ks, &exVFI)
+var sxVFI = f("queryStatement", &irSNF, nil, &t154, ks, &exVFI)
 var sJAJo = f("nextToken", &iPafv, nil, nil, ks, &eJAJo)
 var s27Nr = f("maxResults", &iJXq8, nil, nil, ki, &e27Nr)
 var s8Xcj = f("clientToken", &iMQq9, nil, nil, ks, &e8Xcj)
@@ -6262,41 +6321,41 @@ var s2VXT = f("columns", &iWjhN, &mWjhN, nil, kL, &e2VXT)
 var sgO4R = f("rows", &iecyg, &mecyg, nil, kL, &egO4R)
 var sioEF = f("nextToken", &iPafv, nil, nil, ks, &eioEF)
 var sKTSD = s(&iKTSD, &mKTSD, nil, kT, &eKTSD)
-var s3ncP = f("assetId", &iYx3Q, nil, &t172, ks, &e3ncP)
-var sKWy1 = f("propertyId", &iYx3Q, nil, &t173, ks, &eKWy1)
-var sMZH4 = f("propertyAlias", &idgpi, nil, &t189, ks, &eMZH4)
-var sHUEw = f("aggregateTypes", &iqAm6, &mqAm6, &t190, kL, &eHUEw)
-var sy9NI = f("resolution", &iE5RQ, nil, &t191, ks, &ey9NI)
-var sZGS7 = f("qualities", &io0V3, &mo0V3, &t192, kL, &eZGS7)
-var sbEKP = f("startDate", &inIVj, nil, &t193, kt, &ebEKP)
-var sfDZD = f("endDate", &inIVj, nil, &t194, kt, &efDZD)
-var sAaKy = f("timeOrdering", &inTLj, &mnTLj, &t195, ke, &eAaKy)
-var soRUD = f("nextToken", &iEW8R, nil, &t186, ks, &eoRUD)
-var s5zf3 = f("maxResults", &iLvYj, nil, &t187, ki, &e5zf3)
+var s3ncP = f("assetId", &iYx3Q, nil, &t174, ks, &e3ncP)
+var sKWy1 = f("propertyId", &iYx3Q, nil, &t175, ks, &eKWy1)
+var sMZH4 = f("propertyAlias", &idgpi, nil, &t191, ks, &eMZH4)
+var sHUEw = f("aggregateTypes", &iqAm6, &mqAm6, &t192, kL, &eHUEw)
+var sy9NI = f("resolution", &iE5RQ, nil, &t193, ks, &ey9NI)
+var sZGS7 = f("qualities", &io0V3, &mo0V3, &t194, kL, &eZGS7)
+var sbEKP = f("startDate", &inIVj, nil, &t195, kt, &ebEKP)
+var sfDZD = f("endDate", &inIVj, nil, &t196, kt, &efDZD)
+var sAaKy = f("timeOrdering", &inTLj, &mnTLj, &t197, ke, &eAaKy)
+var soRUD = f("nextToken", &iEW8R, nil, &t188, ks, &eoRUD)
+var s5zf3 = f("maxResults", &iLvYj, nil, &t189, ki, &e5zf3)
 var s3OLh = s(&i3OLh, &m3OLh, nil, kT, &e3OLh)
 var sCIbi = f("aggregatedValues", &ipWgF, &mpWgF, nil, kL, &eCIbi)
 var sYSH2 = f("nextToken", &iEW8R, nil, nil, ks, &eYSH2)
 var sCjt6 = s(&iCjt6, &mCjt6, nil, kT, &eCjt6)
-var swCCB = f("assetId", &iYx3Q, nil, &t172, ks, &ewCCB)
-var snLjE = f("propertyId", &iYx3Q, nil, &t173, ks, &enLjE)
-var sb8jE = f("propertyAlias", &idgpi, nil, &t189, ks, &eb8jE)
-var s0NSy = f("startDate", &inIVj, nil, &t193, kt, &e0NSy)
-var sHZcg = f("endDate", &inIVj, nil, &t194, kt, &eHZcg)
-var syA82 = f("qualities", &io0V3, &mo0V3, &t192, kL, &eyA82)
-var ssrUD = f("timeOrdering", &inTLj, &mnTLj, &t195, ke, &esrUD)
-var sOEk5 = f("nextToken", &iEW8R, nil, &t186, ks, &eOEk5)
-var soHtO = f("maxResults", &ilJ77, nil, &t187, ki, &eoHtO)
+var swCCB = f("assetId", &iYx3Q, nil, &t174, ks, &ewCCB)
+var snLjE = f("propertyId", &iYx3Q, nil, &t175, ks, &enLjE)
+var sb8jE = f("propertyAlias", &idgpi, nil, &t191, ks, &eb8jE)
+var s0NSy = f("startDate", &inIVj, nil, &t195, kt, &e0NSy)
+var sHZcg = f("endDate", &inIVj, nil, &t196, kt, &eHZcg)
+var syA82 = f("qualities", &io0V3, &mo0V3, &t194, kL, &eyA82)
+var ssrUD = f("timeOrdering", &inTLj, &mnTLj, &t197, ke, &esrUD)
+var sOEk5 = f("nextToken", &iEW8R, nil, &t188, ks, &eOEk5)
+var soHtO = f("maxResults", &ilJ77, nil, &t189, ki, &eoHtO)
 var sqtVQ = s(&iqtVQ, &mqtVQ, nil, kT, &eqtVQ)
 var scRSq = f("assetPropertyValueHistory", &iJLYv, &mJLYv, nil, kL, &ecRSq)
 var shGsn = f("nextToken", &iEW8R, nil, nil, ks, &ehGsn)
 var snjf2 = s(&injf2, &mnjf2, nil, kT, &enjf2)
-var s8RUw = f("assetId", &iYx3Q, nil, &t172, ks, &e8RUw)
-var si3Yz = f("propertyId", &iYx3Q, nil, &t173, ks, &ei3Yz)
-var s0SVx = f("propertyAlias", &idgpi, nil, &t189, ks, &e0SVx)
+var s8RUw = f("assetId", &iYx3Q, nil, &t174, ks, &e8RUw)
+var si3Yz = f("propertyId", &iYx3Q, nil, &t175, ks, &ei3Yz)
+var s0SVx = f("propertyAlias", &idgpi, nil, &t191, ks, &e0SVx)
 var scg7z = s(&icg7z, &mcg7z, nil, kT, &ecg7z)
 var sBcJx = f("propertyValue", &ieeZG, &meeZG, nil, kT, &eBcJx)
 var sKGJY = s(&iKGJY, &mKGJY, nil, kT, &eKGJY)
-var srZN0 = f("workspaceName", &iAjFQ, nil, &t170, ks, &erZN0)
+var srZN0 = f("workspaceName", &iAjFQ, nil, &t172, ks, &erZN0)
 var s46tz = f("startTime", &iJ84I, &mJ84I, nil, kT, &e46tz)
 var sP1rn = f("endTime", &iJ84I, &mJ84I, nil, kT, &eP1rn)
 var sEmqO = f("timeSeriesId", &iEp9O, nil, nil, ks, &eEmqO)
@@ -6310,143 +6369,143 @@ var sJtIN = f("endTime", &iJ84I, &mJ84I, nil, kT, &eJtIN)
 var stlmf = f("dataType", &iVkSc, &mVkSc, nil, ke, &etlmf)
 var sCMoa = f("nextToken", &idmhq, nil, nil, ks, &eCMoa)
 var sa26R = s(&ia26R, &ma26R, nil, kT, &ea26R)
-var sbmwa = f("assetId", &iYx3Q, nil, &t172, ks, &ebmwa)
-var sUfqc = f("propertyId", &iYx3Q, nil, &t173, ks, &eUfqc)
-var s3Xch = f("propertyAlias", &idgpi, nil, &t189, ks, &e3Xch)
-var suM02 = f("startTimeInSeconds", &iZnYW, nil, &t196, kl, &euM02)
-var sy3dJ = f("startTimeOffsetInNanos", &io657, nil, &t197, ki, &ey3dJ)
-var s3Ylm = f("endTimeInSeconds", &iZnYW, nil, &t198, kl, &e3Ylm)
-var sZiol = f("endTimeOffsetInNanos", &io657, nil, &t199, ki, &eZiol)
-var sloe6 = f("quality", &iCMZr, &mCMZr, &t200, ke, &eloe6)
-var svIQ9 = f("intervalInSeconds", &iEOO4, nil, &t201, kl, &evIQ9)
-var sJbzY = f("nextToken", &iEW8R, nil, &t186, ks, &eJbzY)
-var sMbjt = f("maxResults", &iRPMp, nil, &t187, ki, &eMbjt)
-var sRAdL = f("type", &i08eg, nil, &t202, ks, &eRAdL)
-var sK3BW = f("intervalWindowInSeconds", &iZsvw, nil, &t203, kl, &eK3BW)
+var sbmwa = f("assetId", &iYx3Q, nil, &t174, ks, &ebmwa)
+var sUfqc = f("propertyId", &iYx3Q, nil, &t175, ks, &eUfqc)
+var s3Xch = f("propertyAlias", &idgpi, nil, &t191, ks, &e3Xch)
+var suM02 = f("startTimeInSeconds", &iZnYW, nil, &t198, kl, &euM02)
+var sy3dJ = f("startTimeOffsetInNanos", &io657, nil, &t199, ki, &ey3dJ)
+var s3Ylm = f("endTimeInSeconds", &iZnYW, nil, &t200, kl, &e3Ylm)
+var sZiol = f("endTimeOffsetInNanos", &io657, nil, &t201, ki, &eZiol)
+var sloe6 = f("quality", &iCMZr, &mCMZr, &t202, ke, &eloe6)
+var svIQ9 = f("intervalInSeconds", &iEOO4, nil, &t203, kl, &evIQ9)
+var sJbzY = f("nextToken", &iEW8R, nil, &t188, ks, &eJbzY)
+var sMbjt = f("maxResults", &iRPMp, nil, &t189, ki, &eMbjt)
+var sRAdL = f("type", &i08eg, nil, &t204, ks, &eRAdL)
+var sK3BW = f("intervalWindowInSeconds", &iZsvw, nil, &t205, kl, &eK3BW)
 var sPJ7N = s(&iPJ7N, &mPJ7N, nil, kT, &ePJ7N)
 var skbwf = f("interpolatedAssetPropertyValues", &iXS0x, &mXS0x, nil, kL, &ekbwf)
 var sXNPP = f("nextToken", &iEW8R, nil, nil, ks, &eXNPP)
 var s6VIo = s(&i6VIo, &m6VIo, nil, kT, &e6VIo)
-var s9TmY = f("workspaceName", &iAjFQ, nil, &t170, ks, &e9TmY)
-var sbk6M = f("queryId", &iL7cJ, nil, &t170, ks, &ebk6M)
-var s5d0x = f("maxResults", &i65HP, nil, &t187, ki, &e5d0x)
-var s371c = f("nextToken", &i2SuA, nil, &t186, ks, &e371c)
+var s9TmY = f("workspaceName", &iAjFQ, nil, &t172, ks, &e9TmY)
+var sbk6M = f("queryId", &iL7cJ, nil, &t172, ks, &ebk6M)
+var s5d0x = f("maxResults", &i65HP, nil, &t189, ki, &e5d0x)
+var s371c = f("nextToken", &i2SuA, nil, &t188, ks, &e371c)
 var sHedQ = s(&iHedQ, &mHedQ, nil, kT, &eHedQ)
 var sPYlL = f("columnInfo", &iEsOS, &mEsOS, nil, kL, &ePYlL)
 var szWGb = f("rows", &iAghb, &mAghb, nil, kL, &ezWGb)
 var sS9ww = f("nextToken", &i2SuA, nil, nil, ks, &eS9ww)
 var sZ6LJ = s(&iZ6LJ, &mZ6LJ, nil, kT, &eZ6LJ)
-var s25yz = f("searchId", &ig4Xp, nil, &t170, ks, &e25yz)
-var sG9nG = f("workspaceName", &iAjFQ, nil, &t170, ks, &eG9nG)
-var srRxz = f("maxResults", &iY8xK, nil, &t187, ki, &erRxz)
-var suf3l = f("nextToken", &iEW8R, nil, &t186, ks, &euf3l)
+var s25yz = f("searchId", &ig4Xp, nil, &t172, ks, &e25yz)
+var sG9nG = f("workspaceName", &iAjFQ, nil, &t172, ks, &eG9nG)
+var srRxz = f("maxResults", &iY8xK, nil, &t189, ki, &erRxz)
+var suf3l = f("nextToken", &iEW8R, nil, &t188, ks, &euf3l)
 var sEhb1 = s(&iEhb1, &mEhb1, nil, kT, &eEhb1)
 var sNNm5 = f("searchResults", &iCdA2, &mCdA2, nil, kL, &eNNm5)
 var s7RnZ = f("nextToken", &iEW8R, nil, nil, ks, &e7RnZ)
 var s3Z2v = s(&i3Z2v, &m3Z2v, nil, kT, &e3Z2v)
 var sebhw = f("conversationId", &irjzg, nil, nil, ks, &eebhw)
-var sKDw4 = f("message", &iAV0W, nil, &t152, ks, &eKDw4)
+var sKDw4 = f("message", &iAV0W, nil, &t154, ks, &eKDw4)
 var syQW8 = f("enableTrace", &pPrimitiveBoolean, nil, nil, kz, &eyQW8)
 var swHZU = s(&iwHZU, &mwHZU, nil, kT, &ewHZU)
-var sr6wv = f("body", &iD1uL, &mD1uL, &t204, kU, &er6wv)
-var sHxRt = f("conversationId", &irjzg, nil, &t205, ks, &eHxRt)
+var sr6wv = f("body", &iD1uL, &mD1uL, &t206, kU, &er6wv)
+var sHxRt = f("conversationId", &irjzg, nil, &t207, ks, &eHxRt)
 var sR5fS = s(&iR5fS, &mR5fS, nil, kT, &eR5fS)
-var sBUhP = f("identityType", &islOQ, &mslOQ, &t206, ke, &eBUhP)
-var sQ2eY = f("identityId", &iNgEp, nil, &t207, ks, &eQ2eY)
-var sBJkl = f("resourceType", &i7i0o, &m7i0o, &t208, ke, &eBJkl)
-var shUEB = f("resourceId", &iYx3Q, nil, &t209, ks, &ehUEB)
-var sk0uL = f("iamArn", &i0x3X, nil, &t210, ks, &ek0uL)
-var spT4L = f("nextToken", &iEW8R, nil, &t186, ks, &epT4L)
-var szcly = f("maxResults", &iXYwW, nil, &t187, ki, &ezcly)
+var sBUhP = f("identityType", &islOQ, &mslOQ, &t208, ke, &eBUhP)
+var sQ2eY = f("identityId", &iNgEp, nil, &t209, ks, &eQ2eY)
+var sBJkl = f("resourceType", &i7i0o, &m7i0o, &t210, ke, &eBJkl)
+var shUEB = f("resourceId", &iYx3Q, nil, &t211, ks, &ehUEB)
+var sk0uL = f("iamArn", &i0x3X, nil, &t212, ks, &ek0uL)
+var spT4L = f("nextToken", &iEW8R, nil, &t188, ks, &epT4L)
+var szcly = f("maxResults", &iXYwW, nil, &t189, ki, &ezcly)
 var se239 = s(&ie239, &me239, nil, kT, &ee239)
 var sYXhm = f("accessPolicySummaries", &iOs40, &mOs40, nil, kL, &eYXhm)
 var sendz = f("nextToken", &iEW8R, nil, nil, ks, &eendz)
 var sXtMB = s(&iXtMB, &mXtMB, nil, kT, &eXtMB)
-var sCCH5 = f("targetResourceType", &i5fKd, &m5fKd, &t211, ke, &eCCH5)
-var s9kIp = f("targetResourceId", &iYx3Q, nil, &t212, ks, &e9kIp)
-var s1K53 = f("nextToken", &iEW8R, nil, &t186, ks, &e1K53)
-var sejS0 = f("maxResults", &iXYwW, nil, &t187, ki, &eejS0)
-var sKv6o = f("resolveToResourceType", &iuczy, &muczy, &t182, ke, &eKv6o)
-var shf0i = f("resolveToResourceId", &iYx3Q, nil, &t183, ks, &ehf0i)
+var sCCH5 = f("targetResourceType", &i5fKd, &m5fKd, &t213, ke, &eCCH5)
+var s9kIp = f("targetResourceId", &iYx3Q, nil, &t214, ks, &e9kIp)
+var s1K53 = f("nextToken", &iEW8R, nil, &t188, ks, &e1K53)
+var sejS0 = f("maxResults", &iXYwW, nil, &t189, ki, &eejS0)
+var sKv6o = f("resolveToResourceType", &iuczy, &muczy, &t184, ke, &eKv6o)
+var shf0i = f("resolveToResourceId", &iYx3Q, nil, &t185, ks, &ehf0i)
 var sB8Q6 = s(&iB8Q6, &mB8Q6, nil, kT, &eB8Q6)
 var s80Ad = f("actionSummaries", &i6FzF, &m6FzF, nil, kL, &e80Ad)
 var s7bik = f("nextToken", &iEW8R, nil, nil, ks, &e7bik)
 var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
-var stAs7 = f("maxResults", &iXYwW, nil, &t187, ki, &etAs7)
-var sIrVy = f("nextToken", &iEW8R, nil, &t186, ks, &eIrVy)
+var stAs7 = f("maxResults", &iXYwW, nil, &t189, ki, &etAs7)
+var sIrVy = f("nextToken", &iEW8R, nil, &t188, ks, &eIrVy)
 var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
 var sdl0T = f("nextToken", &iEW8R, nil, nil, ks, &edl0T)
 var sDqre = f("applications", &izHcs, &mzHcs, nil, kL, &eDqre)
 var sCO8G = s(&iCO8G, &mCO8G, nil, kT, &eCO8G)
-var saSwA = f("assetModelId", &iHX4r, nil, &t170, ks, &eaSwA)
-var sSL77 = f("nextToken", &iEW8R, nil, &t186, ks, &eSL77)
-var shhmB = f("maxResults", &iXYwW, nil, &t187, ki, &ehhmB)
-var sjbmL = f("assetModelVersion", &isQje, nil, &t180, ks, &ejbmL)
+var saSwA = f("assetModelId", &iHX4r, nil, &t172, ks, &eaSwA)
+var sSL77 = f("nextToken", &iEW8R, nil, &t188, ks, &eSL77)
+var shhmB = f("maxResults", &iXYwW, nil, &t189, ki, &ehhmB)
+var sjbmL = f("assetModelVersion", &isQje, nil, &t182, ks, &ejbmL)
 var sWbXa = s(&iWbXa, &mWbXa, nil, kT, &eWbXa)
 var s79A7 = f("assetModelCompositeModelSummaries", &iusfq, &musfq, nil, kL, &e79A7)
 var syTLy = f("nextToken", &iEW8R, nil, nil, ks, &eyTLy)
 var sHRTE = s(&iHRTE, &mHRTE, nil, kT, &eHRTE)
-var swGL0 = f("assetModelId", &iHX4r, nil, &t170, ks, &ewGL0)
-var smRSw = f("nextToken", &iEW8R, nil, &t186, ks, &emRSw)
-var s9n0T = f("maxResults", &iXYwW, nil, &t187, ki, &e9n0T)
-var s0ASs = f("filter", &ifd63, &mfd63, &t213, ke, &e0ASs)
-var sxYzg = f("assetModelVersion", &isQje, nil, &t180, ks, &exYzg)
+var swGL0 = f("assetModelId", &iHX4r, nil, &t172, ks, &ewGL0)
+var smRSw = f("nextToken", &iEW8R, nil, &t188, ks, &emRSw)
+var s9n0T = f("maxResults", &iXYwW, nil, &t189, ki, &e9n0T)
+var s0ASs = f("filter", &ifd63, &mfd63, &t215, ke, &e0ASs)
+var sxYzg = f("assetModelVersion", &isQje, nil, &t182, ks, &exYzg)
 var sOJVG = s(&iOJVG, &mOJVG, nil, kT, &eOJVG)
 var s0j5K = f("assetModelPropertySummaries", &iMe83, &mMe83, nil, kL, &e0j5K)
 var suNjw = f("nextToken", &iEW8R, nil, nil, ks, &euNjw)
 var saZfS = s(&iaZfS, &maZfS, nil, kT, &eaZfS)
-var s0mjq = f("assetModelTypes", &iMqxK, &mMqxK, &t214, kL, &e0mjq)
-var s7TkD = f("nextToken", &iEW8R, nil, &t186, ks, &e7TkD)
-var s4oHc = f("maxResults", &iXYwW, nil, &t187, ki, &e4oHc)
-var sQK0i = f("assetModelVersion", &isQje, nil, &t180, ks, &eQK0i)
+var s0mjq = f("assetModelTypes", &iMqxK, &mMqxK, &t216, kL, &e0mjq)
+var s7TkD = f("nextToken", &iEW8R, nil, &t188, ks, &e7TkD)
+var s4oHc = f("maxResults", &iXYwW, nil, &t189, ki, &e4oHc)
+var sQK0i = f("assetModelVersion", &isQje, nil, &t182, ks, &eQK0i)
 var sAijz = s(&iAijz, &mAijz, nil, kT, &eAijz)
 var sQqCY = f("assetModelSummaries", &iATbG, &mATbG, nil, kL, &eQqCY)
 var sKmyG = f("nextToken", &iEW8R, nil, nil, ks, &eKmyG)
 var sw376 = s(&iw376, &mw376, nil, kT, &ew376)
-var sPujN = f("assetId", &iHX4r, nil, &t170, ks, &ePujN)
-var sNh9c = f("nextToken", &iEW8R, nil, &t186, ks, &eNh9c)
-var sN9rz = f("maxResults", &iXYwW, nil, &t187, ki, &eN9rz)
-var s6NVP = f("filter", &i8m27, &m8m27, &t213, ke, &e6NVP)
+var sPujN = f("assetId", &iHX4r, nil, &t172, ks, &ePujN)
+var sNh9c = f("nextToken", &iEW8R, nil, &t188, ks, &eNh9c)
+var sN9rz = f("maxResults", &iXYwW, nil, &t189, ki, &eN9rz)
+var s6NVP = f("filter", &i8m27, &m8m27, &t215, ke, &e6NVP)
 var slUSa = s(&ilUSa, &mlUSa, nil, kT, &elUSa)
 var s81YJ = f("assetPropertySummaries", &iKeQj, &mKeQj, nil, kL, &e81YJ)
 var svYtB = f("nextToken", &iEW8R, nil, nil, ks, &evYtB)
 var s7PSV = s(&i7PSV, &m7PSV, nil, kT, &e7PSV)
-var sB2JM = f("assetId", &iHX4r, nil, &t170, ks, &eB2JM)
-var sbGlU = f("traversalType", &ienUF, &menUF, &t215, ke, &ebGlU)
-var sorbO = f("nextToken", &iEW8R, nil, &t186, ks, &eorbO)
-var s3kKO = f("maxResults", &iXYwW, nil, &t187, ki, &e3kKO)
+var sB2JM = f("assetId", &iHX4r, nil, &t172, ks, &eB2JM)
+var sbGlU = f("traversalType", &ienUF, &menUF, &t217, ke, &ebGlU)
+var sorbO = f("nextToken", &iEW8R, nil, &t188, ks, &eorbO)
+var s3kKO = f("maxResults", &iXYwW, nil, &t189, ki, &e3kKO)
 var sJHLw = s(&iJHLw, &mJHLw, nil, kT, &eJHLw)
 var sMyEV = f("assetRelationshipSummaries", &iTyPo, &mTyPo, nil, kL, &eMyEV)
 var s8MKw = f("nextToken", &iEW8R, nil, nil, ks, &e8MKw)
 var sjK2b = s(&ijK2b, &mjK2b, nil, kT, &ejK2b)
-var sMoEY = f("nextToken", &iEW8R, nil, &t186, ks, &eMoEY)
-var syM8v = f("maxResults", &iXYwW, nil, &t187, ki, &eyM8v)
-var sbS0S = f("assetModelId", &iHX4r, nil, &t216, ks, &ebS0S)
-var swKx8 = f("filter", &i7Jwy, &m7Jwy, &t213, ke, &ewKx8)
+var sMoEY = f("nextToken", &iEW8R, nil, &t188, ks, &eMoEY)
+var syM8v = f("maxResults", &iXYwW, nil, &t189, ki, &eyM8v)
+var sbS0S = f("assetModelId", &iHX4r, nil, &t218, ks, &ebS0S)
+var swKx8 = f("filter", &i7Jwy, &m7Jwy, &t215, ke, &ewKx8)
 var st5Z0 = s(&it5Z0, &mt5Z0, nil, kT, &et5Z0)
 var sCuik = f("assetSummaries", &ixP3u, &mxP3u, nil, kL, &eCuik)
 var s9ZAR = f("nextToken", &iEW8R, nil, nil, ks, &e9ZAR)
 var s1wOV = s(&i1wOV, &m1wOV, nil, kT, &e1wOV)
-var slmha = f("assetId", &iHX4r, nil, &t170, ks, &elmha)
-var sfLom = f("hierarchyId", &iHX4r, nil, &t217, ks, &efLom)
-var sIur4 = f("traversalDirection", &i569D, &m569D, &t218, ke, &eIur4)
-var shrxA = f("nextToken", &iEW8R, nil, &t186, ks, &ehrxA)
-var sZ2di = f("maxResults", &iXYwW, nil, &t187, ki, &eZ2di)
+var slmha = f("assetId", &iHX4r, nil, &t172, ks, &elmha)
+var sfLom = f("hierarchyId", &iHX4r, nil, &t219, ks, &efLom)
+var sIur4 = f("traversalDirection", &i569D, &m569D, &t220, ke, &eIur4)
+var shrxA = f("nextToken", &iEW8R, nil, &t188, ks, &ehrxA)
+var sZ2di = f("maxResults", &iXYwW, nil, &t189, ki, &eZ2di)
 var sHfNi = s(&iHfNi, &mHfNi, nil, kT, &eHfNi)
 var sSd6O = f("assetSummaries", &iEo60, &mEo60, nil, kL, &eSd6O)
 var sDwYK = f("nextToken", &iEW8R, nil, nil, ks, &eDwYK)
 var s3heM = s(&i3heM, &m3heM, nil, kT, &e3heM)
-var sEPl9 = f("nextToken", &iEW8R, nil, &t186, ks, &eEPl9)
-var szIlT = f("maxResults", &iXYwW, nil, &t187, ki, &ezIlT)
-var sGBlK = f("filter", &iHUi4, &mHUi4, &t213, ke, &eGBlK)
-var sAzdL = f("workspaceName", &iAjFQ, nil, &t178, ks, &eAzdL)
+var sEPl9 = f("nextToken", &iEW8R, nil, &t188, ks, &eEPl9)
+var szIlT = f("maxResults", &iXYwW, nil, &t189, ki, &ezIlT)
+var sGBlK = f("filter", &iHUi4, &mHUi4, &t215, ke, &eGBlK)
+var sAzdL = f("workspaceName", &iAjFQ, nil, &t180, ks, &eAzdL)
 var sLv7x = s(&iLv7x, &mLv7x, nil, kT, &eLv7x)
 var sQI2d = f("jobSummaries", &i9LIc, &m9LIc, nil, kL, &eQI2d)
 var sfha0 = f("nextToken", &iEW8R, nil, nil, ks, &efha0)
 var sy6Ck = s(&iy6Ck, &my6Ck, nil, kT, &ey6Ck)
-var srdxM = f("assetModelId", &iYx3Q, nil, &t170, ks, &erdxM)
-var sdul5 = f("nextToken", &iEW8R, nil, &t186, ks, &edul5)
-var sKD6F = f("maxResults", &iXYwW, nil, &t187, ki, &eKD6F)
+var srdxM = f("assetModelId", &iYx3Q, nil, &t172, ks, &erdxM)
+var sdul5 = f("nextToken", &iEW8R, nil, &t188, ks, &edul5)
+var sKD6F = f("maxResults", &iXYwW, nil, &t189, ki, &eKD6F)
 var sdIFn = s(&idIFn, &mdIFn, nil, kT, &edIFn)
 var sCiIM = f("compositionRelationshipSummaries", &i3ST5, &m3ST5, nil, kL, &eCiIM)
 var sjLjA = f("nextToken", &iEW8R, nil, nil, ks, &ejLjA)
@@ -6458,149 +6517,149 @@ var spRzq = s(&ipRzq, &mpRzq, nil, kT, &epRzq)
 var sV9eP = f("dataBindingUsageSummaries", &iD4BV, &mD4BV, nil, kL, &eV9eP)
 var seKxm = f("nextToken", &iEW8R, nil, nil, ks, &eeKxm)
 var smVGK = s(&imVGK, &mmVGK, nil, kT, &emVGK)
-var s6BsI = f("computationModelId", &iYx3Q, nil, &t170, ks, &e6BsI)
-var sEdNZ = f("nextToken", &iEW8R, nil, &t186, ks, &eEdNZ)
-var sPIeO = f("maxResults", &iXYwW, nil, &t187, ki, &ePIeO)
+var s6BsI = f("computationModelId", &iYx3Q, nil, &t172, ks, &e6BsI)
+var sEdNZ = f("nextToken", &iEW8R, nil, &t188, ks, &eEdNZ)
+var sPIeO = f("maxResults", &iXYwW, nil, &t189, ki, &ePIeO)
 var s1R7D = s(&i1R7D, &m1R7D, nil, kT, &e1R7D)
 var sQUng = f("computationModelResolveToResourceSummaries", &iuQY2, &muQY2, nil, kL, &eQUng)
 var szzqQ = f("nextToken", &iEW8R, nil, nil, ks, &ezzqQ)
 var sNX7M = s(&iNX7M, &mNX7M, nil, kT, &eNX7M)
-var skYmw = f("computationModelType", &inotC, &mnotC, &t219, ke, &ekYmw)
-var s2FHP = f("nextToken", &iEW8R, nil, &t186, ks, &e2FHP)
-var sBj9d = f("maxResults", &iXYwW, nil, &t187, ki, &eBj9d)
+var skYmw = f("computationModelType", &inotC, &mnotC, &t221, ke, &ekYmw)
+var s2FHP = f("nextToken", &iEW8R, nil, &t188, ks, &e2FHP)
+var sBj9d = f("maxResults", &iXYwW, nil, &t189, ki, &eBj9d)
 var shxfV = s(&ihxfV, &mhxfV, nil, kT, &ehxfV)
 var s9jtr = f("computationModelSummaries", &ihBHp, &mhBHp, nil, kL, &e9jtr)
 var sxIIh = f("nextToken", &iEW8R, nil, nil, ks, &exIIh)
 var sOizm = s(&iOizm, &mOizm, nil, kT, &eOizm)
-var s4lue = f("projectId", &iYx3Q, nil, &t220, ks, &e4lue)
-var s3nqI = f("nextToken", &iEW8R, nil, &t186, ks, &e3nqI)
-var svxDR = f("maxResults", &iXYwW, nil, &t187, ki, &evxDR)
+var s4lue = f("projectId", &iYx3Q, nil, &t222, ks, &e4lue)
+var s3nqI = f("nextToken", &iEW8R, nil, &t188, ks, &e3nqI)
+var svxDR = f("maxResults", &iXYwW, nil, &t189, ki, &evxDR)
 var stE2c = s(&itE2c, &mtE2c, nil, kT, &etE2c)
 var svw8S = f("dashboardSummaries", &i1T28, &m1T28, nil, kL, &evw8S)
 var sDylb = f("nextToken", &iEW8R, nil, nil, ks, &eDylb)
 var sPIku = s(&iPIku, &mPIku, nil, kT, &ePIku)
-var sfCuz = f("datasetId", &iYx3Q, nil, &t170, ks, &efCuz)
-var sFC8X = f("workspaceName", &iAjFQ, nil, &t178, ks, &eFC8X)
-var s2boD = f("maxResults", &iXYwW, nil, &t187, ki, &e2boD)
-var sXNnc = f("nextToken", &iEW8R, nil, &t186, ks, &eXNnc)
+var sfCuz = f("datasetId", &iYx3Q, nil, &t172, ks, &efCuz)
+var sFC8X = f("workspaceName", &iAjFQ, nil, &t180, ks, &eFC8X)
+var s2boD = f("maxResults", &iXYwW, nil, &t189, ki, &e2boD)
+var sXNnc = f("nextToken", &iEW8R, nil, &t188, ks, &eXNnc)
 var seVJx = s(&ieVJx, &meVJx, nil, kT, &eeVJx)
 var shk0k = f("dataSegmentRelationshipSummaries", &i5ZD8, &m5ZD8, nil, kL, &ehk0k)
 var sVMN1 = f("nextToken", &iEW8R, nil, nil, ks, &eVMN1)
 var sy88m = s(&iy88m, &my88m, nil, kT, &ey88m)
-var ssdpv = f("datasetId", &iYx3Q, nil, &t170, ks, &esdpv)
-var s33Gk = f("workspaceName", &iAjFQ, nil, &t178, ks, &e33Gk)
-var sQ25L = f("datasetVersion", &io6Dg, nil, &t185, ks, &eQ25L)
-var s8z9u = f("maxResults", &iXYwW, nil, &t187, ki, &e8z9u)
-var sEprZ = f("nextToken", &iEW8R, nil, &t186, ks, &eEprZ)
+var ssdpv = f("datasetId", &iYx3Q, nil, &t172, ks, &esdpv)
+var s33Gk = f("workspaceName", &iAjFQ, nil, &t180, ks, &e33Gk)
+var sQ25L = f("datasetVersion", &io6Dg, nil, &t187, ks, &eQ25L)
+var s8z9u = f("maxResults", &iXYwW, nil, &t189, ki, &e8z9u)
+var sEprZ = f("nextToken", &iEW8R, nil, &t188, ks, &eEprZ)
 var sqa5E = s(&iqa5E, &mqa5E, nil, kT, &eqa5E)
 var sXqY4 = f("dataSegments", &iMsJA, &mMsJA, nil, kL, &eXqY4)
 var siDS6 = f("nextToken", &iEW8R, nil, nil, ks, &eiDS6)
 var sk8Q1 = s(&ik8Q1, &mk8Q1, nil, kT, &ek8Q1)
-var smiFs = f("workspaceName", &iAjFQ, nil, &t170, ks, &emiFs)
-var sG9WO = f("filter", &iejy0, &mejy0, &t213, ke, &eG9WO)
-var sUWrT = f("maxResults", &i2fv8, nil, &t187, ki, &eUWrT)
-var sou8M = f("nextToken", &i70fm, nil, &t186, ks, &eou8M)
+var smiFs = f("workspaceName", &iAjFQ, nil, &t172, ks, &emiFs)
+var sG9WO = f("filter", &iejy0, &mejy0, &t215, ke, &eG9WO)
+var sUWrT = f("maxResults", &i2fv8, nil, &t189, ki, &eUWrT)
+var sou8M = f("nextToken", &i70fm, nil, &t188, ks, &eou8M)
 var swPIH = s(&iwPIH, &mwPIH, nil, kT, &ewPIH)
 var sAd4G = f("jobs", &ihGk2, &mhGk2, nil, kL, &eAd4G)
 var sN0xT = f("nextToken", &i70fm, nil, nil, ks, &eN0xT)
 var sZ32p = s(&iZ32p, &mZ32p, nil, kT, &eZ32p)
-var sQ25w = f("sourceType", &iZQ02, &mZQ02, &t221, ke, &eQ25w)
-var s27HY = f("workspaceName", &iAjFQ, nil, &t178, ks, &e27HY)
-var s1iuj = f("datasetType", &itLKd, &mtLKd, &t222, ke, &e1iuj)
-var sgAyf = f("nextToken", &iEW8R, nil, &t186, ks, &egAyf)
-var s9d6d = f("maxResults", &iXYwW, nil, &t187, ki, &e9d6d)
+var sQ25w = f("sourceType", &iZQ02, &mZQ02, &t223, ke, &eQ25w)
+var s27HY = f("workspaceName", &iAjFQ, nil, &t180, ks, &e27HY)
+var s1iuj = f("datasetType", &itLKd, &mtLKd, &t224, ke, &e1iuj)
+var sgAyf = f("nextToken", &iEW8R, nil, &t188, ks, &egAyf)
+var s9d6d = f("maxResults", &iXYwW, nil, &t189, ki, &e9d6d)
 var sZljo = s(&iZljo, &mZljo, nil, kT, &eZljo)
 var ssa6x = f("datasetSummaries", &iI8A2, &mI8A2, nil, kL, &esa6x)
 var sSojm = f("nextToken", &iEW8R, nil, nil, ks, &eSojm)
 var s3IZV = f("workspaceName", &iAjFQ, nil, nil, ks, &e3IZV)
 var s7bqn = s(&i7bqn, &m7bqn, nil, kT, &e7bqn)
-var sfkVE = f("workspaceName", &iAjFQ, nil, &t170, ks, &efkVE)
-var swJeA = f("datasetId", &iYx3Q, nil, &t223, ks, &ewJeA)
-var sJsqP = f("propertyAlias", &idgpi, nil, &t189, ks, &eJsqP)
-var shUn5 = f("timeSeriesId", &iEp9O, nil, &t224, ks, &ehUn5)
-var s12ro = f("status", &ipNfj, &mpNfj, &t225, ke, &e12ro)
-var sgDjB = f("jobType", &i1YPv, &m1YPv, &t226, ke, &egDjB)
-var s9Itk = f("startDate", &pTimestamp, nil, &t193, kt, &e9Itk)
-var sSqEd = f("endDate", &pTimestamp, nil, &t194, kt, &eSqEd)
-var sunhm = f("maxResults", &iXYwW, nil, &t187, ki, &eunhm)
-var sLyri = f("nextToken", &iEW8R, nil, &t186, ks, &eLyri)
+var sfkVE = f("workspaceName", &iAjFQ, nil, &t172, ks, &efkVE)
+var swJeA = f("datasetId", &iYx3Q, nil, &t225, ks, &ewJeA)
+var sJsqP = f("propertyAlias", &idgpi, nil, &t191, ks, &eJsqP)
+var shUn5 = f("timeSeriesId", &iEp9O, nil, &t226, ks, &ehUn5)
+var s12ro = f("status", &ipNfj, &mpNfj, &t227, ke, &e12ro)
+var sgDjB = f("jobType", &i1YPv, &m1YPv, &t228, ke, &egDjB)
+var s9Itk = f("startDate", &pTimestamp, nil, &t195, kt, &e9Itk)
+var sSqEd = f("endDate", &pTimestamp, nil, &t196, kt, &eSqEd)
+var sunhm = f("maxResults", &iXYwW, nil, &t189, ki, &eunhm)
+var sLyri = f("nextToken", &iEW8R, nil, &t188, ks, &eLyri)
 var scZYY = s(&icZYY, &mcZYY, nil, kT, &ecZYY)
 var sXH3x = f("jobs", &ich0t, &mch0t, nil, kL, &eXH3x)
 var sPP1d = f("nextToken", &iEW8R, nil, nil, ks, &ePP1d)
 var sMmV5 = s(&iMmV5, &mMmV5, nil, kT, &eMmV5)
-var sFcYU = f("targetResourceType", &i5fKd, &m5fKd, &t211, ke, &eFcYU)
-var sZ8hl = f("targetResourceId", &iYx3Q, nil, &t212, ks, &eZ8hl)
-var sU6aU = f("resolveToResourceType", &iuczy, &muczy, &t182, ke, &eU6aU)
-var sUfMK = f("resolveToResourceId", &iYx3Q, nil, &t183, ks, &eUfMK)
-var ss82q = f("nextToken", &iEW8R, nil, &t186, ks, &es82q)
-var srW1g = f("maxResults", &iXYwW, nil, &t187, ki, &erW1g)
-var sbDkS = f("actionType", &iLDAO, nil, &t227, ks, &ebDkS)
+var sFcYU = f("targetResourceType", &i5fKd, &m5fKd, &t213, ke, &eFcYU)
+var sZ8hl = f("targetResourceId", &iYx3Q, nil, &t214, ks, &eZ8hl)
+var sU6aU = f("resolveToResourceType", &iuczy, &muczy, &t184, ke, &eU6aU)
+var sUfMK = f("resolveToResourceId", &iYx3Q, nil, &t185, ks, &eUfMK)
+var ss82q = f("nextToken", &iEW8R, nil, &t188, ks, &es82q)
+var srW1g = f("maxResults", &iXYwW, nil, &t189, ki, &erW1g)
+var sbDkS = f("actionType", &iLDAO, nil, &t229, ks, &ebDkS)
 var sRNmz = s(&iRNmz, &mRNmz, nil, kT, &eRNmz)
 var st5ZS = f("executionSummaries", &i3r7Y, &m3r7Y, nil, kL, &et5ZS)
 var sSxQh = f("nextToken", &iEW8R, nil, nil, ks, &eSxQh)
 var shxL9 = s(&ihxL9, &mhxL9, nil, kT, &ehxL9)
-var sy0Ip = f("nextToken", &iEW8R, nil, &t186, ks, &ey0Ip)
-var sbBkU = f("maxResults", &iXYwW, nil, &t187, ki, &ebBkU)
+var sy0Ip = f("nextToken", &iEW8R, nil, &t188, ks, &ey0Ip)
+var sbBkU = f("maxResults", &iXYwW, nil, &t189, ki, &ebBkU)
 var spqlR = s(&ipqlR, &mpqlR, nil, kT, &epqlR)
 var sUfvs = f("gatewaySummaries", &i80Wl, &m80Wl, nil, kL, &eUfvs)
 var sntgN = f("nextToken", &iEW8R, nil, nil, ks, &entgN)
 var sIvvk = s(&iIvvk, &mIvvk, nil, kT, &eIvvk)
-var snpLz = f("interfaceAssetModelId", &iHX4r, nil, &t170, ks, &enpLz)
-var sM4sD = f("nextToken", &iEW8R, nil, &t186, ks, &eM4sD)
-var s5bLr = f("maxResults", &iXYwW, nil, &t187, ki, &e5bLr)
+var snpLz = f("interfaceAssetModelId", &iHX4r, nil, &t172, ks, &enpLz)
+var sM4sD = f("nextToken", &iEW8R, nil, &t188, ks, &eM4sD)
+var s5bLr = f("maxResults", &iXYwW, nil, &t189, ki, &e5bLr)
 var s9S0z = s(&i9S0z, &m9S0z, nil, kT, &e9S0z)
 var sY9vT = f("interfaceRelationshipSummaries", &iCuIy, &mCuIy, nil, kL, &eY9vT)
 var sXRpZ = f("nextToken", &iEW8R, nil, nil, ks, &eXRpZ)
 var sRC1A = s(&iRC1A, &mRC1A, nil, kT, &eRC1A)
-var ssdv2 = f("workspaceName", &iAjFQ, nil, &t170, ks, &esdv2)
-var sLOs2 = f("pipelineName", &iSKtp, nil, &t170, ks, &eLOs2)
-var ssN4T = f("nextToken", &iMfLZ, nil, &t186, ks, &esN4T)
-var syaau = f("maxResults", &iQNTK, nil, &t187, ki, &eyaau)
-var sKPqN = f("state", &iR7gS, &mR7gS, &t228, ke, &eKPqN)
-var s1y0D = f("startTimeAfter", &inIVj, nil, &t229, kt, &e1y0D)
-var sE7FR = f("startTimeBefore", &inIVj, nil, &t230, kt, &eE7FR)
-var sXWbK = f("endTimeAfter", &inIVj, nil, &t231, kt, &eXWbK)
-var sPg47 = f("endTimeBefore", &inIVj, nil, &t232, kt, &ePg47)
+var ssdv2 = f("workspaceName", &iAjFQ, nil, &t172, ks, &esdv2)
+var sLOs2 = f("pipelineName", &iSKtp, nil, &t172, ks, &eLOs2)
+var ssN4T = f("nextToken", &iMfLZ, nil, &t188, ks, &esN4T)
+var syaau = f("maxResults", &iQNTK, nil, &t189, ki, &eyaau)
+var sKPqN = f("state", &iR7gS, &mR7gS, &t230, ke, &eKPqN)
+var s1y0D = f("startTimeAfter", &inIVj, nil, &t231, kt, &e1y0D)
+var sE7FR = f("startTimeBefore", &inIVj, nil, &t232, kt, &eE7FR)
+var sXWbK = f("endTimeAfter", &inIVj, nil, &t233, kt, &eXWbK)
+var sPg47 = f("endTimeBefore", &inIVj, nil, &t234, kt, &ePg47)
 var spKez = s(&ipKez, &mpKez, nil, kT, &epKez)
 var sKspS = f("pipelineExecutionSummaries", &itoLk, &mtoLk, nil, kL, &eKspS)
 var sOxoO = f("nextToken", &iMfLZ, nil, nil, ks, &eOxoO)
 var s6ZIx = s(&i6ZIx, &m6ZIx, nil, kT, &e6ZIx)
-var suwPU = f("workspaceName", &iAjFQ, nil, &t170, ks, &euwPU)
-var sdfq4 = f("nextToken", &iMfLZ, nil, &t186, ks, &edfq4)
-var suQXZ = f("maxResults", &iD7Qa, nil, &t187, ki, &euQXZ)
+var suwPU = f("workspaceName", &iAjFQ, nil, &t172, ks, &euwPU)
+var sdfq4 = f("nextToken", &iMfLZ, nil, &t188, ks, &edfq4)
+var suQXZ = f("maxResults", &iD7Qa, nil, &t189, ki, &euQXZ)
 var sIBvL = s(&iIBvL, &mIBvL, nil, kT, &eIBvL)
 var sk0pa = f("pipelineSummaries", &iRtg2, &mRtg2, nil, kL, &ek0pa)
 var s7wD9 = f("nextToken", &iMfLZ, nil, nil, ks, &e7wD9)
 var sVBkS = s(&iVBkS, &mVBkS, nil, kT, &eVBkS)
-var spSpp = f("nextToken", &iEW8R, nil, &t186, ks, &epSpp)
-var sV7zq = f("maxResults", &iXYwW, nil, &t187, ki, &eV7zq)
+var spSpp = f("nextToken", &iEW8R, nil, &t188, ks, &epSpp)
+var sV7zq = f("maxResults", &iXYwW, nil, &t189, ki, &eV7zq)
 var ssPVc = s(&isPVc, &msPVc, nil, kT, &esPVc)
 var sGfCu = f("portalSummaries", &iiS3j, &miS3j, nil, kL, &eGfCu)
 var sf4M5 = f("nextToken", &iEW8R, nil, nil, ks, &ef4M5)
 var sWK4T = s(&iWK4T, &mWK4T, nil, kT, &eWK4T)
-var s8X5u = f("projectId", &iYx3Q, nil, &t170, ks, &e8X5u)
-var sxlxY = f("nextToken", &iEW8R, nil, &t186, ks, &exlxY)
-var sV9t8 = f("maxResults", &iXYwW, nil, &t187, ki, &eV9t8)
+var s8X5u = f("projectId", &iYx3Q, nil, &t172, ks, &e8X5u)
+var sxlxY = f("nextToken", &iEW8R, nil, &t188, ks, &exlxY)
+var sV9t8 = f("maxResults", &iXYwW, nil, &t189, ki, &eV9t8)
 var ssVWg = s(&isVWg, &msVWg, nil, kT, &esVWg)
 var stRF9 = f("assetIds", &iYUoF, &mYUoF, nil, kL, &etRF9)
 var sih10 = f("nextToken", &iEW8R, nil, nil, ks, &eih10)
 var sPSmK = s(&iPSmK, &mPSmK, nil, kT, &ePSmK)
-var slKFH = f("portalId", &iYx3Q, nil, &t233, ks, &elKFH)
-var sutu1 = f("nextToken", &iEW8R, nil, &t186, ks, &eutu1)
-var s9bPS = f("maxResults", &iXYwW, nil, &t187, ki, &e9bPS)
+var slKFH = f("portalId", &iYx3Q, nil, &t235, ks, &elKFH)
+var sutu1 = f("nextToken", &iEW8R, nil, &t188, ks, &eutu1)
+var s9bPS = f("maxResults", &iXYwW, nil, &t189, ki, &e9bPS)
 var san2G = s(&ian2G, &man2G, nil, kT, &ean2G)
 var sylpN = f("projectSummaries", &iHbvh, &mHbvh, nil, kL, &eylpN)
 var ssUSU = f("nextToken", &iEW8R, nil, nil, ks, &esUSU)
 var sCIsD = s(&iCIsD, &mCIsD, nil, kT, &eCIsD)
-var sNqWr = f("workspaceName", &iAjFQ, nil, &t170, ks, &eNqWr)
-var sPfGd = f("filter", &ifn2n, nil, &t213, ks, &ePfGd)
-var sjk1o = f("maxResults", &i65HP, nil, &t187, ki, &ejk1o)
-var sAGN7 = f("nextToken", &iV2sn, nil, &t186, ks, &eAGN7)
+var sNqWr = f("workspaceName", &iAjFQ, nil, &t172, ks, &eNqWr)
+var sPfGd = f("filter", &ifn2n, nil, &t215, ks, &ePfGd)
+var sjk1o = f("maxResults", &i65HP, nil, &t189, ki, &ejk1o)
+var sAGN7 = f("nextToken", &iV2sn, nil, &t188, ks, &eAGN7)
 var sWeib = s(&iWeib, &mWeib, nil, kT, &eWeib)
 var sKuvX = f("queries", &iZovE, &mZovE, nil, kL, &eKuvX)
 var szU5L = f("nextToken", &iV2sn, nil, nil, ks, &ezU5L)
 var sOPvD = s(&iOPvD, &mOPvD, nil, kT, &eOPvD)
-var sxAYr = f("workspaceName", &iAjFQ, nil, &t170, ks, &exAYr)
+var sxAYr = f("workspaceName", &iAjFQ, nil, &t172, ks, &exAYr)
 var sXMNI = f("maxResults", &iCfVr, nil, nil, ki, &eXMNI)
 var s63BY = f("nextToken", &iEW8R, nil, nil, ks, &e63BY)
 var sq8wo = f("listSearchesFilters", &ijYRz, &mjYRz, nil, kT, &eq8wo)
@@ -6608,36 +6667,36 @@ var s8FHb = s(&i8FHb, &m8FHb, nil, kT, &e8FHb)
 var sCR0Z = f("searchSummaries", &ihz7S, &mhz7S, nil, kL, &eCR0Z)
 var swLKC = f("nextToken", &iEW8R, nil, nil, ks, &ewLKC)
 var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
-var sr9js = f("resourceArn", &i5dau, nil, &t234, ks, &er9js)
+var sr9js = f("resourceArn", &i5dau, nil, &t236, ks, &er9js)
 var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
 var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
 var sFuLv = s(&iFuLv, &mFuLv, nil, kT, &eFuLv)
-var sgVo6 = f("workspaceName", &iAjFQ, nil, &t170, ks, &egVo6)
-var seMQy = f("nextToken", &iMfLZ, nil, &t186, ks, &eeMQy)
-var sx1oF = f("maxResults", &i5Nrk, nil, &t187, ki, &ex1oF)
+var sgVo6 = f("workspaceName", &iAjFQ, nil, &t172, ks, &egVo6)
+var seMQy = f("nextToken", &iMfLZ, nil, &t188, ks, &eeMQy)
+var sx1oF = f("maxResults", &i5Nrk, nil, &t189, ki, &ex1oF)
 var s7vmG = s(&i7vmG, &m7vmG, nil, kT, &e7vmG)
 var sdXPL = f("taskSummaries", &iiK0a, &miK0a, nil, kL, &edXPL)
 var sGquG = f("nextToken", &iMfLZ, nil, nil, ks, &eGquG)
 var sNEts = s(&iNEts, &mNEts, nil, kT, &eNEts)
-var sDedV = f("nextToken", &iEW8R, nil, &t186, ks, &eDedV)
-var sycM3 = f("maxResults", &iXYwW, nil, &t187, ki, &eycM3)
-var stxlR = f("assetId", &iHX4r, nil, &t172, ks, &etxlR)
-var sRuBt = f("aliasPrefix", &iZz5U, nil, &t235, ks, &eRuBt)
-var sWTsW = f("timeSeriesType", &iMf3R, &mMf3R, &t236, ke, &eWTsW)
-var swFRf = f("workspaceName", &iAjFQ, nil, &t178, ks, &ewFRf)
+var sDedV = f("nextToken", &iEW8R, nil, &t188, ks, &eDedV)
+var sycM3 = f("maxResults", &iXYwW, nil, &t189, ki, &eycM3)
+var stxlR = f("assetId", &iHX4r, nil, &t174, ks, &etxlR)
+var sRuBt = f("aliasPrefix", &iZz5U, nil, &t237, ks, &eRuBt)
+var sWTsW = f("timeSeriesType", &iMf3R, &mMf3R, &t238, ke, &eWTsW)
+var swFRf = f("workspaceName", &iAjFQ, nil, &t180, ks, &ewFRf)
 var sv8mQ = s(&iv8mQ, &mv8mQ, nil, kT, &ev8mQ)
 var synLi = f("TimeSeriesSummaries", &ib528, &mb528, nil, kL, &eynLi)
 var s9xk1 = f("nextToken", &iEW8R, nil, nil, ks, &e9xk1)
 var seJ39 = f("workspaceName", &iAjFQ, nil, nil, ks, &eeJ39)
 var sm7Fb = s(&im7Fb, &mm7Fb, nil, kT, &em7Fb)
-var sUU31 = f("nextToken", &iEW8R, nil, &t186, ks, &eUU31)
-var sAyfc = f("maxResults", &iXYwW, nil, &t187, ki, &eAyfc)
+var sUU31 = f("nextToken", &iEW8R, nil, &t188, ks, &eUU31)
+var sAyfc = f("maxResults", &iXYwW, nil, &t189, ki, &eAyfc)
 var s7cXO = s(&i7cXO, &m7cXO, nil, kT, &e7cXO)
 var sufma = f("workspaceSummaries", &ixsKD, &mxsKD, nil, kL, &eufma)
 var s9KIi = f("nextToken", &iEW8R, nil, nil, ks, &e9KIi)
 var sPXgu = s(&iPXgu, &mPXgu, nil, kT, &ePXgu)
-var sGeAj = f("assetModelId", &iHX4r, nil, &t170, ks, &eGeAj)
-var s1BUJ = f("interfaceAssetModelId", &iHX4r, nil, &t170, ks, &e1BUJ)
+var sGeAj = f("assetModelId", &iHX4r, nil, &t172, ks, &eGeAj)
+var s1BUJ = f("interfaceAssetModelId", &iHX4r, nil, &t172, ks, &e1BUJ)
 var sy8UL = f("propertyMappingConfiguration", &iqgrE, &mqgrE, nil, kT, &ey8UL)
 var sK1Ws = f("clientToken", &iMQq9, nil, nil, ks, &eK1Ws)
 var sUYl9 = s(&iUYl9, &mUYl9, nil, kT, &eUYl9)
@@ -6673,25 +6732,35 @@ var sY2yY = f("configurationStatus", &igt6R, &mgt6R, nil, kT, &eY2yY)
 var sEeZC = f("warmTier", &iYfnR, &mYfnR, nil, ke, &eEeZC)
 var sAIa9 = f("warmTierRetentionPeriod", &io8W3, &mo8W3, nil, kT, &eAIa9)
 var srGaR = f("disallowIngestNullNaN", &iPI0d, nil, nil, kz, &erGaR)
+var szP05 = s(&izP05, &mzP05, nil, kT, &ezP05)
+var sJ7ak = f("workspaceName", &iAjFQ, nil, &t172, ks, &eJ7ak)
+var sGq6V = f("pipelineName", &iSKtp, nil, &t172, ks, &eGq6V)
+var srody = f("pipelineExecutionId", &iYx3Q, nil, &t172, ks, &erody)
+var skYd0 = f("computeNodeNames", &i3qxn, &m3qxn, nil, kL, &ekYd0)
+var s7A46 = f("clientToken", &iMQq9, nil, nil, ks, &e7A46)
+var sGyup = s(&iGyup, &mGyup, nil, kT, &eGyup)
+var sxmsK = f("pipelineExecutionId", &iYx3Q, nil, nil, ks, &exmsK)
+var svfIF = f("computeNodeNames", &i3qxn, &m3qxn, nil, kL, &evfIF)
 var seQDg = s(&ieQDg, &meQDg, nil, kT, &eeQDg)
-var sSVOu = f("workspaceName", &iAjFQ, nil, &t170, ks, &eSVOu)
-var soYLu = f("pipelineName", &iSKtp, nil, &t170, ks, &eoYLu)
-var syi6E = f("executionEnvironmentVariableOverrides", &iPiPU, &mPiPU, &t152, kT, &eyi6E)
+var sSVOu = f("workspaceName", &iAjFQ, nil, &t172, ks, &eSVOu)
+var soYLu = f("pipelineName", &iSKtp, nil, &t172, ks, &eoYLu)
+var syi6E = f("executionEnvironmentVariableOverrides", &iPiPU, &mPiPU, &t154, kT, &eyi6E)
 var sGVqo = f("executionMountOverrides", &iUfpi, &mUfpi, nil, kT, &eGVqo)
 var sLdcF = f("executionPriority", &i1xIV, nil, nil, ki, &eLdcF)
+var spukT = f("executionArtifactsPersistenceConfigurationOverrides", &ispDp, &mspDp, nil, kT, &epukT)
 var soUZQ = f("clientToken", &iMQq9, nil, nil, ks, &eoUZQ)
 var sqRMM = s(&iqRMM, &mqRMM, nil, kT, &eqRMM)
 var s3XSJ = f("pipelineExecutionId", &iYx3Q, nil, nil, ks, &e3XSJ)
 var sjYnx = s(&ijYnx, &mjYnx, nil, kT, &ejYnx)
 var sMxnh = f("clientToken", &iMQq9, nil, nil, ks, &eMxnh)
-var sSy66 = f("workspaceName", &iAjFQ, nil, &t170, ks, &eSy66)
-var s72Vk = f("queryStatement", &i83MO, nil, &t152, ks, &e72Vk)
+var sSy66 = f("workspaceName", &iAjFQ, nil, &t172, ks, &eSy66)
+var s72Vk = f("queryStatement", &i83MO, nil, &t154, ks, &e72Vk)
 var srND3 = s(&irND3, &mrND3, nil, kT, &erND3)
 var s7Bva = f("queryId", &iL7cJ, nil, nil, ks, &e7Bva)
 var s0oD5 = f("status", &iycBs, &mycBs, nil, ke, &e0oD5)
 var seMly = s(&ieMly, &meMly, nil, kT, &eeMly)
-var soIOD = f("workspaceName", &iAjFQ, nil, &t170, ks, &eoIOD)
-var sdsdF = f("queryStatement", &iDUcs, nil, &t152, ks, &edsdF)
+var soIOD = f("workspaceName", &iAjFQ, nil, &t172, ks, &eoIOD)
+var sdsdF = f("queryStatement", &iDUcs, nil, &t154, ks, &edsdF)
 var sgcFx = f("clientToken", &iMQq9, nil, nil, ks, &egcFx)
 var saYim = f("searchType", &inoEf, &mnoEf, nil, ke, &eaYim)
 var s2tpW = f("searchFilters", &iqZx3, &mqZx3, nil, kT, &e2tpW)
@@ -6702,43 +6771,43 @@ var sZJrN = f("workspaceName", &iAjFQ, nil, nil, ks, &eZJrN)
 var sN1GK = f("status", &iAueZ, &mAueZ, nil, ke, &eN1GK)
 var scWjS = f("groupId", &itYoz, nil, nil, ks, &ecWjS)
 var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
-var syYnI = f("resourceArn", &i5dau, nil, &t234, ks, &eyYnI)
+var syYnI = f("resourceArn", &i5dau, nil, &t236, ks, &eyYnI)
 var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
 var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
 var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
-var s0qZ7 = f("resourceArn", &i5dau, nil, &t234, ks, &e0qZ7)
-var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t237, kL, &e38Ee)
+var s0qZ7 = f("resourceArn", &i5dau, nil, &t236, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t239, kL, &e38Ee)
 var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
 var spg53 = s(&ipg53, &mpg53, nil, kT, &epg53)
-var sf0Jw = f("accessPolicyId", &iYx3Q, nil, &t170, ks, &ef0Jw)
+var sf0Jw = f("accessPolicyId", &iYx3Q, nil, &t172, ks, &ef0Jw)
 var sx1C9 = f("accessPolicyIdentity", &iuNQb, &muNQb, nil, kT, &ex1C9)
 var sJjVH = f("accessPolicyResource", &iUqyo, &mUqyo, nil, kT, &eJjVH)
 var sX75r = f("accessPolicyPermission", &iKCmR, &mKCmR, nil, ke, &eX75r)
 var spUIZ = f("clientToken", &iMQq9, nil, nil, ks, &epUIZ)
 var sUHym = s(&iUHym, nil, nil, kT, &eUHym)
 var sFabh = s(&iFabh, &mFabh, nil, kT, &eFabh)
-var s8ood = f("assetId", &iHX4r, nil, &t170, ks, &e8ood)
+var s8ood = f("assetId", &iHX4r, nil, &t172, ks, &e8ood)
 var ssiUu = f("assetExternalId", &iAbOw, nil, nil, ks, &esiUu)
 var suBik = f("assetName", &iLDAO, nil, nil, ks, &euBik)
 var sGlDN = f("clientToken", &iMQq9, nil, nil, ks, &eGlDN)
 var sP9Sj = f("assetDescription", &iaKgY, nil, nil, ks, &eP9Sj)
 var s5wAM = s(&i5wAM, &m5wAM, nil, kT, &e5wAM)
-var sjttn = f("assetModelId", &iHX4r, nil, &t170, ks, &ejttn)
-var sReAB = f("assetModelCompositeModelId", &iHX4r, nil, &t170, ks, &eReAB)
+var sjttn = f("assetModelId", &iHX4r, nil, &t172, ks, &ejttn)
+var sReAB = f("assetModelCompositeModelId", &iHX4r, nil, &t172, ks, &eReAB)
 var sifD1 = f("assetModelCompositeModelExternalId", &iAbOw, nil, nil, ks, &eifD1)
 var splms = f("assetModelCompositeModelDescription", &iaKgY, nil, nil, ks, &eplms)
 var sslZz = f("assetModelCompositeModelName", &iLDAO, nil, nil, ks, &eslZz)
 var sMXG0 = f("clientToken", &iMQq9, nil, nil, ks, &eMXG0)
 var sEyGo = f("assetModelCompositeModelProperties", &ihs44, &mhs44, nil, kL, &eEyGo)
-var ssm2C = f("ifMatch", &i5YMn, nil, &t174, ks, &esm2C)
-var sLKEW = f("ifNoneMatch", &i3VLi, nil, &t175, ks, &eLKEW)
-var s329l = f("matchForVersionType", &ijkHF, &mjkHF, &t176, ke, &e329l)
+var ssm2C = f("ifMatch", &i5YMn, nil, &t176, ks, &esm2C)
+var sLKEW = f("ifNoneMatch", &i3VLi, nil, &t177, ks, &eLKEW)
+var s329l = f("matchForVersionType", &ijkHF, &mjkHF, &t178, ke, &e329l)
 var sgdM7 = s(&igdM7, &mgdM7, nil, kT, &egdM7)
 var sUuBr = f("assetModelCompositeModelPath", &iZWRv, &mZWRv, nil, kL, &eUuBr)
 var s4pti = f("assetModelStatus", &ik6IX, &mk6IX, nil, kT, &e4pti)
 var saEJD = f("assetModelId", &iYx3Q, nil, nil, ks, &eaEJD)
 var szoYp = s(&izoYp, &mzoYp, nil, kT, &ezoYp)
-var sy16I = f("assetModelId", &iHX4r, nil, &t170, ks, &ey16I)
+var sy16I = f("assetModelId", &iHX4r, nil, &t172, ks, &ey16I)
 var syfQP = f("assetModelExternalId", &iAbOw, nil, nil, ks, &eyfQP)
 var sirBM = f("assetModelName", &iLDAO, nil, nil, ks, &eirBM)
 var s60oR = f("assetModelDescription", &iaKgY, nil, nil, ks, &e60oR)
@@ -6746,9 +6815,9 @@ var sq8gE = f("assetModelProperties", &ihs44, &mhs44, nil, kL, &eq8gE)
 var sOUff = f("assetModelHierarchies", &iejw4, &mejw4, nil, kL, &eOUff)
 var saLem = f("assetModelCompositeModels", &iBOM2, &mBOM2, nil, kL, &eaLem)
 var sKVCo = f("clientToken", &iMQq9, nil, nil, ks, &eKVCo)
-var sfFZu = f("ifMatch", &i5YMn, nil, &t174, ks, &efFZu)
-var sjF9Y = f("ifNoneMatch", &i3VLi, nil, &t175, ks, &ejF9Y)
-var sEhHk = f("matchForVersionType", &ijkHF, &mjkHF, &t176, ke, &eEhHk)
+var sfFZu = f("ifMatch", &i5YMn, nil, &t176, ks, &efFZu)
+var sjF9Y = f("ifNoneMatch", &i3VLi, nil, &t177, ks, &ejF9Y)
+var sEhHk = f("matchForVersionType", &ijkHF, &mjkHF, &t178, ke, &eEhHk)
 var sCw2O = s(&iCw2O, &mCw2O, nil, kT, &eCw2O)
 var swKE6 = f("assetModelId", &iYx3Q, nil, nil, ks, &ewKE6)
 var sMN6Q = f("assetModelStatus", &ik6IX, &mk6IX, nil, kT, &eMN6Q)
@@ -6756,14 +6825,14 @@ var sFofj = s(&iFofj, &mFofj, nil, kT, &eFofj)
 var splJk = f("assetId", &iYx3Q, nil, nil, ks, &eplJk)
 var s2D1r = f("assetStatus", &iS5nK, &mS5nK, nil, kT, &e2D1r)
 var sMzux = s(&iMzux, &mMzux, nil, kT, &eMzux)
-var sTrPc = f("assetId", &iHX4r, nil, &t170, ks, &eTrPc)
-var s6ODO = f("propertyId", &iHX4r, nil, &t170, ks, &e6ODO)
+var sTrPc = f("assetId", &iHX4r, nil, &t172, ks, &eTrPc)
+var s6ODO = f("propertyId", &iHX4r, nil, &t172, ks, &e6ODO)
 var sojok = f("propertyAlias", &iZz5U, nil, nil, ks, &eojok)
 var saWAc = f("propertyNotificationState", &ihlP0, &mhlP0, nil, ke, &eaWAc)
 var sshgK = f("clientToken", &iMQq9, nil, nil, ks, &eshgK)
 var sC39q = f("propertyUnit", &iConm, nil, nil, ks, &eC39q)
 var sV4qK = s(&iV4qK, &mV4qK, nil, kT, &eV4qK)
-var sYcsm = f("computationModelId", &iYx3Q, nil, &t170, ks, &eYcsm)
+var sYcsm = f("computationModelId", &iYx3Q, nil, &t172, ks, &eYcsm)
 var sXDTD = f("computationModelName", &iqnjT, nil, nil, ks, &eXDTD)
 var sqK1v = f("computationModelDescription", &idlEU, nil, nil, ks, &eqK1v)
 var sNohZ = f("computationModelConfiguration", &icStn, &mcStn, nil, kT, &eNohZ)
@@ -6772,14 +6841,14 @@ var sdl4b = f("clientToken", &iMQq9, nil, nil, ks, &edl4b)
 var sp2kq = s(&ip2kq, &mp2kq, nil, kT, &ep2kq)
 var suMUM = f("computationModelStatus", &ioEcz, &moEcz, nil, kT, &euMUM)
 var sJwdr = s(&iJwdr, &mJwdr, nil, kT, &eJwdr)
-var sUgLZ = f("dashboardId", &iYx3Q, nil, &t170, ks, &eUgLZ)
+var sUgLZ = f("dashboardId", &iYx3Q, nil, &t172, ks, &eUgLZ)
 var sXuMH = f("dashboardName", &iLDAO, nil, nil, ks, &eXuMH)
 var sJiPq = f("dashboardDescription", &iaKgY, nil, nil, ks, &eJiPq)
 var skofy = f("dashboardDefinition", &ifhG9, nil, nil, ks, &ekofy)
 var sNi8P = f("clientToken", &iMQq9, nil, nil, ks, &eNi8P)
 var sC6th = s(&iC6th, nil, nil, kT, &eC6th)
 var snVyj = s(&inVyj, &mnVyj, nil, kT, &enVyj)
-var sh0fE = f("datasetId", &iYx3Q, nil, &t170, ks, &eh0fE)
+var sh0fE = f("datasetId", &iYx3Q, nil, &t172, ks, &eh0fE)
 var sY2Bc = f("workspaceName", &iAjFQ, nil, nil, ks, &eY2Bc)
 var sQKiA = f("datasetName", &iqnjT, nil, nil, ks, &eQKiA)
 var sziva = f("datasetDescription", &iaKgY, nil, nil, ks, &eziva)
@@ -6792,54 +6861,55 @@ var stYvH = f("datasetId", &iYx3Q, nil, nil, ks, &etYvH)
 var s5kat = f("datasetArn", &iv8pW, nil, nil, ks, &e5kat)
 var s2rJA = f("datasetStatus", &iTdsX, &mTdsX, nil, kT, &e2rJA)
 var s8Ado = s(&i8Ado, &m8Ado, nil, kT, &e8Ado)
-var sTTdl = f("gatewayId", &iYx3Q, nil, &t170, ks, &eTTdl)
+var sTTdl = f("gatewayId", &iYx3Q, nil, &t172, ks, &eTTdl)
 var sPqYn = f("capabilityNamespace", &inMPd, nil, nil, ks, &ePqYn)
 var sxAfe = f("capabilityConfiguration", &i4xKu, nil, nil, ks, &exAfe)
 var sPZ4W = s(&iPZ4W, &mPZ4W, nil, kT, &ePZ4W)
 var sFleP = f("capabilityNamespace", &inMPd, nil, nil, ks, &eFleP)
 var sUX9f = f("capabilitySyncStatus", &ibtDJ, &mbtDJ, nil, ke, &eUX9f)
 var swI6Q = s(&iwI6Q, &mwI6Q, nil, kT, &ewI6Q)
-var sjhbm = f("gatewayId", &iYx3Q, nil, &t170, ks, &ejhbm)
+var sjhbm = f("gatewayId", &iYx3Q, nil, &t172, ks, &ejhbm)
 var s0ZXu = f("gatewayName", &ibxsa, nil, nil, ks, &e0ZXu)
 var s4YQ9 = s(&i4YQ9, &m4YQ9, nil, kT, &e4YQ9)
-var shu2D = f("workspaceName", &iAjFQ, nil, &t170, ks, &ehu2D)
-var sa4tF = f("pipelineName", &iSKtp, nil, &t170, ks, &ea4tF)
+var shu2D = f("workspaceName", &iAjFQ, nil, &t172, ks, &ehu2D)
+var sa4tF = f("pipelineName", &iSKtp, nil, &t172, ks, &ea4tF)
 var s4KVy = f("description", &iaKgY, nil, nil, ks, &e4KVy)
-var slhsh = f("environmentVariables", &iWxvw, &mWxvw, &t152, kM, &elhsh)
+var slhsh = f("environmentVariables", &iWxvw, &mWxvw, &t154, kM, &elhsh)
+var sMXBU = f("artifactsPersistenceConfiguration", &ispDp, &mspDp, nil, kT, &eMXBU)
 var sBdSH = f("computations", &iocSW, &mocSW, nil, kL, &eBdSH)
 var s4mMf = s(&i4mMf, &m4mMf, nil, kT, &e4mMf)
 var sDtRz = f("version", &io6Dg, nil, nil, ks, &eDtRz)
 var s7MtR = f("status", &iG4rh, &mG4rh, nil, kT, &e7MtR)
 var s9rgS = s(&i9rgS, &m9rgS, nil, kT, &e9rgS)
-var spE0J = f("portalId", &iYx3Q, nil, &t170, ks, &epE0J)
+var spE0J = f("portalId", &iYx3Q, nil, &t172, ks, &epE0J)
 var sBQqM = f("portalName", &iLDAO, nil, nil, ks, &eBQqM)
 var shcMi = f("portalDescription", &iaKgY, nil, nil, ks, &ehcMi)
-var sKQ4b = f("portalContactEmail", &iBLO0, nil, &t152, ks, &eKQ4b)
+var sKQ4b = f("portalContactEmail", &iBLO0, nil, &t154, ks, &eKQ4b)
 var sbuaj = f("portalLogoImage", &iOwp4, &mOwp4, nil, kT, &ebuaj)
 var smiBm = f("roleArn", &i0x3X, nil, nil, ks, &emiBm)
 var s0vG9 = f("clientToken", &iMQq9, nil, nil, ks, &e0vG9)
-var sxxF7 = f("notificationSenderEmail", &iBLO0, nil, &t152, ks, &exxF7)
+var sxxF7 = f("notificationSenderEmail", &iBLO0, nil, &t154, ks, &exxF7)
 var sd6sZ = f("alarms", &ibHpL, &mbHpL, nil, kT, &ed6sZ)
 var shqBe = f("portalType", &iStBy, &mStBy, nil, ke, &ehqBe)
 var s04S7 = f("portalTypeConfiguration", &imT4e, &mmT4e, nil, kM, &e04S7)
 var s3GQM = s(&i3GQM, &m3GQM, nil, kT, &e3GQM)
 var sohWE = f("portalStatus", &iCOkR, &mCOkR, nil, kT, &eohWE)
 var sAq52 = s(&iAq52, &mAq52, nil, kT, &eAq52)
-var sNBUI = f("projectId", &iYx3Q, nil, &t170, ks, &eNBUI)
+var sNBUI = f("projectId", &iYx3Q, nil, &t172, ks, &eNBUI)
 var saZAj = f("projectName", &iLDAO, nil, nil, ks, &eaZAj)
 var sgQMl = f("projectDescription", &iaKgY, nil, nil, ks, &egQMl)
 var sdr1x = f("clientToken", &iMQq9, nil, nil, ks, &edr1x)
 var sDs3m = s(&iDs3m, nil, nil, kT, &eDs3m)
 var sEntW = s(&iEntW, &mEntW, nil, kT, &eEntW)
-var sQhFP = f("workspaceName", &iAjFQ, nil, &t170, ks, &eQhFP)
-var saFRk = f("taskName", &iSKtp, nil, &t170, ks, &eaFRk)
+var sQhFP = f("workspaceName", &iAjFQ, nil, &t172, ks, &eQhFP)
+var saFRk = f("taskName", &iSKtp, nil, &t172, ks, &eaFRk)
 var sJAYL = f("description", &iaKgY, nil, nil, ks, &eJAYL)
 var sNVIi = f("taskConfiguration", &ilcZU, &mlcZU, nil, kU, &eNVIi)
 var szNmF = s(&izNmF, &mzNmF, nil, kT, &ezNmF)
 var smDHx = f("version", &io6Dg, nil, nil, ks, &emDHx)
 var sHHld = f("status", &iG4rh, &mG4rh, nil, kT, &eHHld)
 var s3850 = s(&i3850, &m3850, nil, kT, &e3850)
-var s0nTh = f("workspaceName", &iAjFQ, nil, &t170, ks, &e0nTh)
+var s0nTh = f("workspaceName", &iAjFQ, nil, &t172, ks, &e0nTh)
 var sFcMo = f("workspaceDescription", &iaKgY, nil, nil, ks, &eFcMo)
 var spGrG = f("encryptionConfiguration", &iR3Lo, &mR3Lo, nil, kT, &epGrG)
 var sjJT2 = f("clientToken", &iMQq9, nil, nil, ks, &ejJT2)
@@ -6936,6 +7006,8 @@ var DeleteDataset = &swXFO
 var DeleteGateway = &sDoWN
 
 var DeletePipeline = &snsuX
+
+var DeletePipelineExecutionArtifacts = &sXYNg
 
 var DeletePortal = &sUEed
 
@@ -7111,6 +7183,8 @@ var PutLoggingOptions = &siwcJ
 
 var PutStorageConfiguration = &sQe8O
 
+var RedrivePipelineExecution = &sLGxF
+
 var StartPipelineExecution = &sP6Tl
 
 var StartQuery = &sJaVW
@@ -7251,6 +7325,14 @@ var ApplicationSummary_createdAt = &satoc
 var ApplicationSummary_workspaceName = &sMHqa
 
 var _ARN = &sv8pW
+
+var ArtifactsPersistenceConfiguration = &sspDp
+var ArtifactsPersistenceConfiguration_failedExecutionRetentionInHours = &srYI9
+
+var ArtifactsPersistenceStatus = &sKR16
+var ArtifactsPersistenceStatus_AVAILABLE = &snfd8
+var ArtifactsPersistenceStatus_DELETING = &sLwDY
+var ArtifactsPersistenceStatus_DELETED = &sOKW6
 
 var AssetBindingValueFilter = &sJNGF
 var AssetBindingValueFilter_assetId = &sE5CV
@@ -7950,12 +8032,15 @@ var ComputeNodeExecutionDetails_computeNodeName = &sP4za
 var ComputeNodeExecutionDetails_taskName = &sCEpa
 var ComputeNodeExecutionDetails_taskArn = &sklYR
 var ComputeNodeExecutionDetails_taskVersion = &scRv7
+var ComputeNodeExecutionDetails_attemptNumber = &sDeUl
 var ComputeNodeExecutionDetails_dependsOn = &sAXje
 var ComputeNodeExecutionDetails_status = &s6ct9
 var ComputeNodeExecutionDetails_startTime = &s76DC
 var ComputeNodeExecutionDetails_endTime = &sWLp3
 var ComputeNodeExecutionDetails_executionEnvironmentVariables = &sqZaO
 var ComputeNodeExecutionDetails_executionMounts = &sw5Gq
+
+var _ComputeNodeExecutionDetailsAttemptNumberInteger = &szIfo
 
 var _ComputeNodeExecutionDetailsList = &sygML
 var _ComputeNodeExecutionDetailsList_member = &sogNW
@@ -8461,6 +8546,8 @@ var FailedDataSegmentDisassociation_errorMessage = &sXB3v
 
 var _FailedDataSegmentDisassociations = &sGAhC
 var _FailedDataSegmentDisassociations_member = &shs7T
+
+var _FailedExecutionRetentionInHours = &s2QRt
 
 var File = &suxLH
 var File_bucket = &s6NFZ
@@ -9096,6 +9183,9 @@ var RawValueType_BOOLEAN = &sw62l
 var RawValueType_STRING = &swdty
 var RawValueType_INTEGER = &sQzqD
 var RawValueType_UNKNOWN = &smFTN
+
+var _RedriveComputeNodeNameList = &s3qxn
+var _RedriveComputeNodeNameList_member = &s887G
 
 var Reference = &spHzA
 var Reference_dataset = &stCB1
@@ -9774,6 +9864,7 @@ var CreatePipelineRequest_workspaceName = &sYHCu
 var CreatePipelineRequest_pipelineName = &sW0Ag
 var CreatePipelineRequest_description = &syDWP
 var CreatePipelineRequest_environmentVariables = &s5PvL
+var CreatePipelineRequest_artifactsPersistenceConfiguration = &spvKp
 var CreatePipelineRequest_computations = &sEQ4U
 var CreatePipelineRequest_tags = &sh1Lj
 var CreatePipelineRequest_clientToken = &sfFEn
@@ -9919,6 +10010,14 @@ var DeleteDatasetResponse_datasetStatus = &sUF3t
 
 var DeleteGatewayRequest = &sD1FP
 var DeleteGatewayRequest_gatewayId = &sOjX7
+
+var DeletePipelineExecutionArtifactsRequest = &sRvcn
+var DeletePipelineExecutionArtifactsRequest_workspaceName = &sFXX8
+var DeletePipelineExecutionArtifactsRequest_pipelineName = &s8qDT
+var DeletePipelineExecutionArtifactsRequest_pipelineExecutionId = &sjrFA
+
+var DeletePipelineExecutionArtifactsResponse = &sp3i8
+var DeletePipelineExecutionArtifactsResponse_artifactsPersistenceStatus = &sdHv4
 
 var DeletePipelineRequest = &svTPQ
 var DeletePipelineRequest_workspaceName = &sCggH
@@ -10279,6 +10378,9 @@ var DescribePipelineExecutionResponse_endTime = &sxkfr
 var DescribePipelineExecutionResponse_requestEnvironmentVariables = &slW8M
 var DescribePipelineExecutionResponse_requestMountOverrides = &slRvV
 var DescribePipelineExecutionResponse_executionPriority = &sESYC
+var DescribePipelineExecutionResponse_artifactsPersistenceConfiguration = &soM3H
+var DescribePipelineExecutionResponse_artifactsPersistenceStatus = &sfUaj
+var DescribePipelineExecutionResponse_artifactsPersistenceExpiresAt = &sA9qs
 var DescribePipelineExecutionResponse_computeNodeExecutionDetails = &s0XUE
 var DescribePipelineExecutionResponse_nextToken = &stoJQ
 
@@ -10294,6 +10396,7 @@ var DescribePipelineResponse_description = &sqG9Q
 var DescribePipelineResponse_pipelineArn = &sbgX0
 var DescribePipelineResponse_version = &s2Par
 var DescribePipelineResponse_environmentVariables = &si6a2
+var DescribePipelineResponse_artifactsPersistenceConfiguration = &sYzpk
 var DescribePipelineResponse_computations = &sWgiV
 var DescribePipelineResponse_status = &svWUP
 var DescribePipelineResponse_createdAt = &sytXf
@@ -10957,12 +11060,24 @@ var PutStorageConfigurationResponse_warmTier = &sEeZC
 var PutStorageConfigurationResponse_warmTierRetentionPeriod = &sAIa9
 var PutStorageConfigurationResponse_disallowIngestNullNaN = &srGaR
 
+var RedrivePipelineExecutionRequest = &szP05
+var RedrivePipelineExecutionRequest_workspaceName = &sJ7ak
+var RedrivePipelineExecutionRequest_pipelineName = &sGq6V
+var RedrivePipelineExecutionRequest_pipelineExecutionId = &srody
+var RedrivePipelineExecutionRequest_computeNodeNames = &skYd0
+var RedrivePipelineExecutionRequest_clientToken = &s7A46
+
+var RedrivePipelineExecutionResponse = &sGyup
+var RedrivePipelineExecutionResponse_pipelineExecutionId = &sxmsK
+var RedrivePipelineExecutionResponse_computeNodeNames = &svfIF
+
 var StartPipelineExecutionRequest = &seQDg
 var StartPipelineExecutionRequest_workspaceName = &sSVOu
 var StartPipelineExecutionRequest_pipelineName = &soYLu
 var StartPipelineExecutionRequest_executionEnvironmentVariableOverrides = &syi6E
 var StartPipelineExecutionRequest_executionMountOverrides = &sGVqo
 var StartPipelineExecutionRequest_executionPriority = &sLdcF
+var StartPipelineExecutionRequest_executionArtifactsPersistenceConfigurationOverrides = &spukT
 var StartPipelineExecutionRequest_clientToken = &soUZQ
 
 var StartPipelineExecutionResponse = &sqRMM
@@ -11118,6 +11233,7 @@ var UpdatePipelineRequest_workspaceName = &shu2D
 var UpdatePipelineRequest_pipelineName = &sa4tF
 var UpdatePipelineRequest_description = &s4KVy
 var UpdatePipelineRequest_environmentVariables = &slhsh
+var UpdatePipelineRequest_artifactsPersistenceConfiguration = &sMXBU
 var UpdatePipelineRequest_computations = &sBdSH
 
 var UpdatePipelineResponse = &s4mMf

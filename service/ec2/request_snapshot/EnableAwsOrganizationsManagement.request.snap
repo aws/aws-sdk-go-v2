@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=EnableAwsOrganizationsManagement&DryRun=true&Feature.1=image-organization-path-stamping&Feature.2=image-organization-path-stamping&Version=2016-11-15

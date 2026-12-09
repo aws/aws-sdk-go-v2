@@ -184,7 +184,7 @@ var eJMeb,
 	eV4g9, ekhDC,
 	eoL8L, eNFe6, elLFy, e4M8L, eXbrM, eKCUB, eeUrF, e4FTq, eXdh3, egYNy, e7NdQ, ecLgw, egM4I, eGPrf, ehnpm, eb1CS, e4c3W, ehgfJ, eulV0, euHUA, epgQy,
 	eF33L, eSX87, eQJtt, epawC,
-	et47F, ednPn, ez1dX, exh24, eIOTT, eiorl, exlUX, eRGGt, eSVoT, eV0cu, el1GZ, ec8sz,
+	et47F, ednPn, ez1dX, exh24, eIOTT, eEKdh, eiorl, exlUX, eRGGt, eSVoT, eV0cu, eoRq4, el1GZ, ec8sz, eB7Xt,
 	eNupy, emJz3,
 	e4WsL, eV572, ezSGo, eVc48, ehYAL, eYOho, ez3EC, eTyoK, ei8kg, eLyup, eS6hr, e9CEH, e7EBb, eb8XR,
 	e2cc6, ekDr6, ewtJn, etS3i,
@@ -578,7 +578,7 @@ var mYngM = l(&sZHPX)
 var mV4g9 = l(&skhDC)
 var moL8L = lh(&hoL8L, &sNFe6, &slLFy, &s4M8L, &sXbrM, &sKCUB, &seUrF, &s4FTq, &sXdh3, &sgYNy, &s7NdQ, &scLgw, &sgM4I, &sGPrf, &shnpm, &sb1CS, &s4c3W, &shgfJ, &sulV0, &suHUA, &spgQy)
 var mF33L = l(&sSX87, &sQJtt, &spawC)
-var mt47F = lh(&ht47F, &sdnPn, &sz1dX, &sxh24, &sIOTT, &siorl, &sxlUX, &sRGGt, &sSVoT, &sV0cu, &sl1GZ, &sc8sz)
+var mt47F = lh(&ht47F, &sdnPn, &sz1dX, &sxh24, &sIOTT, &sEKdh, &siorl, &sxlUX, &sRGGt, &sSVoT, &sV0cu, &soRq4, &sl1GZ, &sc8sz, &sB7Xt)
 var mNupy = l(&smJz3)
 var m4WsL = lh(&h4WsL, &sV572, &szSGo, &sVc48, &shYAL, &sYOho, &sz3EC, &sTyoK, &si8kg, &sLyup, &sS6hr, &s9CEH, &s7EBb, &sb8XR)
 var m2cc6 = l(&skDr6, &swtJn, &stS3i)
@@ -631,8 +631,8 @@ var hoL8L = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	3, 10, 19, 0, 0, 0, 0, 0, 0, 11, 0, 16, 0, 0, 0, 1,
 }}
 var ht47F = smithy.MemberHash{Seed: 2, Slots: []uint16{
-	0, 2, 6, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 5, 8, 3, 4,
-	0, 11, 9, 1, 0, 0, 0, 0,
+	0, 2, 7, 0, 12, 0, 0, 0, 0, 5, 0, 14, 0, 8, 11, 0, 0, 0, 0, 0, 6, 9, 3, 4,
+	0, 13, 10, 1, 0, 0, 0, 0,
 }}
 var h4WsL = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 11, 0, 0, 0, 4, 0, 7, 5, 1, 0, 0, 6, 0, 2, 0, 0, 3, 0, 0, 13, 0,
@@ -1072,13 +1072,16 @@ var sdnPn = f("findingsIngestedSecurityHub", &pLong, nil, nil, kl, &ednPn)
 var sz1dX = f("findingsIngestedGuardDuty", &pLong, nil, nil, kl, &ez1dX)
 var sxh24 = f("findingsTriaged", &pLong, nil, nil, kl, &exh24)
 var sIOTT = f("findingsTriagedFalsePositive", &pLong, nil, nil, kl, &eIOTT)
+var sEKdh = f("totalFindingsInvestigated", &pLong, nil, nil, kl, &eEKdh)
 var siorl = f("findingsInvestigated", &pLong, nil, nil, kl, &eiorl)
 var sxlUX = f("findingsInvestigatedFalsePositive", &pLong, nil, nil, kl, &exlUX)
 var sRGGt = f("findingsEscalated", &pLong, nil, nil, kl, &eRGGt)
 var sSVoT = f("findingsEscalatedFalsePositive", &pLong, nil, nil, kl, &eSVoT)
 var sV0cu = f("findingsTruePositive", &pLong, nil, nil, kl, &eV0cu)
+var soRq4 = f("findingsTriagedInProgress", &pLong, nil, nil, kl, &eoRq4)
 var sl1GZ = f("findingsInvestigatedInProgress", &pLong, nil, nil, kl, &el1GZ)
 var sc8sz = f("findingsEscalatedInProgress", &pLong, nil, nil, kl, &ec8sz)
+var sB7Xt = f("postureFindings", &pLong, nil, nil, kl, &eB7Xt)
 var sNupy = s(&iNupy, &mNupy, nil, kT, &eNupy)
 var smJz3 = f("membershipId", &iXxMM, nil, &t37, ks, &emJz3)
 var s4WsL = s(&i4WsL, &m4WsL, nil, kT, &e4WsL)
@@ -1769,13 +1772,16 @@ var GetFindingMetricsResponse_findingsIngestedSecurityHub = &sdnPn
 var GetFindingMetricsResponse_findingsIngestedGuardDuty = &sz1dX
 var GetFindingMetricsResponse_findingsTriaged = &sxh24
 var GetFindingMetricsResponse_findingsTriagedFalsePositive = &sIOTT
+var GetFindingMetricsResponse_totalFindingsInvestigated = &sEKdh
 var GetFindingMetricsResponse_findingsInvestigated = &siorl
 var GetFindingMetricsResponse_findingsInvestigatedFalsePositive = &sxlUX
 var GetFindingMetricsResponse_findingsEscalated = &sRGGt
 var GetFindingMetricsResponse_findingsEscalatedFalsePositive = &sSVoT
 var GetFindingMetricsResponse_findingsTruePositive = &sV0cu
+var GetFindingMetricsResponse_findingsTriagedInProgress = &soRq4
 var GetFindingMetricsResponse_findingsInvestigatedInProgress = &sl1GZ
 var GetFindingMetricsResponse_findingsEscalatedInProgress = &sc8sz
+var GetFindingMetricsResponse_postureFindings = &sB7Xt
 
 var GetMembershipRequest = &sNupy
 var GetMembershipRequest_membershipId = &smJz3

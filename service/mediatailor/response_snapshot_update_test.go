@@ -661,6 +661,12 @@ func TestUpdateResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -770,6 +776,12 @@ func TestUpdateResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -884,6 +896,12 @@ func TestUpdateResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -993,8 +1011,20 @@ func TestUpdateResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 		Tags: map[string]string{
@@ -1674,6 +1704,12 @@ func TestUpdateResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -1783,6 +1819,12 @@ func TestUpdateResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -1897,6 +1939,12 @@ func TestUpdateResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -2006,8 +2054,20 @@ func TestUpdateResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 		Tags: map[string]string{
@@ -2194,6 +2254,12 @@ func TestUpdateResponseSnapshot_GetChannelSchedule(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
+				Scte35Markers: &types.Scte35Markers{
+					ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+						SegmentationUpidType: ptr.Int32(1),
+						SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+					},
+				},
 			},
 			{
 				ApproximateDurationSeconds: ptr.Int64(1),
@@ -2222,6 +2288,12 @@ func TestUpdateResponseSnapshot_GetChannelSchedule(t *testing.T) {
 				Audiences: []string{
 					"__Member__",
 					"__Member__",
+				},
+				Scte35Markers: &types.Scte35Markers{
+					ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+						SegmentationUpidType: ptr.Int32(1),
+						SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+					},
 				},
 			},
 		},
@@ -4574,6 +4646,12 @@ func TestUpdateResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -4683,6 +4761,12 @@ func TestUpdateResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -4797,6 +4881,12 @@ func TestUpdateResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -4906,8 +4996,20 @@ func TestUpdateResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 		Tags: map[string]string{

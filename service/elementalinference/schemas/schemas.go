@@ -100,7 +100,7 @@ var eaFTs,
 	exk6u, ezCJT,
 	e2zSB, eJsAn, eN3L2,
 	eG8qt, e6IUu,
-	enNAg, eDnOa, enpH5,
+	enNAg, eDnOa, enpH5, eKCDD, epOG1,
 	e9n0Z,
 	ey5Cw,
 	esR2S,
@@ -679,7 +679,7 @@ var mlubX = l(&sqUN3)
 var mxk6u = l(&szCJT)
 var m2zSB = l(&sJsAn, &sN3L2)
 var mG8qt = l(&s6IUu)
-var mnNAg = l(&sDnOa, &snpH5)
+var mnNAg = l(&sDnOa, &snpH5, &sKCDD, &spOG1)
 var mu9qh = l(&sGrOC, &svxsr, &sYVux, &s7N09, &segQF, &sHARc, &sMsmV)
 var mTrBv = l(&sWBwR, &s2ATV, &snzIF, &sX6HL, &sKfah)
 var msfsz = l(&s8lMn, &siH3d, &sY3uQ, &sCTkk, &sK1wH)
@@ -970,6 +970,8 @@ var s6IUu = f("fixtureId", &iEiEB, nil, nil, ks, &e6IUu)
 var snNAg = s(&inNAg, &mnNAg, nil, ke, &enNAg)
 var sDnOa = f("BASKETBALL", &pUnit, nil, nil, kT, &eDnOa)
 var snpH5 = f("AMERICAN_FOOTBALL", &pUnit, nil, nil, kT, &enpH5)
+var sKCDD = f("ICE_HOCKEY", &pUnit, nil, nil, kT, &eKCDD)
+var spOG1 = f("SOCCER", &pUnit, nil, nil, kT, &epOG1)
 var s9n0Z = s(&i9n0Z, nil, nil, ks, &e9n0Z)
 var sy5Cw = s(&iy5Cw, nil, nil, ks, &ey5Cw)
 var ssR2S = s(&isR2S, nil, nil, ks, &esR2S)
@@ -1769,6 +1771,8 @@ var DataSourceConfiguration_fixtureId = &s6IUu
 var DataSourceSport = &snNAg
 var DataSourceSport_BASKETBALL = &sDnOa
 var DataSourceSport_AMERICAN_FOOTBALL = &snpH5
+var DataSourceSport_ICE_HOCKEY = &sKCDD
+var DataSourceSport_SOCCER = &spOG1
 
 var _DictionaryArn = &s9n0Z
 

@@ -1051,6 +1051,34 @@ func TestCheckRequestSnapshot_DeleteStackSet(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteTypePolicy(t *testing.T) {
+	input := &DeleteTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeregisterType(t *testing.T) {
 	input := &DeregisterTypeInput{
 		Arn:       ptr.String("__Arn__"),
@@ -2000,6 +2028,34 @@ func TestCheckRequestSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetTypePolicy(t *testing.T) {
+	input := &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ImportStacksToStackSet(t *testing.T) {
 	input := &ImportStacksToStackSetInput{
 		StackSetName: ptr.String("__StackSetName__"),
@@ -2756,6 +2812,35 @@ func TestCheckRequestSnapshot_PublishType(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PublishType"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutTypePolicy(t *testing.T) {
+	input := &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutTypePolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4421,6 +4506,34 @@ func TestUpdateRequestSnapshot_DeleteStackSet(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteTypePolicy(t *testing.T) {
+	input := &DeleteTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeregisterType(t *testing.T) {
 	input := &DeregisterTypeInput{
 		Arn:       ptr.String("__Arn__"),
@@ -5370,6 +5483,34 @@ func TestUpdateRequestSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetTypePolicy(t *testing.T) {
+	input := &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ImportStacksToStackSet(t *testing.T) {
 	input := &ImportStacksToStackSetInput{
 		StackSetName: ptr.String("__StackSetName__"),
@@ -6126,6 +6267,35 @@ func TestUpdateRequestSnapshot_PublishType(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PublishType"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutTypePolicy(t *testing.T) {
+	input := &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutTypePolicy"); err != nil {
 		t.Fatal(err)
 	}
 }

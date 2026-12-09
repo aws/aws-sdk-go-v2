@@ -303,6 +303,32 @@ func ExampleRelayAuthentication_outputUsage() {
 var _ *string
 var _ *types.NoAuthentication
 
+func ExampleReplyEngine_outputUsage() {
+	var union types.ReplyEngine
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ReplyEngineMemberAgentCoreHarness:
+		_ = v.Value // Value is types.AgentCoreHarnessReplyEngine
+
+	case *types.ReplyEngineMemberAgentCoreRuntime:
+		_ = v.Value // Value is types.AgentCoreRuntimeReplyEngine
+
+	case *types.ReplyEngineMemberLambda:
+		_ = v.Value // Value is types.LambdaReplyEngine
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AgentCoreRuntimeReplyEngine
+var _ *types.LambdaReplyEngine
+var _ *types.AgentCoreHarnessReplyEngine
+
 func ExampleRuleAction_outputUsage() {
 	var union types.RuleAction
 	// type switches can be used to check the union value
@@ -337,6 +363,9 @@ func ExampleRuleAction_outputUsage() {
 	case *types.RuleActionMemberReplaceRecipient:
 		_ = v.Value // Value is types.ReplaceRecipientAction
 
+	case *types.RuleActionMemberReply:
+		_ = v.Value // Value is types.ReplyAction
+
 	case *types.RuleActionMemberSend:
 		_ = v.Value // Value is types.SendAction
 
@@ -356,13 +385,14 @@ var _ *types.SendAction
 var _ *types.AddHeaderAction
 var _ *types.ArchiveAction
 var _ *types.DeliverToMailboxAction
+var _ *types.S3Action
+var _ *types.BounceAction
+var _ *types.ReplyAction
 var _ *types.DropAction
 var _ *types.InvokeLambdaAction
 var _ *types.RelayAction
 var _ *types.DeliverToQBusinessAction
 var _ *types.ReplaceRecipientAction
-var _ *types.S3Action
-var _ *types.BounceAction
 var _ *types.SnsAction
 
 func ExampleRuleBooleanToEvaluate_outputUsage() {

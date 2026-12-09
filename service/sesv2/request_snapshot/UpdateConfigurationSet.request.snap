@@ -2,4 +2,4 @@ POST /v2/email/update-configuration-sets
 
 Content-Type: application/json
 
-{"ConfigurationSetName":"__ConfigurationSetName__","MessageSecurityOptions":{"SigningScheme":{"DefaultScheme":{}}}}
+{"ConfigurationSetName":"__ConfigurationSetName__","MessageSecurityOptions":{"SigningScheme":{"DefaultScheme":{}}},"TrackingOptions":{"CustomRedirectDomain":"__CustomRedirectDomain__","HttpsPolicy":"REQUIRE","MessageThreading":{"ReplyRuleSetArn":"__ReplyRuleSetArn__","ReplyToDisplayName":"__ReplyToDisplayName__","ReplyToLocalPartPrefix":"__ReplyToLocalPartPrefix__","Status":"ENABLED"}}}

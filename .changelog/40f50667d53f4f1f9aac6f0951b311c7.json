@@ -1,0 +1,8 @@
+{
+    "id": "40f50667-d53f-4f1f-9aac-6f0951b311c7",
+    "type": "feature",
+    "description": "Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state.",
+    "modules": [
+        "service/lambda"
+    ]
+}

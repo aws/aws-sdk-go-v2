@@ -252,6 +252,8 @@ type ValidationException struct {
 
 	ErrorCodeOverride *string
 
+	Reason ValidationExceptionReason
+
 	noSmithyDocumentSerde
 }
 
@@ -281,6 +283,9 @@ func (v *ValidationException) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Message != nil {
 		s.WriteString(schemas.ValidationException_Message, *v.Message)
 	}
+	if v.Reason != "" {
+		s.WriteString(schemas.ValidationException_Reason, string(v.Reason))
+	}
 }
 func (v *ValidationException) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ValidationException, func(s *smithy.Schema) error {
@@ -288,6 +293,13 @@ func (v *ValidationException) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ValidationException_Message:
 			v.Message = new(string)
 			return d.ReadString(schemas.ValidationException_Message, v.Message)
+		case schemas.ValidationException_Reason:
+			var ev string
+			if err := d.ReadString(schemas.ValidationException_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = ValidationExceptionReason(ev)
+			return nil
 		}
 		return nil
 	})

@@ -12,7 +12,8 @@ import (
 )
 
 // Restore a backup-enabled data store to a point in time. Creates a new data
-// store from the backup.
+// store from the backup. This operation is in preview and is available only to
+// allowlisted accounts.
 func (c *Client) RestoreFHIRDatastore(ctx context.Context, params *RestoreFHIRDatastoreInput, optFns ...func(*Options)) (*RestoreFHIRDatastoreOutput, error) {
 	if params == nil {
 		params = &RestoreFHIRDatastoreInput{}

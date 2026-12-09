@@ -278,6 +278,10 @@ func TestCheckResponseSnapshot_AcceptSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("AcceptSubscriptionRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -691,6 +695,10 @@ func TestCheckResponseSnapshot_CancelSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CancelSubscription.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3209,6 +3217,16 @@ func TestCheckResponseSnapshot_CreateSubscriptionGrant(t *testing.T) {
 				},
 			},
 		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSubscriptionGrant.response")
@@ -3240,6 +3258,15 @@ func TestCheckResponseSnapshot_CreateSubscriptionGrant(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		SubscribedPrincipal: &types.SubscribedPrincipalInputMemberProject{
+			Value: types.SubscribedProjectInput{
+				Identifier: ptr.String("__Identifier__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3376,6 +3403,10 @@ func TestCheckResponseSnapshot_CreateSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSubscriptionRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3458,6 +3489,10 @@ func TestCheckResponseSnapshot_CreateSubscriptionRequest(t *testing.T) {
 					"__Member__",
 				},
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	})
 	if err != nil {
@@ -4345,6 +4380,16 @@ func TestCheckResponseSnapshot_DeleteSubscriptionGrant(t *testing.T) {
 					},
 				},
 			},
+		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
@@ -6813,6 +6858,10 @@ func TestCheckResponseSnapshot_GetSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetSubscription.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -6906,6 +6955,16 @@ func TestCheckResponseSnapshot_GetSubscriptionGrant(t *testing.T) {
 					},
 				},
 			},
+		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
@@ -7055,6 +7114,10 @@ func TestCheckResponseSnapshot_GetSubscriptionRequestDetails(t *testing.T) {
 				TypeRevision: ptr.String("__TypeRevision__"),
 				Content:      ptr.String("__Content__"),
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetSubscriptionRequestDetails.response")
@@ -9588,6 +9651,16 @@ func TestCheckResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 						},
 					},
 				},
+				SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+					Value: types.SubscribedProject{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 				SubscriptionId: ptr.String("__SubscriptionId__"),
 			},
 			{
@@ -9662,6 +9735,16 @@ func TestCheckResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 						},
 					},
 				},
+				SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+					Value: types.SubscribedProject{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 				SubscriptionId: ptr.String("__SubscriptionId__"),
 			},
 		},
@@ -9685,6 +9768,7 @@ func TestCheckResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 		OwningIamPrincipalArn: ptr.String("__OwningIamPrincipalArn__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -9825,6 +9909,10 @@ func TestCheckResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 						TypeRevision: ptr.String("__TypeRevision__"),
 					},
 				},
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 			{
 				Id:            ptr.String("__Id__"),
@@ -9950,6 +10038,10 @@ func TestCheckResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 						TypeRevision: ptr.String("__TypeRevision__"),
 					},
 				},
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -9971,6 +10063,7 @@ func TestCheckResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 		ApproverProjectId:     ptr.String("__ApproverProjectId__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -10141,6 +10234,10 @@ func TestCheckResponseSnapshot_ListSubscriptions(t *testing.T) {
 				},
 				SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 				RetainPermissions:     ptr.Bool(true),
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 			{
 				Id:        ptr.String("__Id__"),
@@ -10200,6 +10297,10 @@ func TestCheckResponseSnapshot_ListSubscriptions(t *testing.T) {
 				},
 				SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 				RetainPermissions:     ptr.Bool(true),
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -10222,6 +10323,7 @@ func TestCheckResponseSnapshot_ListSubscriptions(t *testing.T) {
 		OwningUserId:                  ptr.String("__OwningUserId__"),
 		OwningGroupId:                 ptr.String("__OwningGroupId__"),
 		ApproverProjectId:             ptr.String("__ApproverProjectId__"),
+		RequesterId:                   ptr.String("__RequesterId__"),
 		SortBy:                        types.SortKey("CREATED_AT"),
 		SortOrder:                     types.SortOrder("ASCENDING"),
 		MaxResults:                    ptr.Int32(1),
@@ -10857,6 +10959,10 @@ func TestCheckResponseSnapshot_RejectSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RejectSubscriptionRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -10998,6 +11104,10 @@ func TestCheckResponseSnapshot_RevokeSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RevokeSubscription.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -14144,6 +14254,16 @@ func TestCheckResponseSnapshot_UpdateSubscriptionGrantStatus(t *testing.T) {
 				},
 			},
 		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateSubscriptionGrantStatus.response")
@@ -14298,6 +14418,10 @@ func TestCheckResponseSnapshot_UpdateSubscriptionRequest(t *testing.T) {
 				TypeRevision: ptr.String("__TypeRevision__"),
 				Content:      ptr.String("__Content__"),
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateSubscriptionRequest.response")

@@ -15,6 +15,7 @@ const (
 	ke = smithy.ShapeTypeEnum
 	ki = smithy.ShapeTypeInteger
 	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
 	kO = smithy.ShapeTypeOperation
 	kV = smithy.ShapeTypeService
 	ks = smithy.ShapeTypeString
@@ -122,6 +123,12 @@ var eIAYM,
 	ecafM, eJKyn,
 	ePTen,
 	eLlww,
+	e6V7I, emsf6, e9CrM,
+	eEB0O, eWw35, eNgWI,
+	ehRlE,
+	egGrt,
+	e9FSv,
+	eRAQV,
 	eSndH, euHB9, ekUw2,
 	eVLpc,
 	eeM1H, ec8cM, eyDu5, eUkxV, eXzqR,
@@ -137,17 +144,23 @@ var eIAYM,
 	eFhI4, epXKE, ePy4T,
 	eK1DJ,
 	eN6KL,
+	emoz5, eoXIc, e204b,
 	eEtE5,
 	e6S5q, elUe6,
 	eeyQm, emcRW,
 	e6Hfs, eo5U5, eXWfD,
-	eWeUs, eB94E, eowDY, ex9zE, eBHzn, eL81o, eIw1l,
+	eWeUs, eB94E, eowDY, ex9zE, eBHzn, eTLXB, eiJ1R, evQrC, eNJrn, eL81o, eIw1l,
 	eGYHM, eTCaa, e30DK, eeP5v,
 	erzTA, eW90a,
 	evPSo, eQVpi,
+	eTxK7, eyYjW, e8xhx, elaoZ, eHvKw,
+	eVWtx, eti3G, eaIhk, e8cQ1, eGRlP,
+	eShXF, ewpgG,
+	eYojB, ely2Q, eOnNw,
 	etO9p, exmdw, ezTEc, eIkAs, eJCvO, eXZh2, eXWyP, e9k9n,
 	eeVsJ,
 	e4Fbv,
+	emrqU,
 	erXRE, eNc7w,
 	eCU9h,
 	ewC2r, eTmWt, e8DNT, e88iT,
@@ -156,6 +169,8 @@ var eIAYM,
 	eqFLW,
 	ejfig,
 	efT1S, eWTjo,
+	etRjT, eReqg,
+	egfE3, ejHKK,
 	eP1cN, ejlC6, eBhxb, eS1xQ,
 	euPT3,
 	eYWJV, eTXZ5,
@@ -189,7 +204,7 @@ var eIAYM,
 	edmj1, eqM05, eVK1u, eJzC1,
 	etmxC, eNBIu,
 	e4wiu, eAxqH, eB853,
-	eqekW, eNSFe, eFYlL, eNym3, ecOET, eBrFj,
+	eqekW, eNSFe, eFYlL, eNym3, ecOET, eBrFj, eJPRQ, esAcg,
 	eFTuc,
 	erwOy,
 	eEARB, eqClp, eo7Pq, edjUb,
@@ -223,6 +238,7 @@ var eIAYM,
 	eKbe2,
 	eooAp,
 	eklId, eVHdT, ezmQZ,
+	eYEaS, eKQdI,
 	eJUuW,
 	evHUm, evGtC, eNziK,
 	eEqnl,
@@ -254,13 +270,17 @@ var eIAYM,
 	eSpc9,
 	ekTHE,
 	eSs62, e9Tkd,
+	eR154, eykGC, eqnnS, eGP6p, e9u4c, eUY8M, e0hXd,
+	eyQRw, e2CqB, eLjGP, eeVPn,
+	eGsDr,
+	esvAm,
 	evunP, eYgrR,
 	ealHZ,
 	egxzN, eZI7T, eQlUu, ena8v, eTMph, e21pd, eD0vq, eCHIu, e8JyT, eGhxJ, eUGMj, evFGa, ezr1Z, eM3Nb, ekFx5, eLONa, e36pB,
-	e31yq, eoLez, eaZwB, e3s3p, e7bYL, eMosw, e20Fz, eG9jM, ellI7, eXmRt, e6GNQ, en4tD, etVNV, e6J7A, eVqNs, eH0iE, eY8X0, eHrxq, eIXld, eD2mU,
+	e31yq, eoLez, eaZwB, e3s3p, e7bYL, eMosw, e20Fz, eG9jM, ellI7, eXmRt, e6GNQ, en4tD, eX2eH, eIS4h, etVNV, e6J7A, eVqNs, eH0iE, eY8X0, eHrxq, eIXld, eD2mU,
 	eVAmF, edfNN,
 	eBU3s, edgt1, erxey, ea5oL, ebYgE,
-	eDHEE, eFaFX, e9BiR, elzoy, ePjbl, e7GyA, eNS73, eaQQe, eHj2O, eo7cs, edufI, eW4C0, eAN0c,
+	eDHEE, eFaFX, e9BiR, elzoy, ePjbl, e7GyA, eNS73, eaQQe, eHj2O, eo7cs, edufI, eW4C0, eAN0c, ejxvB,
 	er294, e8jhX,
 	e5Mar, eHrpr,
 	e5ZFb, eN8Rw, eCUfH, e9Z2m, ecyux, egPua, elWmz,
@@ -290,6 +310,9 @@ var eIAYM,
 	egK67, eUbY7,
 	e4OlR, ecmSQ, e3KFM, eQNQe,
 	euTdg,
+	erQQO, eHcO3, etvtc,
+	eJwMH, eICqB,
+	eMzTo,
 	euws8,
 	ehkjM,
 	e4MaS, eWLHd,
@@ -349,7 +372,8 @@ var eIAYM,
 	eu4AZ,
 	ehvzK, eMUEi, eM0tX, eCpQw,
 	eSVbz, epv2M, eIkMC,
-	eOfYK, ed9Ix,
+	eOfYK, ed9Ix, eD5fK,
+	eKUWJ, ear4M, e9o3Y, eDrNV, eaSOQ,
 	eFV0Q,
 	ePRfU, eDEla, eJcO1, eObAB,
 	eXGPc, eqNoH,
@@ -401,7 +425,7 @@ var eIAYM,
 	evFRC, eDDyb,
 	e2i30, eoRvc,
 	erQZM, erTh6,
-	eZzgH, e9uyo, eGbEw, e45YM,
+	eZzgH, e9uyo, eGbEw, e45YM, eKuId,
 	e5KJw, eQruh, eLaBU, eD8og, edHOd, eFABd, e0OY5, e8z4d, eUGrM,
 	esrR1, efL1v,
 	exfsK, e1LJm, eLBb2, eEdiK, eKUtf, e3EV8, ebyB9,
@@ -437,7 +461,7 @@ var eIAYM,
 	epBYm, eWPoF, eNs5J,
 	eCeCw, eNfte, e4rQE,
 	eRzyp, epA0B, eKOpO,
-	eY5Zu, eismv, eChTg,
+	eY5Zu, eDKGA, eismv, eChTg,
 	eMVmY, e41bg, e1uOk,
 	ehTxW, ecWhG,
 	eafXZ, eXaSM,
@@ -555,6 +579,12 @@ var ik9uv = n("AddressListName")
 var icafM = n("AddressLists")
 var iPTen = n("AddressPageSize")
 var iLlww = n("AddressPrefix")
+var i6V7I = n("AgentCoreHarnessReplyEngine")
+var iEB0O = n("AgentCoreRuntimeReplyEngine")
+var ihRlE = n("AgentHarnessArn")
+var igGrt = n("AgentHarnessQualifier")
+var i9FSv = n("AgentRuntimeArn")
+var iRAQV = n("AgentRuntimeQualifier")
 var iSndH = n("Analysis")
 var iVLpc = n("AnalyzerArn")
 var ieM1H = n("Archive")
@@ -570,6 +600,7 @@ var iIRmn = n("ArchiveFilterConditions")
 var iFhI4 = n("ArchiveFilters")
 var iK1DJ = n("ArchiveId")
 var iN6KL = n("ArchiveIdString")
+var imoz5 = n("ArchiveMessageThread")
 var iEtE5 = n("ArchiveNameString")
 var i6S5q = n("ArchiveRetention")
 var ieyQm = n("ArchivesList")
@@ -578,9 +609,14 @@ var iWeUs = n("ArchiveStringEmailAttribute")
 var iGYHM = n("ArchiveStringExpression")
 var irzTA = n("ArchiveStringOperator")
 var ivPSo = n("ArchiveStringToEvaluate")
+var iTxK7 = n("ArchiveThreadLinkState")
+var iVWtx = n("ArchiveThreadMessage")
+var iShXF = n("ArchiveThreadMessageList")
+var iYojB = n("ArchiveThreadStatus")
 var itO9p = n("BounceAction")
 var ieVsJ = n("BounceMessage")
 var i4Fbv = n("CAContent")
+var imrqU = n("ConfigurationSetName")
 var irXRE = n("ConflictException")
 var iCU9h = n("CrlContent")
 var iwC2r = n("DeliverToMailboxAction")
@@ -589,6 +625,8 @@ var ibDjj = n("DiagnosticMessage")
 var iqFLW = n("DropAction")
 var ijfig = n("EmailAddress")
 var ifT1S = n("EmailReceivedHeadersList")
+var itRjT = n("EmailReferencesList")
+var igfE3 = n("EmailReplyToList")
 var iP1cN = n("Envelope")
 var iuPT3 = n("ErrorMessage")
 var iYWJV = n("ExportDestinationConfiguration")
@@ -656,6 +694,7 @@ var iNyb9 = n("KmsKeyArn")
 var iKbe2 = n("KmsKeyId")
 var iooAp = n("LambdaFunctionArn")
 var iklId = n("LambdaInvocationType")
+var iYEaS = n("LambdaReplyEngine")
 var iJUuW = n("LambdaRetryTimeMinutes")
 var ivHUm = n("MailFrom")
 var iEqnl = n("MaxMessageSizeBytes")
@@ -687,6 +726,10 @@ var iNreH = n("Relays")
 var iSpc9 = n("RelayServerName")
 var ikTHE = n("RelayServerPort")
 var iSs62 = n("ReplaceRecipientAction")
+var iR154 = n("ReplyAction")
+var iyQRw = n("ReplyEngine")
+var iGsDr = n("ReplyFromEmailAddress")
+var isvAm = n("ReplyRetryTimeMinutes")
 var ivunP = n("ResourceNotFoundException")
 var ialHZ = n("ResultField")
 var igxzN = n("RetentionPeriod")
@@ -723,6 +766,9 @@ var imjU3 = n("RuleNumberToEvaluate")
 var igK67 = n("Rules")
 var i4OlR = n("RuleSet")
 var iuTdg = n("RuleSetArn")
+var irQQO = n("RuleSetFilter")
+var iJwMH = n("RuleSetFilterKey")
+var iMzTo = n("RuleSetFilterValue")
 var iuws8 = n("RuleSetId")
 var ihkjM = n("RuleSetName")
 var i4MaS = n("RuleSets")
@@ -783,6 +829,7 @@ var iu4AZ = n("TrafficPolicyName")
 var ihvzK = n("TrustStore")
 var iSVbz = n("TrustStoreResponseOption")
 var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
 var iFV0Q = n("VpcEndpointId")
 var iPRfU = n("CreateAddonInstanceRequest")
 var iXGPc = n("CreateAddonInstanceResponse")
@@ -931,6 +978,8 @@ var m7cps = l(&sJG8o)
 var m5FLI = l(&sWPxx)
 var mQsg0 = l(&siofB, &sHyKN, &stqCT, &s9bn3, &s0YKE)
 var mcafM = l(&sJKyn)
+var m6V7I = l(&smsf6, &s9CrM)
+var mEB0O = l(&sWw35, &sNgWI)
 var mSndH = l(&suHB9, &skUw2)
 var meM1H = l(&sc8cM, &syDu5, &sUkxV, &sXzqR)
 var mn8IZ = l(&sD7Fb, &ssWG7)
@@ -941,18 +990,25 @@ var m67P6 = l(&sztFz)
 var mvdGU = l(&sd8oe, &sZW3r)
 var mIRmn = l(&sV6vV)
 var mFhI4 = l(&spXKE, &sPy4T)
+var mmoz5 = l(&soXIc, &s204b)
 var m6S5q = l(&slUe6)
 var meyQm = l(&smcRW)
 var m6Hfs = l(&so5U5, &sXWfD)
-var mWeUs = l(&sB94E, &sowDY, &sx9zE, &sBHzn, &sL81o, &sIw1l)
+var mWeUs = lh(&hWeUs, &sB94E, &sowDY, &sx9zE, &sBHzn, &sTLXB, &siJ1R, &svQrC, &sNJrn, &sL81o, &sIw1l)
 var mGYHM = l(&sTCaa, &s30DK, &seP5v)
 var mrzTA = l(&sW90a)
 var mvPSo = l(&sQVpi)
+var mTxK7 = l(&syYjW, &s8xhx, &slaoZ, &sHvKw)
+var mVWtx = l(&sti3G, &saIhk, &s8cQ1, &sGRlP)
+var mShXF = l(&swpgG)
+var mYojB = l(&sly2Q, &sOnNw)
 var mtO9p = l(&sxmdw, &szTEc, &sIkAs, &sJCvO, &sXZh2, &sXWyP, &s9k9n)
 var mrXRE = l(&sNc7w)
 var mwC2r = l(&sTmWt, &s8DNT, &s88iT)
 var mlMbZ = l(&sLk7G, &sAyiq, &szsmJ, &sd50m)
 var mfT1S = l(&sWTjo)
+var mtRjT = l(&sReqg)
+var mgfE3 = l(&sjHKK)
 var mP1cN = l(&sjlC6, &sBhxb, &sS1xQ)
 var mYWJV = l(&sTXZ5)
 var mOnxu = l(&sWJsw, &sbwHW, &sd1OH, &si70n, &sNsFQ, &sjU6I)
@@ -978,7 +1034,7 @@ var mKaxA = l(&s9yYX)
 var mdmj1 = l(&sqM05, &sVK1u, &sJzC1)
 var mtmxC = l(&sNBIu)
 var m4wiu = l(&sAxqH, &sB853)
-var mqekW = l(&sNSFe, &sFYlL, &sNym3, &scOET, &sBrFj)
+var mqekW = l(&sNSFe, &sFYlL, &sNym3, &scOET, &sBrFj, &sJPRQ, &ssAcg)
 var mEARB = l(&sqClp, &so7Pq, &sdjUb)
 var m1IOg = l(&s7GLf, &sUezY, &s5Uj7)
 var mJLr9 = l(&shIC9, &sowZH, &sTyHV)
@@ -1000,6 +1056,7 @@ var mpg7S = l(&sxWyE, &s8RdT)
 var m17o9 = l(&sNyGE)
 var mw2y9 = l(&saZaf)
 var mklId = l(&sVHdT, &szmQZ)
+var mYEaS = l(&sKQdI)
 var mvHUm = l(&svGtC, &sNziK)
 var mz7KD = l(&sS8lj, &sYQIc, &s2ZPb)
 var mfr1t = lh(&hfr1t, &sLFIx, &sfK6z, &sP3Gm, &sPBGd, &sqqIk, &s4Js1, &smN4v, &sx6Ny, &sncyf, &sC4F5, &swxoW, &s4fKn, &sxubQ)
@@ -1016,12 +1073,14 @@ var mwHfQ = l(&s5Gm0, &sk4HC, &sprTk)
 var m57Cw = l(&s1weR, &sB5Bf)
 var mNreH = l(&sPjFB)
 var mSs62 = l(&s9Tkd)
+var mR154 = l(&sykGC, &sqnnS, &sGP6p, &s9u4c, &sUY8M, &s0hXd)
+var myQRw = l(&s2CqB, &sLjGP, &seVPn)
 var mvunP = l(&sYgrR)
 var mgxzN = lh(&hgxzN, &sZI7T, &sQlUu, &sna8v, &sTMph, &s21pd, &sD0vq, &sCHIu, &s8JyT, &sGhxJ, &sUGMj, &svFGa, &szr1Z, &sM3Nb, &skFx5, &sLONa, &s36pB)
-var m31yq = lh(&h31yq, &soLez, &saZwB, &s3s3p, &s7bYL, &sMosw, &s20Fz, &sG9jM, &sllI7, &sXmRt, &s6GNQ, &sn4tD, &stVNV, &s6J7A, &sVqNs, &sH0iE, &sY8X0, &sHrxq, &sIXld, &sD2mU)
+var m31yq = lh(&h31yq, &soLez, &saZwB, &s3s3p, &s7bYL, &sMosw, &s20Fz, &sG9jM, &sllI7, &sXmRt, &s6GNQ, &sn4tD, &sX2eH, &sIS4h, &stVNV, &s6J7A, &sVqNs, &sH0iE, &sY8X0, &sHrxq, &sIXld, &sD2mU)
 var mVAmF = l(&sdfNN)
 var mBU3s = l(&sdgt1, &srxey, &sa5oL, &sbYgE)
-var mDHEE = lh(&hDHEE, &sFaFX, &s9BiR, &slzoy, &sPjbl, &s7GyA, &sNS73, &saQQe, &sHj2O, &so7cs, &sdufI, &sW4C0, &sAN0c)
+var mDHEE = lh(&hDHEE, &sFaFX, &s9BiR, &slzoy, &sPjbl, &s7GyA, &sNS73, &saQQe, &sHj2O, &so7cs, &sdufI, &sW4C0, &sAN0c, &sjxvB)
 var mr294 = l(&s8jhX)
 var m5Mar = l(&sHrpr)
 var m5ZFb = l(&sN8Rw, &sCUfH, &s9Z2m, &scyux, &sgPua, &slWmz)
@@ -1048,6 +1107,8 @@ var mGSH7 = l(&sCoH9, &sfeax, &sjNxD, &s07LQ, &sgQ7w, &sxy9r)
 var mmjU3 = l(&syE1I)
 var mgK67 = l(&sUbY7)
 var m4OlR = l(&scmSQ, &s3KFM, &sQNQe)
+var mrQQO = l(&sHcO3, &stvtc)
+var mJwMH = l(&sICqB)
 var m4MaS = l(&sWLHd)
 var mSntt = l(&sauBc, &sYUZ5, &sFTEC, &sjjim, &s3IOE, &sVg7D, &sEGiI, &sqNwt)
 var mQALp = l(&sNEUK, &sNEfr, &sOTXs)
@@ -1085,7 +1146,8 @@ var m0idw = l(&suVjL, &slA1v, &s8kH1)
 var m5LTG = l(&sC3fj)
 var mhvzK = l(&sMUEi, &sM0tX, &sCpQw)
 var mSVbz = l(&spv2M, &sIkMC)
-var mOfYK = l(&sd9Ix)
+var mOfYK = l(&sd9Ix, &sD5fK)
+var mKUWJ = l(&sar4M, &s9o3Y, &sDrNV, &saSOQ)
 var mPRfU = l(&sDEla, &sJcO1, &sObAB)
 var mXGPc = l(&sqNoH)
 var m4Czq = l(&sPMAr, &sY6P7, &sQYuo)
@@ -1127,7 +1189,7 @@ var mMiRI = l(&sUgEn)
 var mvFRC = l(&sDDyb)
 var m2i30 = l(&soRvc)
 var mrQZM = l(&srTh6)
-var mZzgH = l(&s9uyo, &sGbEw, &s45YM)
+var mZzgH = l(&s9uyo, &sGbEw, &s45YM, &sKuId)
 var m5KJw = l(&sQruh, &sLaBU, &sD8og, &sdHOd, &sFABd, &s0OY5, &s8z4d, &sUGrM)
 var msrR1 = l(&sfL1v)
 var mxfsK = l(&s1LJm, &sLBb2, &sEdiK, &sKUtf, &s3EV8, &sbyB9)
@@ -1163,7 +1225,7 @@ var m3dTw = l(&sLUZJ, &suiAn, &soG23, &srrbn)
 var mpBYm = l(&sWPoF, &sNs5J)
 var mCeCw = l(&sNfte, &s4rQE)
 var mRzyp = l(&spA0B, &sKOpO)
-var mY5Zu = l(&sismv, &sChTg)
+var mY5Zu = l(&sDKGA, &sismv, &sChTg)
 var mMVmY = l(&s41bg, &s1uOk)
 var mhTxW = l(&scWhG)
 var mafXZ = l(&sXaSM)
@@ -1186,6 +1248,10 @@ var mwQUA = l(&sEg4R, &sTmll, &sYZST, &s1hmW, &s4w0v)
 var mMeNW = l(&sbjJ6, &s5V8X, &sm1sM)
 var mtREh = l(&sJr2r, &sEIO3, &s0GEA, &sTGBi, &sdkOh)
 
+var hWeUs = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 0, 10, 4, 0, 0, 0, 0, 3, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
+	9, 6, 2, 5, 0, 0, 1, 0,
+}}
 var hdilA = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	6, 9, 0, 11, 3, 0, 0, 5, 0, 1, 10, 0, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 12, 0,
 	0, 0, 0, 0, 0, 7, 0, 8,
@@ -1198,13 +1264,13 @@ var hgxzN = smithy.MemberHash{Seed: 69, Slots: []uint16{
 	0, 0, 10, 0, 5, 0, 2, 13, 0, 0, 11, 6, 0, 4, 0, 0, 0, 3, 0, 0, 0, 9, 16, 0,
 	15, 14, 12, 7, 0, 0, 1, 8,
 }}
-var h31yq = smithy.MemberHash{Seed: 17, Slots: []uint16{
-	0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 11, 13, 15, 0, 3, 0, 17, 4, 0, 0, 0, 0, 0,
-	0, 0, 19, 0, 0, 7, 0, 0, 0, 18, 0, 1, 0, 0, 10, 16, 5, 0, 0, 0, 0, 12, 0, 2,
-	0, 9, 0, 0, 0, 0, 0, 0, 0, 14, 6, 0, 0, 0, 0, 0,
+var h31yq = smithy.MemberHash{Seed: 72, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 14, 3, 21, 0, 0, 0,
+	13, 0, 0, 0, 0, 8, 0, 0, 11, 0, 0, 5, 20, 0, 16, 7, 0, 0, 0, 4, 0, 0, 0, 0,
+	0, 1, 0, 18, 2, 0, 0, 19, 15, 0, 12, 0, 9, 10, 17, 0,
 }}
 var hDHEE = smithy.MemberHash{Seed: 13, Slots: []uint16{
-	4, 0, 0, 0, 0, 0, 10, 0, 12, 0, 0, 6, 11, 1, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0,
+	4, 13, 0, 0, 0, 0, 10, 0, 12, 0, 0, 6, 11, 1, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0,
 	2, 0, 9, 7, 0, 0, 0, 8,
 }}
 var hMeqc = smithy.MemberHash{Seed: 2, Slots: []uint16{
@@ -1328,6 +1394,16 @@ var scafM = s(&icafM, &mcafM, nil, kL, &ecafM)
 var sJKyn = f("member", &iQsg0, &mQsg0, nil, kT, &eJKyn)
 var sPTen = s(&iPTen, nil, nil, ki, &ePTen)
 var sLlww = s(&iLlww, nil, &t2, ks, &eLlww)
+var s6V7I = s(&i6V7I, &m6V7I, nil, kT, &e6V7I)
+var smsf6 = f("AgentHarnessArn", &ihRlE, nil, nil, ks, &emsf6)
+var s9CrM = f("HarnessQualifier", &igGrt, nil, nil, ks, &e9CrM)
+var sEB0O = s(&iEB0O, &mEB0O, nil, kT, &eEB0O)
+var sWw35 = f("AgentRuntimeArn", &i9FSv, nil, nil, ks, &eWw35)
+var sNgWI = f("RuntimeQualifier", &iRAQV, nil, nil, ks, &eNgWI)
+var shRlE = s(&ihRlE, nil, nil, ks, &ehRlE)
+var sgGrt = s(&igGrt, nil, nil, ks, &egGrt)
+var s9FSv = s(&i9FSv, nil, nil, ks, &e9FSv)
+var sRAQV = s(&iRAQV, nil, nil, ks, &eRAQV)
 var sSndH = s(&iSndH, &mSndH, nil, kT, &eSndH)
 var suHB9 = f("Analyzer", &iVLpc, nil, nil, ks, &euHB9)
 var skUw2 = f("ResultField", &ialHZ, nil, nil, ks, &ekUw2)
@@ -1362,6 +1438,9 @@ var spXKE = f("Include", &iIRmn, &mIRmn, nil, kL, &epXKE)
 var sPy4T = f("Unless", &iIRmn, &mIRmn, nil, kL, &ePy4T)
 var sK1DJ = s(&iK1DJ, nil, nil, ks, &eK1DJ)
 var sN6KL = s(&iN6KL, nil, nil, ks, &eN6KL)
+var smoz5 = s(&imoz5, &mmoz5, nil, kT, &emoz5)
+var soXIc = f("Status", &iYojB, &mYojB, nil, ke, &eoXIc)
+var s204b = f("Messages", &iShXF, &mShXF, nil, kL, &e204b)
 var sEtE5 = s(&iEtE5, nil, nil, ks, &eEtE5)
 var s6S5q = s(&i6S5q, &m6S5q, nil, kU, &e6S5q)
 var slUe6 = f("RetentionPeriod", &igxzN, &mgxzN, nil, ke, &elUe6)
@@ -1375,6 +1454,10 @@ var sB94E = f("TO", &pUnit, nil, nil, kT, &eB94E)
 var sowDY = f("FROM", &pUnit, nil, nil, kT, &eowDY)
 var sx9zE = f("CC", &pUnit, nil, nil, kT, &ex9zE)
 var sBHzn = f("SUBJECT", &pUnit, nil, nil, kT, &eBHzn)
+var sTLXB = f("MESSAGE_ID", &pUnit, nil, nil, kT, &eTLXB)
+var siJ1R = f("IN_REPLY_TO", &pUnit, nil, nil, kT, &eiJ1R)
+var svQrC = f("REFERENCES", &pUnit, nil, nil, kT, &evQrC)
+var sNJrn = f("REPLY_TO", &pUnit, nil, nil, kT, &eNJrn)
 var sL81o = f("ENVELOPE_TO", &pUnit, nil, nil, kT, &eL81o)
 var sIw1l = f("ENVELOPE_FROM", &pUnit, nil, nil, kT, &eIw1l)
 var sGYHM = s(&iGYHM, &mGYHM, nil, kT, &eGYHM)
@@ -1385,6 +1468,21 @@ var srzTA = s(&irzTA, &mrzTA, nil, ke, &erzTA)
 var sW90a = f("CONTAINS", &pUnit, nil, nil, kT, &eW90a)
 var svPSo = s(&ivPSo, &mvPSo, nil, kU, &evPSo)
 var sQVpi = f("Attribute", &iWeUs, &mWeUs, nil, ke, &eQVpi)
+var sTxK7 = s(&iTxK7, &mTxK7, nil, ke, &eTxK7)
+var syYjW = f("ROOT", &pUnit, nil, nil, kT, &eyYjW)
+var s8xhx = f("LINKED", &pUnit, nil, nil, kT, &e8xhx)
+var slaoZ = f("UNLINKED", &pUnit, nil, nil, kT, &elaoZ)
+var sHvKw = f("CONFLICT", &pUnit, nil, nil, kT, &eHvKw)
+var sVWtx = s(&iVWtx, &mVWtx, nil, kT, &eVWtx)
+var sti3G = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &eti3G)
+var saIhk = f("ParentArchivedMessageId", &ivsw8, nil, nil, ks, &eaIhk)
+var s8cQ1 = f("ReceivedTimestamp", &pTimestamp, nil, nil, kt, &e8cQ1)
+var sGRlP = f("LinkState", &iTxK7, &mTxK7, nil, ke, &eGRlP)
+var sShXF = s(&iShXF, &mShXF, nil, kL, &eShXF)
+var swpgG = f("member", &iVWtx, &mVWtx, nil, kT, &ewpgG)
+var sYojB = s(&iYojB, &mYojB, nil, ke, &eYojB)
+var sly2Q = f("COMPLETE", &pUnit, nil, nil, kT, &ely2Q)
+var sOnNw = f("TRUNCATED", &pUnit, nil, nil, kT, &eOnNw)
 var stO9p = s(&itO9p, &mtO9p, nil, kT, &etO9p)
 var sxmdw = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &exmdw)
 var szTEc = f("RoleArn", &iXW48, nil, nil, ks, &ezTEc)
@@ -1395,6 +1493,7 @@ var sXWyP = f("DiagnosticMessage", &ibDjj, nil, &t3, ks, &eXWyP)
 var s9k9n = f("Message", &ieVsJ, nil, &t3, ks, &e9k9n)
 var seVsJ = s(&ieVsJ, nil, &t2, ks, &eeVsJ)
 var s4Fbv = s(&i4Fbv, nil, &t2, ks, &e4Fbv)
+var smrqU = s(&imrqU, nil, nil, ks, &emrqU)
 var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
 var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
 var sCU9h = s(&iCU9h, nil, &t2, ks, &eCU9h)
@@ -1412,6 +1511,10 @@ var sqFLW = s(&iqFLW, nil, nil, kT, &eqFLW)
 var sjfig = s(&ijfig, nil, &t2, ks, &ejfig)
 var sfT1S = s(&ifT1S, &mfT1S, nil, kL, &efT1S)
 var sWTjo = f("member", &pString, nil, nil, ks, &eWTjo)
+var stRjT = s(&itRjT, &mtRjT, nil, kL, &etRjT)
+var sReqg = f("member", &pString, nil, nil, ks, &eReqg)
+var sgfE3 = s(&igfE3, &mgfE3, nil, kL, &egfE3)
+var sjHKK = f("member", &pString, nil, nil, ks, &ejHKK)
 var sP1cN = s(&iP1cN, &mP1cN, nil, kT, &eP1cN)
 var sjlC6 = f("Helo", &pString, nil, nil, ks, &ejlC6)
 var sBhxb = f("From", &pString, nil, nil, ks, &eBhxb)
@@ -1513,6 +1616,8 @@ var sFYlL = f("IngressPointId", &i66N8, nil, nil, ks, &eFYlL)
 var sNym3 = f("Status", &iZQJJ, &mZQJJ, nil, ke, &eNym3)
 var scOET = f("Type", &iuO4m, &muO4m, nil, ke, &ecOET)
 var sBrFj = f("ARecord", &iFTuc, nil, nil, ks, &eBrFj)
+var sJPRQ = f("RuleSetId", &iuws8, nil, nil, ks, &eJPRQ)
+var ssAcg = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &esAcg)
 var sFTuc = s(&iFTuc, nil, nil, ks, &eFTuc)
 var srwOy = s(&irwOy, nil, nil, ks, &erwOy)
 var sEARB = s(&iEARB, &mEARB, nil, kT, &eEARB)
@@ -1599,6 +1704,8 @@ var sooAp = s(&iooAp, nil, nil, ks, &eooAp)
 var sklId = s(&iklId, &mklId, nil, ke, &eklId)
 var sVHdT = f("EVENT", &pUnit, nil, nil, kT, &eVHdT)
 var szmQZ = f("REQUEST_RESPONSE", &pUnit, nil, nil, kT, &ezmQZ)
+var sYEaS = s(&iYEaS, &mYEaS, nil, kT, &eYEaS)
+var sKQdI = f("FunctionArn", &iooAp, nil, nil, ks, &eKQdI)
 var sJUuW = s(&iJUuW, nil, nil, ki, &eJUuW)
 var svHUm = s(&ivHUm, &mvHUm, nil, ke, &evHUm)
 var svGtC = f("REPLACE", &pUnit, nil, nil, kT, &evGtC)
@@ -1672,6 +1779,19 @@ var sSpc9 = s(&iSpc9, nil, nil, ks, &eSpc9)
 var skTHE = s(&ikTHE, nil, nil, ki, &ekTHE)
 var sSs62 = s(&iSs62, &mSs62, nil, kT, &eSs62)
 var s9Tkd = f("ReplaceWith", &iNxBt, &mNxBt, nil, kL, &e9Tkd)
+var sR154 = s(&iR154, &mR154, nil, kT, &eR154)
+var sykGC = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eykGC)
+var sqnnS = f("RoleArn", &iXW48, nil, nil, ks, &eqnnS)
+var sGP6p = f("Engine", &iyQRw, &myQRw, nil, kU, &eGP6p)
+var s9u4c = f("FromEmailAddress", &iGsDr, nil, &t3, ks, &e9u4c)
+var sUY8M = f("RetryTimeMinutes", &isvAm, nil, nil, ki, &eUY8M)
+var s0hXd = f("ConfigurationSetName", &imrqU, nil, nil, ks, &e0hXd)
+var syQRw = s(&iyQRw, &myQRw, nil, kU, &eyQRw)
+var s2CqB = f("Lambda", &iYEaS, &mYEaS, nil, kT, &e2CqB)
+var sLjGP = f("AgentCoreRuntime", &iEB0O, &mEB0O, nil, kT, &eLjGP)
+var seVPn = f("AgentCoreHarness", &i6V7I, &m6V7I, nil, kT, &eeVPn)
+var sGsDr = s(&iGsDr, nil, &t2, ks, &eGsDr)
+var ssvAm = s(&isvAm, nil, nil, ki, &esvAm)
 var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
 var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
 var salHZ = s(&ialHZ, nil, nil, ks, &ealHZ)
@@ -1704,6 +1824,8 @@ var sllI7 = f("MessageId", &pString, nil, nil, ks, &ellI7)
 var sXmRt = f("HasAttachments", &pBoolean, nil, nil, kz, &eXmRt)
 var s6GNQ = f("ReceivedHeaders", &ifT1S, &mfT1S, nil, kL, &e6GNQ)
 var sn4tD = f("InReplyTo", &pString, nil, nil, ks, &en4tD)
+var sX2eH = f("ReplyTo", &igfE3, &mgfE3, nil, kL, &eX2eH)
+var sIS4h = f("References", &itRjT, &mtRjT, nil, kL, &eIS4h)
 var stVNV = f("XMailer", &pString, nil, nil, ks, &etVNV)
 var s6J7A = f("XOriginalMailer", &pString, nil, nil, ks, &e6J7A)
 var sVqNs = f("XPriority", &pString, nil, nil, ks, &eVqNs)
@@ -1732,6 +1854,7 @@ var so7cs = f("DeliverToQBusiness", &ilMbZ, &mlMbZ, nil, kT, &eo7cs)
 var sdufI = f("PublishToSns", &iavsC, &mavsC, nil, kT, &edufI)
 var sW4C0 = f("Bounce", &itO9p, &mtO9p, nil, kT, &eW4C0)
 var sAN0c = f("InvokeLambda", &iw18q, &mw18q, nil, kT, &eAN0c)
+var sjxvB = f("Reply", &iR154, &mR154, nil, kT, &ejxvB)
 var sr294 = s(&ir294, &mr294, nil, kL, &er294)
 var s8jhX = f("member", &iDHEE, &mDHEE, nil, kU, &e8jhX)
 var s5Mar = s(&i5Mar, &m5Mar, nil, kL, &e5Mar)
@@ -1827,6 +1950,12 @@ var scmSQ = f("RuleSetId", &iuws8, nil, nil, ks, &ecmSQ)
 var s3KFM = f("RuleSetName", &ihkjM, nil, nil, ks, &e3KFM)
 var sQNQe = f("LastModificationDate", &pTimestamp, nil, nil, kt, &eQNQe)
 var suTdg = s(&iuTdg, nil, nil, ks, &euTdg)
+var srQQO = s(&irQQO, &mrQQO, nil, kM, &erQQO)
+var sHcO3 = f("key", &iJwMH, &mJwMH, nil, ke, &eHcO3)
+var stvtc = f("value", &iMzTo, nil, nil, ks, &etvtc)
+var sJwMH = s(&iJwMH, &mJwMH, nil, ke, &eJwMH)
+var sICqB = f("CONTAINS_ACTION_TYPE", &pUnit, nil, nil, kT, &eICqB)
+var sMzTo = s(&iMzTo, nil, nil, ks, &eMzTo)
 var suws8 = s(&iuws8, nil, nil, ks, &euws8)
 var shkjM = s(&ihkjM, nil, nil, ks, &ehkjM)
 var s4MaS = s(&i4MaS, &m4MaS, nil, kL, &e4MaS)
@@ -1977,6 +2106,12 @@ var spv2M = f("EXCLUDE", &pUnit, nil, nil, kT, &epv2M)
 var sIkMC = f("INCLUDE", &pUnit, nil, nil, kT, &eIkMC)
 var sOfYK = s(&iOfYK, &mOfYK, &t8, kT, &eOfYK)
 var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sar4M = f("SECRET_NOT_FOUND", &pUnit, nil, nil, kT, &ear4M)
+var s9o3Y = f("CANNOT_ACCESS_SECRET", &pUnit, nil, nil, kT, &e9o3Y)
+var sDrNV = f("CANNOT_DECRYPT_SECRET", &pUnit, nil, nil, kT, &eDrNV)
+var saSOQ = f("SECRET_HAS_INCORRECT_FORMAT", &pUnit, nil, nil, kT, &eaSOQ)
 var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
 var sPRfU = s(&iPRfU, &mPRfU, nil, kT, &ePRfU)
 var sDEla = f("ClientToken", &ieXvk, nil, nil, ks, &eDEla)
@@ -2135,6 +2270,7 @@ var sZzgH = s(&iZzgH, &mZzgH, nil, kT, &eZzgH)
 var s9uyo = f("MessageDownloadLink", &i23g8, nil, nil, ks, &e9uyo)
 var sGbEw = f("Metadata", &ifr1t, &mfr1t, nil, kT, &eGbEw)
 var s45YM = f("Envelope", &iP1cN, &mP1cN, nil, kT, &e45YM)
+var sKuId = f("Thread", &imoz5, &mmoz5, nil, kT, &eKuId)
 var s5KJw = s(&i5KJw, &m5KJw, nil, kT, &e5KJw)
 var sQruh = f("ArchiveId", &iN6KL, nil, nil, ks, &eQruh)
 var sLaBU = f("ArchiveName", &iEtE5, nil, nil, ks, &eLaBU)
@@ -2277,6 +2413,7 @@ var sRzyp = s(&iRzyp, &mRzyp, nil, kT, &eRzyp)
 var spA0B = f("Relays", &iNreH, &mNreH, nil, kL, &epA0B)
 var sKOpO = f("NextToken", &iMfLZ, nil, nil, ks, &eKOpO)
 var sY5Zu = s(&iY5Zu, &mY5Zu, nil, kT, &eY5Zu)
+var sDKGA = f("Filter", &irQQO, &mrQQO, nil, kM, &eDKGA)
 var sismv = f("NextToken", &iMfLZ, nil, nil, ks, &eismv)
 var sChTg = f("PageSize", &i8Rgu, nil, nil, ki, &eChTg)
 var sMVmY = s(&iMVmY, &mMVmY, nil, kT, &eMVmY)
@@ -2559,6 +2696,22 @@ var _AddressPageSize = &sPTen
 
 var _AddressPrefix = &sLlww
 
+var AgentCoreHarnessReplyEngine = &s6V7I
+var AgentCoreHarnessReplyEngine_AgentHarnessArn = &smsf6
+var AgentCoreHarnessReplyEngine_HarnessQualifier = &s9CrM
+
+var AgentCoreRuntimeReplyEngine = &sEB0O
+var AgentCoreRuntimeReplyEngine_AgentRuntimeArn = &sWw35
+var AgentCoreRuntimeReplyEngine_RuntimeQualifier = &sNgWI
+
+var _AgentHarnessArn = &shRlE
+
+var _AgentHarnessQualifier = &sgGrt
+
+var _AgentRuntimeArn = &s9FSv
+
+var _AgentRuntimeQualifier = &sRAQV
+
 var Analysis = &sSndH
 var Analysis_Analyzer = &suHB9
 var Analysis_ResultField = &skUw2
@@ -2608,6 +2761,10 @@ var _ArchiveId = &sK1DJ
 
 var _ArchiveIdString = &sN6KL
 
+var ArchiveMessageThread = &smoz5
+var ArchiveMessageThread_Status = &soXIc
+var ArchiveMessageThread_Messages = &s204b
+
 var _ArchiveNameString = &sEtE5
 
 var ArchiveRetention = &s6S5q
@@ -2625,6 +2782,10 @@ var ArchiveStringEmailAttribute_TO = &sB94E
 var ArchiveStringEmailAttribute_FROM = &sowDY
 var ArchiveStringEmailAttribute_CC = &sx9zE
 var ArchiveStringEmailAttribute_SUBJECT = &sBHzn
+var ArchiveStringEmailAttribute_MESSAGE_ID = &sTLXB
+var ArchiveStringEmailAttribute_IN_REPLY_TO = &siJ1R
+var ArchiveStringEmailAttribute_REFERENCES = &svQrC
+var ArchiveStringEmailAttribute_REPLY_TO = &sNJrn
 var ArchiveStringEmailAttribute_ENVELOPE_TO = &sL81o
 var ArchiveStringEmailAttribute_ENVELOPE_FROM = &sIw1l
 
@@ -2639,6 +2800,25 @@ var ArchiveStringOperator_CONTAINS = &sW90a
 var ArchiveStringToEvaluate = &svPSo
 var ArchiveStringToEvaluate_Attribute = &sQVpi
 
+var ArchiveThreadLinkState = &sTxK7
+var ArchiveThreadLinkState_ROOT = &syYjW
+var ArchiveThreadLinkState_LINKED = &s8xhx
+var ArchiveThreadLinkState_UNLINKED = &slaoZ
+var ArchiveThreadLinkState_CONFLICT = &sHvKw
+
+var ArchiveThreadMessage = &sVWtx
+var ArchiveThreadMessage_ArchivedMessageId = &sti3G
+var ArchiveThreadMessage_ParentArchivedMessageId = &saIhk
+var ArchiveThreadMessage_ReceivedTimestamp = &s8cQ1
+var ArchiveThreadMessage_LinkState = &sGRlP
+
+var _ArchiveThreadMessageList = &sShXF
+var _ArchiveThreadMessageList_member = &swpgG
+
+var ArchiveThreadStatus = &sYojB
+var ArchiveThreadStatus_COMPLETE = &sly2Q
+var ArchiveThreadStatus_TRUNCATED = &sOnNw
+
 var BounceAction = &stO9p
 var BounceAction_ActionFailurePolicy = &sxmdw
 var BounceAction_RoleArn = &szTEc
@@ -2651,6 +2831,8 @@ var BounceAction_Message = &s9k9n
 var _BounceMessage = &seVsJ
 
 var _CAContent = &s4Fbv
+
+var _ConfigurationSetName = &smrqU
 
 var ConflictException = &srXRE
 var ConflictException_Message = &sNc7w
@@ -2676,6 +2858,12 @@ var _EmailAddress = &sjfig
 
 var _EmailReceivedHeadersList = &sfT1S
 var _EmailReceivedHeadersList_member = &sWTjo
+
+var _EmailReferencesList = &stRjT
+var _EmailReferencesList_member = &sReqg
+
+var _EmailReplyToList = &sgfE3
+var _EmailReplyToList_member = &sjHKK
 
 var Envelope = &sP1cN
 var Envelope_Helo = &sjlC6
@@ -2811,6 +2999,8 @@ var IngressPoint_IngressPointId = &sFYlL
 var IngressPoint_Status = &sNym3
 var IngressPoint_Type = &scOET
 var IngressPoint_ARecord = &sBrFj
+var IngressPoint_RuleSetId = &sJPRQ
+var IngressPoint_TrafficPolicyId = &ssAcg
 
 var _IngressPointARecord = &sFTuc
 
@@ -2931,6 +3121,9 @@ var LambdaInvocationType = &sklId
 var LambdaInvocationType_EVENT = &sVHdT
 var LambdaInvocationType_REQUEST_RESPONSE = &szmQZ
 
+var LambdaReplyEngine = &sYEaS
+var LambdaReplyEngine_FunctionArn = &sKQdI
+
 var _LambdaRetryTimeMinutes = &sJUuW
 
 var MailFrom = &svHUm
@@ -3035,6 +3228,23 @@ var _RelayServerPort = &skTHE
 var ReplaceRecipientAction = &sSs62
 var ReplaceRecipientAction_ReplaceWith = &s9Tkd
 
+var ReplyAction = &sR154
+var ReplyAction_ActionFailurePolicy = &sykGC
+var ReplyAction_RoleArn = &sqnnS
+var ReplyAction_Engine = &sGP6p
+var ReplyAction_FromEmailAddress = &s9u4c
+var ReplyAction_RetryTimeMinutes = &sUY8M
+var ReplyAction_ConfigurationSetName = &s0hXd
+
+var ReplyEngine = &syQRw
+var ReplyEngine_Lambda = &s2CqB
+var ReplyEngine_AgentCoreRuntime = &sLjGP
+var ReplyEngine_AgentCoreHarness = &seVPn
+
+var _ReplyFromEmailAddress = &sGsDr
+
+var _ReplyRetryTimeMinutes = &ssvAm
+
 var ResourceNotFoundException = &svunP
 var ResourceNotFoundException_Message = &sYgrR
 
@@ -3070,6 +3280,8 @@ var Row_MessageId = &sllI7
 var Row_HasAttachments = &sXmRt
 var Row_ReceivedHeaders = &s6GNQ
 var Row_InReplyTo = &sn4tD
+var Row_ReplyTo = &sX2eH
+var Row_References = &sIS4h
 var Row_XMailer = &stVNV
 var Row_XOriginalMailer = &s6J7A
 var Row_XPriority = &sVqNs
@@ -3101,6 +3313,7 @@ var RuleAction_DeliverToQBusiness = &so7cs
 var RuleAction_PublishToSns = &sdufI
 var RuleAction_Bounce = &sW4C0
 var RuleAction_InvokeLambda = &sAN0c
+var RuleAction_Reply = &sjxvB
 
 var _RuleActions = &sr294
 var _RuleActions_member = &s8jhX
@@ -3225,6 +3438,15 @@ var RuleSet_RuleSetName = &s3KFM
 var RuleSet_LastModificationDate = &sQNQe
 
 var _RuleSetArn = &suTdg
+
+var _RuleSetFilter = &srQQO
+var _RuleSetFilter_key = &sHcO3
+var _RuleSetFilter_value = &stvtc
+
+var RuleSetFilterKey = &sJwMH
+var RuleSetFilterKey_CONTAINS_ACTION_TYPE = &sICqB
+
+var _RuleSetFilterValue = &sMzTo
 
 var _RuleSetId = &suws8
 
@@ -3435,6 +3657,13 @@ var TrustStoreResponseOption_INCLUDE = &sIkMC
 
 var ValidationException = &sOfYK
 var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_SECRET_NOT_FOUND = &sar4M
+var ValidationExceptionReason_CANNOT_ACCESS_SECRET = &s9o3Y
+var ValidationExceptionReason_CANNOT_DECRYPT_SECRET = &sDrNV
+var ValidationExceptionReason_SECRET_HAS_INCORRECT_FORMAT = &saSOQ
 
 var _VpcEndpointId = &sFV0Q
 
@@ -3645,6 +3874,7 @@ var GetArchiveMessageResponse = &sZzgH
 var GetArchiveMessageResponse_MessageDownloadLink = &s9uyo
 var GetArchiveMessageResponse_Metadata = &sGbEw
 var GetArchiveMessageResponse_Envelope = &s45YM
+var GetArchiveMessageResponse_Thread = &sKuId
 
 var GetArchiveResponse = &s5KJw
 var GetArchiveResponse_ArchiveId = &sQruh
@@ -3823,6 +4053,7 @@ var ListRelaysResponse_Relays = &spA0B
 var ListRelaysResponse_NextToken = &sKOpO
 
 var ListRuleSetsRequest = &sY5Zu
+var ListRuleSetsRequest_Filter = &sDKGA
 var ListRuleSetsRequest_NextToken = &sismv
 var ListRuleSetsRequest_PageSize = &sChTg
 

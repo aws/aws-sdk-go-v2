@@ -10,6 +10,9 @@ import (
 )
 
 // Cancels an existing membership.
+//
+// When you cancel a membership, it will be closed immediately. You will lose
+// access to all membership features and services right away.
 func (c *Client) CancelMembership(ctx context.Context, params *CancelMembershipInput, optFns ...func(*Options)) (*CancelMembershipOutput, error) {
 	if params == nil {
 		params = &CancelMembershipInput{}
@@ -27,8 +30,7 @@ func (c *Client) CancelMembership(ctx context.Context, params *CancelMembershipI
 
 type CancelMembershipInput struct {
 
-	// Required element used in combination with CancelMembershipRequest to identify
-	// the membership ID to cancel.
+	// The unique identifier of the membership to cancel.
 	//
 	// This member is required.
 	MembershipId *string
@@ -50,8 +52,7 @@ func (v *CancelMembershipInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type CancelMembershipOutput struct {
 
-	// The response element providing responses for requests to
-	// CancelMembershipRequest.
+	// The unique identifier of the membership that was canceled.
 	//
 	// This member is required.
 	MembershipId *string

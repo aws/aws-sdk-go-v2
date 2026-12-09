@@ -558,6 +558,40 @@ func (v *ApplicationSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Configures how long artifacts from failed pipeline executions are retained.
+type ArtifactsPersistenceConfiguration struct {
+
+	// The number of hours to retain artifacts from a failed pipeline execution.
+	// Specify 0 to delete artifacts when the execution fails.
+	//
+	// This member is required.
+	FailedExecutionRetentionInHours *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ArtifactsPersistenceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ArtifactsPersistenceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ArtifactsPersistenceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailedExecutionRetentionInHours != nil {
+		s.WriteInt32(schemas.ArtifactsPersistenceConfiguration_failedExecutionRetentionInHours, *v.FailedExecutionRetentionInHours)
+	}
+}
+func (v *ArtifactsPersistenceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ArtifactsPersistenceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ArtifactsPersistenceConfiguration_failedExecutionRetentionInHours:
+			v.FailedExecutionRetentionInHours = new(int32)
+			return d.ReadInt32(schemas.ArtifactsPersistenceConfiguration_failedExecutionRetentionInHours, v.FailedExecutionRetentionInHours)
+		}
+		return nil
+	})
+}
+
 // A filter used to match data bindings based on a specific asset. This filter
 // identifies all computation models referencing a particular asset in their data
 // bindings.
@@ -5061,6 +5095,10 @@ type ComputeNodeExecutionDetails struct {
 	// This member is required.
 	TaskVersion *string
 
+	// The attempt number for this compute node execution. The first attempt is 1, and
+	// the value increases each time the compute node is re-driven.
+	AttemptNumber *int32
+
 	// The time the compute node execution completed, in Unix epoch time.
 	EndTime *time.Time
 
@@ -5086,6 +5124,9 @@ func (v *ComputeNodeExecutionDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ComputeNodeExecutionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttemptNumber != nil {
+		s.WriteInt32(schemas.ComputeNodeExecutionDetails_attemptNumber, *v.AttemptNumber)
+	}
 	if v.ComputeNodeName != nil {
 		s.WriteString(schemas.ComputeNodeExecutionDetails_computeNodeName, *v.ComputeNodeName)
 	}
@@ -5122,6 +5163,9 @@ func (v *ComputeNodeExecutionDetails) SerializeMembers(s smithy.ShapeSerializer)
 func (v *ComputeNodeExecutionDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ComputeNodeExecutionDetails, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ComputeNodeExecutionDetails_attemptNumber:
+			v.AttemptNumber = new(int32)
+			return d.ReadInt32(schemas.ComputeNodeExecutionDetails_attemptNumber, v.AttemptNumber)
 		case schemas.ComputeNodeExecutionDetails_computeNodeName:
 			v.ComputeNodeName = new(string)
 			return d.ReadString(schemas.ComputeNodeExecutionDetails_computeNodeName, v.ComputeNodeName)

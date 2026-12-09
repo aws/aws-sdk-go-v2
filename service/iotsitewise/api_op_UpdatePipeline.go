@@ -44,6 +44,10 @@ type UpdatePipelineInput struct {
 	// This member is required.
 	WorkspaceName *string
 
+	// Updated configuration for retaining artifacts from failed executions. If
+	// omitted, the existing configuration is preserved.
+	ArtifactsPersistenceConfiguration *types.ArtifactsPersistenceConfiguration
+
 	// Updated list of compute nodes forming the pipeline DAG.
 	Computations []types.ComputeNode
 
@@ -63,6 +67,11 @@ func (v *UpdatePipelineInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdatePipelineInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArtifactsPersistenceConfiguration != nil {
+		s.WriteStruct(schemas.UpdatePipelineRequest_artifactsPersistenceConfiguration)
+		v.ArtifactsPersistenceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Computations != nil {
 		serializeComputeNodeList(s, schemas.UpdatePipelineRequest_computations, v.Computations)
 	}

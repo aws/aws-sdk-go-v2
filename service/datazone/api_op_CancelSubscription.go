@@ -103,6 +103,9 @@ type CancelSubscriptionOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The default location in which grants for this subscription are fulfilled.
+	DefaultSubscribedLocation *types.SubscribedLocation
+
 	// Specifies whether the permissions to the asset are retained after the
 	// subscription is cancelled.
 	RetainPermissions *bool
@@ -132,6 +135,11 @@ func (v *CancelSubscriptionOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreatedBy != nil {
 		s.WriteString(schemas.CancelSubscriptionOutput_createdBy, *v.CreatedBy)
+	}
+	if v.DefaultSubscribedLocation != nil {
+		s.WriteStruct(schemas.CancelSubscriptionOutput_defaultSubscribedLocation)
+		v.DefaultSubscribedLocation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.CancelSubscriptionOutput_domainId, *v.DomainId)
@@ -172,6 +180,9 @@ func (v *CancelSubscriptionOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.CancelSubscriptionOutput_createdBy:
 			v.CreatedBy = new(string)
 			return d.ReadString(schemas.CancelSubscriptionOutput_createdBy, v.CreatedBy)
+		case schemas.CancelSubscriptionOutput_defaultSubscribedLocation:
+			v.DefaultSubscribedLocation = &types.SubscribedLocation{}
+			return v.DefaultSubscribedLocation.Deserialize(d)
 		case schemas.CancelSubscriptionOutput_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.CancelSubscriptionOutput_domainId, v.DomainId)

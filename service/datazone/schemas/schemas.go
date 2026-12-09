@@ -954,6 +954,7 @@ var euyAc,
 	eVHWM, enuJG,
 	eQrJ9, ev6GL, erMwM,
 	eY0Zb, eRjkW,
+	eMums, em4ac, e8nvE,
 	eaqWY, ejn6F, ezw6z, eKM60, ei8Xn,
 	eoxCO, ethFa, eevrC, ebukT, e9Nim,
 	e9ZNC, edVw2,
@@ -968,15 +969,15 @@ var euyAc,
 	ewT33, eLHB8, e1ltR, ev4Sm, eFGKG, e18dT, est5I, eHXR5,
 	efdgT, eq2Zy,
 	erIaA, ed2Pt, elnon, ejw8H, eZdj9, eIXgj, e9IAr, eXYH1, eDmaO,
-	eaGSU, e7Hzk, evVBd, ePwja, eB5pB, emzb4, eKQkX, eaGvm, euKot, eNDVp, eOc7q, eEwT0, eTB62,
+	eaGSU, e7Hzk, evVBd, ePwja, eB5pB, emzb4, eKQkX, eaGvm, euKot, eNDVp, eOc7q, eEwT0, eMM8J, eYqM0, eTB62,
 	exs3k,
 	egbK7,
 	ewrY1, ed56M,
 	eX39w, eJKFi, eSAYj, e5XRI,
-	eYc2G, eJgDF, e0TJt, eVfuN, eX3SL, eUGny, e9sIS, eRYfA, ecC1e, e9b82, eHMgl, eFb9V, edQlI, eimOm, ejEGe,
+	eYc2G, eJgDF, e0TJt, eVfuN, eX3SL, eUGny, e9sIS, eRYfA, ecC1e, e9b82, eHMgl, eFb9V, edQlI, eimOm, ejEGe, eNiK3,
 	ehCZR, eHomV,
 	e0gBh, eCINj, eYusW, e3vpa,
-	efi4R, epm5P, e6YJa, eEtlL, eLEbl, evpwY, eNGqm, eLXye, ek7dS, ezs1p, e2GHJ, eaR53,
+	efi4R, epm5P, e6YJa, eEtlL, eLEbl, evpwY, eNGqm, eLXye, ek7dS, ezs1p, e2GHJ, eaR53, eeTPU,
 	etLqf, eCC7J, e6pUl,
 	ecQTd, eNMxC,
 	ehzA7,
@@ -1049,7 +1050,7 @@ var euyAc,
 	eWpE0, eu9tT, enx6R, eBq3T, eAx87, eioJ5, eRKLu,
 	elGi0, ep8Y1, eX6E6, eyMTb,
 	enrnb, eZp1B, eXQRO, euyWT, eHlp6, ehami,
-	eRM5i, egApj, eBlv7, e7DBP, eXKAy, eSy40, eUe8i, eszTn, eybDU, eRlFo, eChpN, eLZNl, eGlhZ, eW9YE, eN6LA,
+	eRM5i, egApj, eBlv7, e7DBP, eXKAy, eSy40, eUe8i, eszTn, eybDU, eRlFo, eChpN, eLZNl, eGlhZ, eW9YE, eN6LA, eFWQJ,
 	egWDg, elYfW, e2Cex, e0WOL, ekeQw, eLpNS,
 	ee3Kb,
 	eGT3L, e1kZE, e5y9V, e8LgT, eKji5, esG17, eIJ1T, eWuyO,
@@ -1065,7 +1066,7 @@ var euyAc,
 	ev5LA, eY2Cz, ehP3f,
 	erK0J,
 	eEQ8G, eFyXY, eMMfm,
-	e1z29, eos4w, eorpn, ea2mf, eap0x, eugqE, e8Mpp, egDb2, e27on, eM6HW, e1Qrm, eDkyn,
+	e1z29, eos4w, eorpn, ea2mf, eap0x, eugqE, e8Mpp, egDb2, e27on, eM6HW, e1Qrm, eDkyn, emfwK,
 	efD0r, erLTo, eJOmn, e6Zra, eC7ro, ehxql,
 	e92Wn, ekwtH, eD1CD, ePntD, eA6tq, eyxht, eA31U, ePYO0, edF8A, eCNK0, e8jyj, eMziQ,
 	eLFpz, e6N52, ejPh0, ew0Gl, ehi6T, eImVH, e6tFq,
@@ -1118,10 +1119,10 @@ var euyAc,
 	eaUqs, eUlmF, etY7S, eS1TQ, eUBHZ, e9RSK, edKrg, ejI76, e8cAR, ehLhk, eScY4, e3ubt, eAvQ5, e1zwR,
 	eAHoD, e0Nwa, e4oXw, egeIT, ewitu, eJIvc, eT7jK, eAPbK, ew9rZ,
 	ep7ZC, evdxT, ejkCF, eoiDN, eX7IJ, eE8TU, eyZAO, eiUlA, euaOB, euzOk, eiMiV, eQUTt,
-	e8Fxr, e2jXS, eamaQ, erYZE, eIaXO, eESwZ, eqrCo,
-	e0OTS, eB3dx, edJv5, ecQHt, es3yG, ejOXu, eRSzf, epQ4M, ev5CW, ePk4p, egU2H, elYtD, eBbys,
-	ebrXV, e9cwE, enWVS, e55yD, eiZkM, e4WN7, eOtpt, e0VfD, e5Oxv,
-	eAT8B, exLID, exAf8, eczUO, eMqJn, ekiQU, eIq4J, eZgy1, e63mP, e27Si, eBBIy, eTQx0, e5Q14, eUZ0V, ef0bL,
+	e8Fxr, e2jXS, eamaQ, erYZE, eIaXO, eESwZ, eqrCo, e4bpx, esB4o,
+	e0OTS, eB3dx, edJv5, ecQHt, es3yG, ejOXu, eRSzf, epQ4M, ev5CW, ePk4p, egU2H, elYtD, e9TyR, e6Ijm, eBbys,
+	ebrXV, e9cwE, enWVS, e55yD, eiZkM, e4WN7, eOtpt, e0VfD, e5Oxv, edsjY,
+	eAT8B, exLID, exAf8, eczUO, eMqJn, ekiQU, eIq4J, eZgy1, e63mP, e27Si, eBBIy, eTQx0, e5Q14, eUZ0V, ef0bL, eHfyp,
 	e1Grp, eyUrS, eAw0g, eRWiN, el8Y9, eec9S, eglmw, eKZYx, efHkl, eaLRS, egsln, etMjP,
 	eHV7W, eGXzJ, eiQ2A, eocZM, eXrH1, eh4SR, e5ArH, eMIps, efwrL, eEiYr, eOTMV, edDP0, eDExq, e2sa1, emKp4, ewqx0, esS54,
 	eUjl5, esMe5, ehZKd, eqTRe, eGqUI, eZbgR,
@@ -1174,7 +1175,7 @@ var euyAc,
 	euKUp, exGuS, emzQM,
 	ei0Pw,
 	ePa7B, etbaP, eTYk9,
-	eNrRl, eHVqN, ejvBS, eckUc, eB0pu, e3aaj, e8hsJ, e42G8, eMa7J, eDIL2, etBiG, ehD62, efe1K,
+	eNrRl, eHVqN, ejvBS, eckUc, eB0pu, e3aaj, e8hsJ, e42G8, eMa7J, eDIL2, etBiG, ehD62, e3wRR, e4mev, efe1K,
 	eW4XW, e0wAc, esxZO,
 	eGvyS, e6ZKW, eCMIk, eLWxt,
 	eJhwk, eEuFI, efp0m, erMbd, eGFOk, eEgmQ,
@@ -1252,11 +1253,11 @@ var euyAc,
 	euOph, eHVmi, eWD98, el3b5,
 	eVr2t, eSF7C, eJmY1, ePThE, eoQ65, eF1K6, e2orE, eLXZm, eEcvX, e9oBc, eKJQ2, elABX, eIFFo, e79cp, eMFKv,
 	ec1WY, eICBx, eH7z9,
-	ek43G, eEdUi, egfjy, e9stA, evCF8, eVChj, eGSA3, ev5pt, eFbiw, ebNXv, exeF0, eB4QR, ebsBC,
+	ek43G, eEdUi, egfjy, e9stA, evCF8, eVChj, eGSA3, ev5pt, eFbiw, ebNXv, exeF0, eB4QR, e2Xb1, eywOk, ebsBC,
 	eSKxc, e2jon, exuYE,
-	ej8av, eH1Hm, eAeLN, ef6cO, eVnu5, eCbWO, e05g1, eQoPH, eecVG, eQP0p, eMuZZ, e6rTN,
+	ej8av, eH1Hm, eAeLN, ef6cO, eVnu5, eCbWO, e05g1, eQoPH, eecVG, eQP0p, eMuZZ, e6rTN, eCATo,
 	etdVb, e3L7K, ewKNG,
-	ebd3M, eY4Gy, enKjd, eKb68, ejuXq, eIoqm, emINI, e3MUC, e0iuo, eJM7S, eWvRO, eeLNh, eAGgV, epUjg, eIC1n,
+	ebd3M, eY4Gy, enKjd, eKb68, ejuXq, eIoqm, emINI, e3MUC, e0iuo, eJM7S, eWvRO, eeLNh, eAGgV, epUjg, eIC1n, eaSJa,
 	egF2s, ebWv4, eyQj0, eHQk4,
 	evZ7r, eTmPn, eiOb2, eBpcZ, eLYHs, elWIJ, e6c0b, ecWR3, eJ8tb, ebD59, eU06c, e9fYp, eugxo, eirG7, e0C24, ekJ1f, eAeNQ,
 	eQfer, eCz2Q, eC3G8, e8Jp6, eW0na, eUoUR,
@@ -1323,11 +1324,11 @@ var euyAc,
 	e8Udf, ealpL, eeJuj,
 	eUhFz, eW1rv, erile, eE0Kv, e9Y16, ewCN3, eN5nF, eQmod, e8x0I, ev0vl, ej0Uz, eEn20,
 	egufS, etJRk, e03yZ,
-	ezEbV, eGvQf, e3vDJ, equDv, e9OQQ, enLHu, eqSCu, eh1xp, ecsht, ejj4A, eN23K, emGJG, edgQK, ejnKF,
+	ezEbV, eGvQf, e3vDJ, equDv, e9OQQ, enLHu, eqSCu, eh1xp, ecsht, ejj4A, eDeBR, eN23K, emGJG, edgQK, ejnKF,
 	eKr4z, ev7bO, ejG8B,
-	eeYuP, eHXOY, eL6BC, efc1z, e4ZA9, eTjoV, eenrw, eI0p5, eZmcE, eoHx9, enrT6, ez0Pt, eDA2V,
+	eeYuP, eHXOY, eL6BC, efc1z, e4ZA9, eTjoV, eenrw, eI0p5, eZmcE, eYlhv, eoHx9, enrT6, ez0Pt, eDA2V,
 	e7QtT, ePtQJ, eUfha,
-	eUwPq, evpiz, eLDz5, e8SoJ, e2Vp4, em7Rf, enaQE, ejPWq, ekLnU, exgmj, ewebs, eZYyR, eSEgv, eADBE,
+	eUwPq, evpiz, eLDz5, e8SoJ, e2Vp4, em7Rf, enaQE, ejPWq, ekLnU, exgmj, eWb9V, ewebs, eZYyR, eSEgv, eADBE,
 	ebSWO, eGPSP, ehNu7,
 	eN3tr, eZX2w, eREBm, ep5gw, eAb4z, ev8EO, euKrA,
 	eToEh, ebKkO, eqpwd,
@@ -1348,13 +1349,13 @@ var euyAc,
 	ezSB6, ebdQH, eX3sT, eJ0lH, epJBF, ezq0n, e8X75,
 	ertXN, eWfx5, eWi1F, ecRbX,
 	ejLbt, eZ15z, eS1fU, eD7tl,
-	eDqqC, etilu, ehaP6, e2Eem, eeRqW, e9DRe, eSsDh, er7ih, e6jXm, etiUU, eQY6j, e6zfQ, etfle, eLNgt, e1GDf,
+	eDqqC, etilu, ehaP6, e2Eem, eeRqW, e9DRe, eSsDh, er7ih, e6jXm, etiUU, eQY6j, e6zfQ, etfle, eLNgt, e1GDf, eoJjf,
 	elGhK, eLh4R, e9hPK, e3pef, eeiqg, e25VP,
 	ewjVd,
 	eAfC3, edRSy, eg7PZ, epl8b, e1KE9, eg40U, esjkQ, e9JyJ,
 	eEZlf,
 	edi1a, e5wzh, eApVY, eTxxh,
-	ey43N, elRNO, esS1L, eGx7j, eI61e, eXtWp, e3sxC, e4HnO, ePahv, euJGa, eJQc8, eig3E,
+	ey43N, elRNO, esS1L, eGx7j, eI61e, eXtWp, e3sxC, e4HnO, ePahv, euJGa, eJQc8, eig3E, eeZsM,
 	eK8Jc, eOniw, ezLrb, eUhYl, ePxev, eW6yu,
 	eVavY, eZIQI, eHP0c,
 	eMHeh, eQubU, eVquH, eDMhh, e2Euf, eF0sN, eiFue, esJxf, eQ8Oi, egAM0, eZNOg,
@@ -1424,9 +1425,9 @@ var euyAc,
 	ehtCu, ePez1, e2UKI, e2QXg, egFMS, ebFGL, ec6Y3, eMnEW,
 	e0G29, eBuNS, eEnXP, eMRtV, e1doO, eXx5s, eJz7K, ekqTx, equkq, e5qaR, eMojt, esU9k, envrs, eRKan,
 	eOuTN, e9th0, eIjfP, emAb0, elz56, eZBVe, eTQgd,
-	egNDr, e3r30, ePpkE, eVJaC, eBBGw, eWCYs, ehdlA, e1SZc, en1F6, eJnIO, eaCop, eEjFb, eQm1l,
+	egNDr, e3r30, ePpkE, eVJaC, eBBGw, eWCYs, ehdlA, e1SZc, en1F6, eJnIO, eaCop, eEjFb, eT3f2, ePziu, eQm1l,
 	eqwDF, eTx1A, eDY9p, eojVw,
-	eprqR, ehY9Y, eBhjs, eFFpa, ecmu0, e7Rlo, eFlDo, eXBnJ, e0dFn, eIJEI, e4RxH, e6Ios, elaWN, erGGl, e0pHz,
+	eprqR, ehY9Y, eBhjs, eFFpa, ecmu0, e7Rlo, eFlDo, eXBnJ, e0dFn, eIJEI, e4RxH, e6Ios, elaWN, erGGl, e0pHz, esdaY,
 	eM3NI, eh6R0, eWLNp, eaJJl, el5V3, ewSdA, eETBt, e4kAN, elBsH, equjD, eftjU,
 	eeKra, eCOia, eX4u7, eh7he, eVgVr, eh2sJ, eJnWF, eSrAV, eYo7l, e0vxx, eS1Gi, eKkBw, eMH0f, ejrOo, eiKIw, eM1bu, elhTG,
 	eo7ma, e4Oni, ej3dG, eYTky, eYri4, eUAMp,
@@ -2344,6 +2345,7 @@ var iSbIm = n("SubscribedListingInput")
 var iVHWM = n("SubscribedListingInputs")
 var iQrJ9 = n("SubscribedListingItem")
 var iY0Zb = n("SubscribedListings")
+var iMums = n("SubscribedLocation")
 var iaqWY = n("SubscribedPrincipal")
 var ioxCO = n("SubscribedPrincipalInput")
 var i9ZNC = n("SubscribedPrincipalInputs")
@@ -3500,12 +3502,13 @@ var t276 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytr
 var t277 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "owningIamPrincipalArn"}}, DirectMask: 0x10}
 var t278 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "owningUserId"}}, DirectMask: 0x10}
 var t279 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "owningGroupId"}}, DirectMask: 0x10}
-var t280 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "approverProjectId"}}, DirectMask: 0x10}
-var t281 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "subscriptionRequestIdentifier"}}, DirectMask: 0x10}
-var t282 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAt"}}, DirectMask: 0x10}
-var t283 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endedAt"}}, DirectMask: 0x10}
-var t284 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Client-Token"}}, DirectMask: 0x80}
-var t285 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t280 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "requesterId"}}, DirectMask: 0x10}
+var t281 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "approverProjectId"}}, DirectMask: 0x10}
+var t282 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "subscriptionRequestIdentifier"}}, DirectMask: 0x10}
+var t283 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAt"}}, DirectMask: 0x10}
+var t284 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endedAt"}}, DirectMask: 0x10}
+var t285 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Client-Token"}}, DirectMask: 0x80}
+var t286 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
 var ml9yh = l(&spVDQ, &sEeij, &s281y)
 var mO4Nu = l(&s2CwZ)
@@ -4072,6 +4075,7 @@ var mSbIm = l(&s90DU)
 var mVHWM = l(&snuJG)
 var mQrJ9 = l(&sv6GL, &srMwM)
 var mY0Zb = l(&sRjkW)
+var mMums = l(&sm4ac, &s8nvE)
 var maqWY = l(&sjn6F, &szw6z, &sKM60, &si8Xn)
 var moxCO = l(&sthFa, &sevrC, &sbukT, &s9Nim)
 var m9ZNC = l(&sdVw2)
@@ -4085,13 +4089,13 @@ var mpu1P = l(&s3w9h, &sOVxi)
 var mwT33 = l(&sLHB8, &s1ltR, &sv4Sm, &sFGKG, &s18dT, &sst5I, &sHXR5)
 var mfdgT = l(&sq2Zy)
 var mrIaA = l(&sd2Pt, &slnon, &sjw8H, &sZdj9, &sIXgj, &s9IAr, &sXYH1, &sDmaO)
-var maGSU = lh(&haGSU, &s7Hzk, &svVBd, &sPwja, &sB5pB, &smzb4, &sKQkX, &saGvm, &suKot, &sNDVp, &sOc7q, &sEwT0, &sTB62)
+var maGSU = lh(&haGSU, &s7Hzk, &svVBd, &sPwja, &sB5pB, &smzb4, &sKQkX, &saGvm, &suKot, &sNDVp, &sOc7q, &sEwT0, &sMM8J, &sYqM0, &sTB62)
 var mwrY1 = l(&sd56M)
 var mX39w = l(&sJKFi, &sSAYj, &s5XRI)
-var mYc2G = lh(&hYc2G, &sJgDF, &s0TJt, &sVfuN, &sX3SL, &sUGny, &s9sIS, &sRYfA, &scC1e, &s9b82, &sHMgl, &sFb9V, &sdQlI, &simOm, &sjEGe)
+var mYc2G = lh(&hYc2G, &sJgDF, &s0TJt, &sVfuN, &sX3SL, &sUGny, &s9sIS, &sRYfA, &scC1e, &s9b82, &sHMgl, &sFb9V, &sdQlI, &simOm, &sjEGe, &sNiK3)
 var mhCZR = l(&sHomV)
 var m0gBh = l(&sCINj, &sYusW, &s3vpa)
-var mfi4R = lh(&hfi4R, &spm5P, &s6YJa, &sEtlL, &sLEbl, &svpwY, &sNGqm, &sLXye, &sk7dS, &szs1p, &s2GHJ, &saR53)
+var mfi4R = lh(&hfi4R, &spm5P, &s6YJa, &sEtlL, &sLEbl, &svpwY, &sNGqm, &sLXye, &sk7dS, &szs1p, &s2GHJ, &saR53, &seTPU)
 var mtLqf = l(&sCC7J, &s6pUl)
 var mcQTd = l(&sNMxC)
 var mTedp = l(&sahos)
@@ -4144,7 +4148,7 @@ var mF0CN = l(&s4TIf)
 var mWpE0 = l(&su9tT, &snx6R, &sBq3T, &sAx87, &sioJ5, &sRKLu)
 var mlGi0 = l(&sp8Y1, &sX6E6, &syMTb)
 var mnrnb = l(&sZp1B, &sXQRO, &suyWT, &sHlp6, &shami)
-var mRM5i = lh(&hRM5i, &sgApj, &sBlv7, &s7DBP, &sXKAy, &sSy40, &sUe8i, &sszTn, &sybDU, &sRlFo, &sChpN, &sLZNl, &sGlhZ, &sW9YE, &sN6LA)
+var mRM5i = lh(&hRM5i, &sgApj, &sBlv7, &s7DBP, &sXKAy, &sSy40, &sUe8i, &sszTn, &sybDU, &sRlFo, &sChpN, &sLZNl, &sGlhZ, &sW9YE, &sN6LA, &sFWQJ)
 var mgWDg = l(&slYfW, &s2Cex, &s0WOL, &skeQw, &sLpNS)
 var mGT3L = l(&s1kZE, &s5y9V, &s8LgT, &sKji5, &ssG17, &sIJ1T, &sWuyO)
 var mTeHa = l(&scROt)
@@ -4156,7 +4160,7 @@ var mfy4W = l(&sa7JD, &shf0C, &siDg3, &sBIGL, &ss34W)
 var muclC = l(&s6CcZ, &shSuJ)
 var mv5LA = l(&sY2Cz, &shP3f)
 var mEQ8G = l(&sFyXY, &sMMfm)
-var m1z29 = lh(&h1z29, &sos4w, &sorpn, &sa2mf, &sap0x, &sugqE, &s8Mpp, &sgDb2, &s27on, &sM6HW, &s1Qrm, &sDkyn)
+var m1z29 = lh(&h1z29, &sos4w, &sorpn, &sa2mf, &sap0x, &sugqE, &s8Mpp, &sgDb2, &s27on, &sM6HW, &s1Qrm, &sDkyn, &smfwK)
 var mfD0r = l(&srLTo, &sJOmn, &s6Zra, &sC7ro, &shxql)
 var m92Wn = lh(&h92Wn, &skwtH, &sD1CD, &sPntD, &sA6tq, &syxht, &sA31U, &sPYO0, &sdF8A, &sCNK0, &s8jyj, &sMziQ)
 var mLFpz = l(&s6N52, &sjPh0, &sw0Gl, &shi6T, &sImVH, &s6tFq)
@@ -4208,10 +4212,10 @@ var mKXoH = lh(&hKXoH, &s6HGH, &sQ38s, &sKLqx, &seg3g, &sQBti, &sBnnw, &srqFl, &
 var maUqs = lh(&haUqs, &sUlmF, &stY7S, &sS1TQ, &sUBHZ, &s9RSK, &sdKrg, &sjI76, &s8cAR, &shLhk, &sScY4, &s3ubt, &sAvQ5, &s1zwR)
 var mAHoD = l(&s0Nwa, &s4oXw, &sgeIT, &switu, &sJIvc, &sT7jK, &sAPbK, &sw9rZ)
 var mp7ZC = lh(&hp7ZC, &svdxT, &sjkCF, &soiDN, &sX7IJ, &sE8TU, &syZAO, &siUlA, &suaOB, &suzOk, &siMiV, &sQUTt)
-var m8Fxr = l(&s2jXS, &samaQ, &srYZE, &sIaXO, &sESwZ, &sqrCo)
-var m0OTS = lh(&h0OTS, &sB3dx, &sdJv5, &scQHt, &ss3yG, &sjOXu, &sRSzf, &spQ4M, &sv5CW, &sPk4p, &sgU2H, &slYtD, &sBbys)
-var mbrXV = l(&s9cwE, &snWVS, &s55yD, &siZkM, &s4WN7, &sOtpt, &s0VfD, &s5Oxv)
-var mAT8B = lh(&hAT8B, &sxLID, &sxAf8, &sczUO, &sMqJn, &skiQU, &sIq4J, &sZgy1, &s63mP, &s27Si, &sBBIy, &sTQx0, &s5Q14, &sUZ0V, &sf0bL)
+var m8Fxr = l(&s2jXS, &samaQ, &srYZE, &sIaXO, &sESwZ, &sqrCo, &s4bpx, &ssB4o)
+var m0OTS = lh(&h0OTS, &sB3dx, &sdJv5, &scQHt, &ss3yG, &sjOXu, &sRSzf, &spQ4M, &sv5CW, &sPk4p, &sgU2H, &slYtD, &s9TyR, &s6Ijm, &sBbys)
+var mbrXV = lh(&hbrXV, &s9cwE, &snWVS, &s55yD, &siZkM, &s4WN7, &sOtpt, &s0VfD, &s5Oxv, &sdsjY)
+var mAT8B = lh(&hAT8B, &sxLID, &sxAf8, &sczUO, &sMqJn, &skiQU, &sIq4J, &sZgy1, &s63mP, &s27Si, &sBBIy, &sTQx0, &s5Q14, &sUZ0V, &sf0bL, &sHfyp)
 var m1Grp = lh(&h1Grp, &syUrS, &sAw0g, &sRWiN, &sl8Y9, &sec9S, &sglmw, &sKZYx, &sfHkl, &saLRS, &sgsln, &stMjP)
 var mHV7W = lh(&hHV7W, &sGXzJ, &siQ2A, &socZM, &sXrH1, &sh4SR, &s5ArH, &sMIps, &sfwrL, &sEiYr, &sOTMV, &sdDP0, &sDExq, &s2sa1, &smKp4, &swqx0, &ssS54)
 var mUjl5 = l(&ssMe5, &shZKd, &sqTRe, &sGqUI, &sZbgR)
@@ -4247,7 +4251,7 @@ var mNbhy = l(&sjwag, &sJV3i, &scNBi)
 var mIdR2 = l(&se24W, &sElnf)
 var muKUp = l(&sxGuS, &smzQM)
 var mPa7B = l(&stbaP, &sTYk9)
-var mNrRl = lh(&hNrRl, &sHVqN, &sjvBS, &sckUc, &sB0pu, &s3aaj, &s8hsJ, &s42G8, &sMa7J, &sDIL2, &stBiG, &shD62, &sfe1K)
+var mNrRl = lh(&hNrRl, &sHVqN, &sjvBS, &sckUc, &sB0pu, &s3aaj, &s8hsJ, &s42G8, &sMa7J, &sDIL2, &stBiG, &shD62, &s3wRR, &s4mev, &sfe1K)
 var mW4XW = l(&s0wAc, &ssxZO)
 var mGvyS = l(&s6ZKW, &sCMIk, &sLWxt)
 var mJhwk = l(&sEuFI, &sfp0m, &srMbd, &sGFOk, &sEgmQ)
@@ -4322,11 +4326,11 @@ var m3oin = lh(&h3oin, &s680n, &ssXas, &sAZvu, &suxG5, &snCph, &sYqkp, &s5A4p, &
 var muOph = l(&sHVmi, &sWD98, &sl3b5)
 var mVr2t = lh(&hVr2t, &sSF7C, &sJmY1, &sPThE, &soQ65, &sF1K6, &s2orE, &sLXZm, &sEcvX, &s9oBc, &sKJQ2, &slABX, &sIFFo, &s79cp, &sMFKv)
 var mc1WY = l(&sICBx, &sH7z9)
-var mk43G = lh(&hk43G, &sEdUi, &sgfjy, &s9stA, &svCF8, &sVChj, &sGSA3, &sv5pt, &sFbiw, &sbNXv, &sxeF0, &sB4QR, &sbsBC)
+var mk43G = lh(&hk43G, &sEdUi, &sgfjy, &s9stA, &svCF8, &sVChj, &sGSA3, &sv5pt, &sFbiw, &sbNXv, &sxeF0, &sB4QR, &s2Xb1, &sywOk, &sbsBC)
 var mSKxc = l(&s2jon, &sxuYE)
-var mj8av = lh(&hj8av, &sH1Hm, &sAeLN, &sf6cO, &sVnu5, &sCbWO, &s05g1, &sQoPH, &secVG, &sQP0p, &sMuZZ, &s6rTN)
+var mj8av = lh(&hj8av, &sH1Hm, &sAeLN, &sf6cO, &sVnu5, &sCbWO, &s05g1, &sQoPH, &secVG, &sQP0p, &sMuZZ, &s6rTN, &sCATo)
 var mtdVb = l(&s3L7K, &swKNG)
-var mbd3M = lh(&hbd3M, &sY4Gy, &snKjd, &sKb68, &sjuXq, &sIoqm, &smINI, &s3MUC, &s0iuo, &sJM7S, &sWvRO, &seLNh, &sAGgV, &spUjg, &sIC1n)
+var mbd3M = lh(&hbd3M, &sY4Gy, &snKjd, &sKb68, &sjuXq, &sIoqm, &smINI, &s3MUC, &s0iuo, &sJM7S, &sWvRO, &seLNh, &sAGgV, &spUjg, &sIC1n, &saSJa)
 var mgF2s = l(&sbWv4, &syQj0, &sHQk4)
 var mvZ7r = lh(&hvZ7r, &sTmPn, &siOb2, &sBpcZ, &sLYHs, &slWIJ, &s6c0b, &scWR3, &sJ8tb, &sbD59, &sU06c, &s9fYp, &sugxo, &sirG7, &s0C24, &skJ1f, &sAeNQ)
 var mQfer = l(&sCz2Q, &sC3G8, &s8Jp6, &sW0na, &sUoUR)
@@ -4393,11 +4397,11 @@ var mHGsB = l(&siiRQ, &sGFTU, &sshLm, &szZml, &sxctM, &s6tDG, &snWiN)
 var m8Udf = l(&salpL, &seJuj)
 var mUhFz = lh(&hUhFz, &sW1rv, &srile, &sE0Kv, &s9Y16, &swCN3, &sN5nF, &sQmod, &s8x0I, &sv0vl, &sj0Uz, &sEn20)
 var mgufS = l(&stJRk, &s03yZ)
-var mzEbV = lh(&hzEbV, &sGvQf, &s3vDJ, &squDv, &s9OQQ, &snLHu, &sqSCu, &sh1xp, &scsht, &sjj4A, &sN23K, &smGJG, &sdgQK, &sjnKF)
+var mzEbV = lh(&hzEbV, &sGvQf, &s3vDJ, &squDv, &s9OQQ, &snLHu, &sqSCu, &sh1xp, &scsht, &sjj4A, &sDeBR, &sN23K, &smGJG, &sdgQK, &sjnKF)
 var mKr4z = l(&sv7bO, &sjG8B)
-var meYuP = lh(&heYuP, &sHXOY, &sL6BC, &sfc1z, &s4ZA9, &sTjoV, &senrw, &sI0p5, &sZmcE, &soHx9, &snrT6, &sz0Pt, &sDA2V)
+var meYuP = lh(&heYuP, &sHXOY, &sL6BC, &sfc1z, &s4ZA9, &sTjoV, &senrw, &sI0p5, &sZmcE, &sYlhv, &soHx9, &snrT6, &sz0Pt, &sDA2V)
 var m7QtT = l(&sPtQJ, &sUfha)
-var mUwPq = lh(&hUwPq, &svpiz, &sLDz5, &s8SoJ, &s2Vp4, &sm7Rf, &snaQE, &sjPWq, &skLnU, &sxgmj, &swebs, &sZYyR, &sSEgv, &sADBE)
+var mUwPq = lh(&hUwPq, &svpiz, &sLDz5, &s8SoJ, &s2Vp4, &sm7Rf, &snaQE, &sjPWq, &skLnU, &sxgmj, &sWb9V, &swebs, &sZYyR, &sSEgv, &sADBE)
 var mbSWO = l(&sGPSP, &shNu7)
 var mN3tr = l(&sZX2w, &sREBm, &sp5gw, &sAb4z, &sv8EO, &suKrA)
 var mToEh = l(&sbKkO, &sqpwd)
@@ -4417,11 +4421,11 @@ var mxjeK = l(&s32cz, &sYJJT)
 var mzSB6 = l(&sbdQH, &sX3sT, &sJ0lH, &spJBF, &szq0n, &s8X75)
 var mrtXN = l(&sWfx5, &sWi1F, &scRbX)
 var mjLbt = l(&sZ15z, &sS1fU, &sD7tl)
-var mDqqC = lh(&hDqqC, &stilu, &shaP6, &s2Eem, &seRqW, &s9DRe, &sSsDh, &sr7ih, &s6jXm, &stiUU, &sQY6j, &s6zfQ, &stfle, &sLNgt, &s1GDf)
+var mDqqC = lh(&hDqqC, &stilu, &shaP6, &s2Eem, &seRqW, &s9DRe, &sSsDh, &sr7ih, &s6jXm, &stiUU, &sQY6j, &s6zfQ, &stfle, &sLNgt, &s1GDf, &soJjf)
 var mlGhK = l(&sLh4R, &s9hPK, &s3pef, &seiqg, &s25VP)
 var mAfC3 = l(&sdRSy, &sg7PZ, &spl8b, &s1KE9, &sg40U, &ssjkQ, &s9JyJ)
 var mdi1a = l(&s5wzh, &sApVY, &sTxxh)
-var my43N = lh(&hy43N, &slRNO, &ssS1L, &sGx7j, &sI61e, &sXtWp, &s3sxC, &s4HnO, &sPahv, &suJGa, &sJQc8, &sig3E)
+var my43N = lh(&hy43N, &slRNO, &ssS1L, &sGx7j, &sI61e, &sXtWp, &s3sxC, &s4HnO, &sPahv, &suJGa, &sJQc8, &sig3E, &seZsM)
 var mK8Jc = l(&sOniw, &szLrb, &sUhYl, &sPxev, &sW6yu)
 var mVavY = l(&sZIQI, &sHP0c)
 var mMHeh = lh(&hMHeh, &sQubU, &sVquH, &sDMhh, &s2Euf, &sF0sN, &siFue, &ssJxf, &sQ8Oi, &sgAM0, &sZNOg)
@@ -4488,9 +4492,9 @@ var msAZO = l(&sdtNz, &sh2FT, &sYpPI, &sOpiL)
 var mhtCu = l(&sPez1, &s2UKI, &s2QXg, &sgFMS, &sbFGL, &sc6Y3, &sMnEW)
 var m0G29 = lh(&h0G29, &sBuNS, &sEnXP, &sMRtV, &s1doO, &sXx5s, &sJz7K, &skqTx, &squkq, &s5qaR, &sMojt, &ssU9k, &snvrs, &sRKan)
 var mOuTN = l(&s9th0, &sIjfP, &smAb0, &slz56, &sZBVe, &sTQgd)
-var mgNDr = lh(&hgNDr, &s3r30, &sPpkE, &sVJaC, &sBBGw, &sWCYs, &shdlA, &s1SZc, &sn1F6, &sJnIO, &saCop, &sEjFb, &sQm1l)
+var mgNDr = lh(&hgNDr, &s3r30, &sPpkE, &sVJaC, &sBBGw, &sWCYs, &shdlA, &s1SZc, &sn1F6, &sJnIO, &saCop, &sEjFb, &sT3f2, &sPziu, &sQm1l)
 var mqwDF = l(&sTx1A, &sDY9p, &sojVw)
-var mprqR = lh(&hprqR, &shY9Y, &sBhjs, &sFFpa, &scmu0, &s7Rlo, &sFlDo, &sXBnJ, &s0dFn, &sIJEI, &s4RxH, &s6Ios, &slaWN, &srGGl, &s0pHz)
+var mprqR = lh(&hprqR, &shY9Y, &sBhjs, &sFFpa, &scmu0, &s7Rlo, &sFlDo, &sXBnJ, &s0dFn, &sIJEI, &s4RxH, &s6Ios, &slaWN, &srGGl, &s0pHz, &ssdaY)
 var mM3NI = lh(&hM3NI, &sh6R0, &sWLNp, &saJJl, &sl5V3, &swSdA, &sETBt, &s4kAN, &slBsH, &squjD, &sftjU)
 var meKra = lh(&heKra, &sCOia, &sX4u7, &sh7he, &sVgVr, &sh2sJ, &sJnWF, &sSrAV, &sYo7l, &s0vxx, &sS1Gi, &sKkBw, &sMH0f, &sjrOo, &siKIw, &sM1bu, &slhTG)
 var mo7ma = l(&s4Oni, &sj3dG, &sYTky, &sYri4, &sUAMp)
@@ -4696,16 +4700,16 @@ var h7SsY = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 2, 0, 0, 0, 0, 9, 5,
 }}
 var haGSU = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 0, 7, 0, 0, 0, 11, 0, 5, 0, 12, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 10, 4,
+	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 12, 7, 0, 0, 0, 11, 0, 5, 0, 14, 0, 0, 0, 0,
+	0, 0, 0, 0, 13, 0, 10, 4,
 }}
 var hYc2G = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 0, 2, 10, 5, 0, 14, 0, 0, 13, 0, 0, 0, 8, 1,
+	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 0, 2, 10, 5, 15, 14, 0, 0, 13, 0, 0, 0, 8, 1,
 	11, 6, 4, 0, 0, 0, 0, 0,
 }}
 var hfi4R = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 0, 3, 0, 7, 0, 0, 9, 11, 5, 0, 8, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 10, 0, 0, 2,
+	0, 0, 12, 0, 10, 0, 0, 2,
 }}
 var hJ1j9 = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 12, 0, 8, 0, 1, 0, 9, 0, 11, 6, 5, 0, 0, 0, 0, 0, 10, 16, 0, 4, 2, 0, 0,
@@ -4725,12 +4729,12 @@ var hGcmp = smithy.MemberHash{Seed: 901, Slots: []uint16{
 	0, 0, 49, 0, 0, 0, 0, 0, 0, 34, 0, 0, 0, 0, 0, 0,
 }}
 var hRM5i = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 0, 0, 0, 0, 13, 0, 0, 0, 8, 1,
+	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 15, 0, 0, 0, 13, 0, 0, 0, 8, 1,
 	11, 6, 4, 0, 0, 0, 0, 0,
 }}
 var h1z29 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 0, 3, 0, 7, 0, 0, 9, 11, 5, 0, 8, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 10, 0, 0, 2,
+	0, 0, 12, 0, 10, 0, 0, 2,
 }}
 var h92Wn = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 3, 0, 8, 0, 0, 2, 0, 0, 0, 9, 0, 0, 0, 0, 11, 0, 0, 0, 10, 0, 1, 7, 0,
@@ -4850,11 +4854,15 @@ var hp7ZC = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	9, 0, 7, 0, 0, 0, 0, 4,
 }}
 var h0OTS = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 0, 7, 0, 0, 0, 11, 0, 5, 0, 12, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 10, 4,
+	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 12, 7, 0, 0, 0, 11, 0, 5, 0, 14, 0, 0, 0, 0,
+	0, 0, 0, 0, 13, 0, 10, 4,
+}}
+var hbrXV = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	3, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 7, 5, 2, 4,
+	0, 0, 1, 0, 0, 0, 6, 0,
 }}
 var hAT8B = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 0, 0, 0, 0, 13, 0, 0, 0, 8, 1,
+	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 15, 0, 0, 0, 13, 0, 0, 0, 8, 1,
 	11, 6, 4, 0, 0, 0, 0, 0,
 }}
 var h1Grp = smithy.MemberHash{Seed: 13, Slots: []uint16{
@@ -4871,8 +4879,8 @@ var hTTdd = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	19, 0, 0, 13, 0, 8, 10, 0, 0, 22, 18, 0, 0, 20, 0, 4,
 }}
 var hNrRl = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 0, 7, 0, 0, 0, 11, 0, 5, 0, 12, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 10, 4,
+	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 12, 7, 0, 0, 0, 11, 0, 5, 0, 14, 0, 0, 0, 0,
+	0, 0, 0, 0, 13, 0, 10, 4,
 }}
 var hSDks = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 3, 0, 8, 0, 0, 2, 0, 0, 0, 9, 0, 0, 0, 0, 11, 0, 0, 0, 10, 0, 1, 7, 0,
@@ -4993,15 +5001,15 @@ var hVr2t = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 8, 5, 0, 0, 6, 0, 0,
 }}
 var hk43G = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 0, 7, 0, 0, 0, 11, 0, 5, 0, 12, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 10, 4,
+	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 12, 7, 0, 0, 0, 11, 0, 5, 0, 14, 0, 0, 0, 0,
+	0, 0, 0, 0, 13, 0, 10, 4,
 }}
 var hj8av = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 0, 3, 0, 7, 0, 0, 9, 11, 5, 0, 8, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 10, 0, 0, 2,
+	0, 0, 12, 0, 10, 0, 0, 2,
 }}
 var hbd3M = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 0, 0, 0, 0, 13, 0, 0, 0, 8, 1,
+	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 15, 0, 0, 0, 13, 0, 0, 0, 8, 1,
 	11, 6, 4, 0, 0, 0, 0, 0,
 }}
 var hvZ7r = smithy.MemberHash{Seed: 8, Slots: []uint16{
@@ -5025,16 +5033,16 @@ var hUhFz = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	5, 0, 0, 0, 0, 9, 0, 0,
 }}
 var hzEbV = smithy.MemberHash{Seed: 53, Slots: []uint16{
-	7, 0, 0, 0, 1, 0, 6, 0, 12, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 10, 9, 0,
-	11, 5, 2, 3, 13, 8, 0, 0,
+	7, 0, 10, 0, 1, 0, 6, 0, 13, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 11, 9, 0,
+	12, 5, 2, 3, 14, 8, 0, 0,
 }}
 var heYuP = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	5, 0, 0, 0, 0, 0, 0, 8, 6, 0, 10, 12, 1, 0, 0, 0, 0, 0, 7, 0, 0, 4, 0, 0,
-	9, 3, 0, 0, 11, 0, 2, 0,
+	5, 0, 0, 0, 0, 0, 0, 8, 6, 0, 11, 13, 1, 9, 0, 0, 0, 0, 7, 0, 0, 4, 0, 0,
+	10, 3, 0, 0, 12, 0, 2, 0,
 }}
 var hUwPq = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	6, 0, 0, 0, 0, 0, 0, 8, 9, 0, 11, 13, 1, 0, 0, 0, 0, 2, 7, 0, 0, 5, 0, 0,
-	10, 4, 0, 0, 12, 0, 3, 0,
+	6, 0, 0, 0, 0, 0, 0, 8, 9, 0, 12, 14, 1, 10, 0, 0, 0, 2, 7, 0, 0, 5, 0, 0,
+	11, 4, 0, 0, 13, 0, 3, 0,
 }}
 var hJPMk = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	5, 0, 0, 0, 0, 0, 0, 10, 3, 6, 0, 0, 4, 0, 8, 0, 0, 0, 0, 7, 0, 0, 0, 0,
@@ -5045,12 +5053,12 @@ var haJin = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	12, 1, 9, 0, 0, 0, 8, 10,
 }}
 var hDqqC = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 0, 0, 0, 0, 13, 0, 0, 0, 8, 1,
+	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 15, 0, 0, 0, 13, 0, 0, 0, 8, 1,
 	11, 6, 4, 0, 0, 0, 0, 0,
 }}
 var hy43N = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 0, 3, 0, 7, 0, 0, 9, 11, 5, 0, 8, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 10, 0, 0, 2,
+	0, 0, 12, 0, 10, 0, 0, 2,
 }}
 var hMHeh = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 8, 0, 5, 0, 0, 0, 0, 1, 0, 9, 0, 6, 0, 0,
@@ -5161,11 +5169,11 @@ var h0G29 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 8, 5, 0, 0, 6, 0, 0,
 }}
 var hgNDr = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 0, 7, 0, 0, 0, 11, 0, 5, 0, 12, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 10, 4,
+	0, 0, 0, 2, 0, 1, 9, 3, 8, 6, 12, 7, 0, 0, 0, 11, 0, 5, 0, 14, 0, 0, 0, 0,
+	0, 0, 0, 0, 13, 0, 10, 4,
 }}
 var hprqR = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 0, 0, 0, 0, 13, 0, 0, 0, 8, 1,
+	7, 0, 0, 0, 0, 0, 3, 0, 12, 9, 14, 2, 10, 5, 15, 0, 0, 0, 13, 0, 0, 0, 8, 1,
 	11, 6, 4, 0, 0, 0, 0, 0,
 }}
 var hM3NI = smithy.MemberHash{Seed: 6, Slots: []uint16{
@@ -7807,6 +7815,9 @@ var sv6GL = f("assetListing", &iXjrL, &mXjrL, nil, kT, &ev6GL)
 var srMwM = f("productListing", &ixutN, &mxutN, nil, kT, &erMwM)
 var sY0Zb = s(&iY0Zb, &mY0Zb, nil, kL, &eY0Zb)
 var sRjkW = f("member", &iT7ij, &mT7ij, nil, kT, &eRjkW)
+var sMums = s(&iMums, &mMums, nil, kT, &eMums)
+var sm4ac = f("accountId", &i4vtH, nil, nil, ks, &em4ac)
+var s8nvE = f("region", &iWIKK, nil, nil, ks, &e8nvE)
 var saqWY = s(&iaqWY, &maqWY, nil, kU, &eaqWY)
 var sjn6F = f("project", &iM0GO, &mM0GO, nil, kT, &ejn6F)
 var szw6z = f("user", &icIxQ, &mcIxQ, nil, kT, &ezw6z)
@@ -7873,6 +7884,8 @@ var suKot = f("subscriptionTargetId", &ihzA7, nil, nil, ks, &euKot)
 var sNDVp = f("grantedEntity", &iDbaa, &mDbaa, nil, kU, &eNDVp)
 var sOc7q = f("status", &iwT33, &mwT33, nil, ke, &eOc7q)
 var sEwT0 = f("assets", &iahrO, &mahrO, nil, kL, &eEwT0)
+var sMM8J = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &eMM8J)
+var sYqM0 = f("subscribedLocation", &iMums, &mMums, nil, kT, &eYqM0)
 var sTB62 = f("subscriptionId", &ixs3k, nil, nil, ks, &eTB62)
 var sxs3k = s(&ixs3k, nil, nil, ks, &exs3k)
 var sgbK7 = s(&igbK7, nil, nil, ks, &egbK7)
@@ -7897,6 +7910,7 @@ var sFb9V = f("reviewerId", &pString, nil, nil, ks, &eFb9V)
 var sdQlI = f("decisionComment", &i31ar, nil, &t197, ks, &edQlI)
 var simOm = f("existingSubscriptionId", &ixs3k, nil, nil, ks, &eimOm)
 var sjEGe = f("metadataFormsSummary", &iMdTl, &mMdTl, nil, kL, &ejEGe)
+var sNiK3 = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eNiK3)
 var shCZR = s(&ihCZR, &mhCZR, nil, kL, &ehCZR)
 var sHomV = f("member", &ifi4R, &mfi4R, nil, kT, &eHomV)
 var s0gBh = s(&i0gBh, &m0gBh, nil, ke, &e0gBh)
@@ -7915,6 +7929,7 @@ var sk7dS = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &ek7dS)
 var szs1p = f("subscribedListing", &iT7ij, &mT7ij, nil, kT, &ezs1p)
 var s2GHJ = f("subscriptionRequestId", &igbK7, nil, nil, ks, &e2GHJ)
 var saR53 = f("retainPermissions", &pBoolean, nil, nil, kz, &eaR53)
+var seTPU = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eeTPU)
 var stLqf = s(&itLqf, &mtLqf, nil, kT, &etLqf)
 var sCC7J = f("formName", &iLbbR, nil, nil, ks, &eCC7J)
 var s6pUl = f("content", &pString, nil, nil, ks, &e6pUl)
@@ -8207,6 +8222,7 @@ var sLZNl = f("reviewerId", &pString, nil, nil, ks, &eLZNl)
 var sGlhZ = f("decisionComment", &i31ar, nil, &t197, ks, &eGlhZ)
 var sW9YE = f("existingSubscriptionId", &ixs3k, nil, nil, ks, &eW9YE)
 var sN6LA = f("metadataForms", &iKDYi, &mKDYi, nil, kL, &eN6LA)
+var sFWQJ = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eFWQJ)
 var sgWDg = s(&igWDg, &mgWDg, nil, kT, &egWDg)
 var slYfW = f("domainIdentifier", &i3z67, nil, &t209, ks, &elYfW)
 var s2Cex = f("entityType", &iiDVy, &miDVy, &t209, ke, &e2Cex)
@@ -8272,6 +8288,7 @@ var s27on = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &e27on)
 var sM6HW = f("subscribedListing", &iT7ij, &mT7ij, nil, kT, &eM6HW)
 var s1Qrm = f("subscriptionRequestId", &igbK7, nil, nil, ks, &e1Qrm)
 var sDkyn = f("retainPermissions", &pBoolean, nil, nil, kz, &eDkyn)
+var smfwK = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &emfwK)
 var sfD0r = s(&ifD0r, &mfD0r, nil, kT, &efD0r)
 var srLTo = f("domainIdentifier", &i3z67, nil, &t209, ks, &erLTo)
 var sJOmn = f("name", &iCrIb, nil, &t197, ks, &eJOmn)
@@ -8842,6 +8859,8 @@ var srYZE = f("subscriptionTargetIdentifier", &ihzA7, nil, nil, ks, &erYZE)
 var sIaXO = f("grantedEntity", &iWmII, &mWmII, nil, kU, &eIaXO)
 var sESwZ = f("assetTargetNames", &iHpPq, &mHpPq, nil, kL, &eESwZ)
 var sqrCo = f("clientToken", &pString, nil, nil, ks, &eqrCo)
+var s4bpx = f("subscribedPrincipal", &ioxCO, &moxCO, nil, kU, &e4bpx)
+var ssB4o = f("subscribedLocation", &iMums, &mMums, nil, kT, &esB4o)
 var s0OTS = s(&i0OTS, &m0OTS, nil, kT, &e0OTS)
 var sB3dx = f("id", &i0dSF, nil, nil, ks, &eB3dx)
 var sdJv5 = f("createdBy", &iwEVg, nil, nil, ks, &edJv5)
@@ -8854,6 +8873,8 @@ var sv5CW = f("subscriptionTargetId", &ihzA7, nil, nil, ks, &ev5CW)
 var sPk4p = f("grantedEntity", &iDbaa, &mDbaa, nil, kU, &ePk4p)
 var sgU2H = f("status", &iwT33, &mwT33, nil, ke, &egU2H)
 var slYtD = f("assets", &iahrO, &mahrO, nil, kL, &elYtD)
+var s9TyR = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &e9TyR)
+var s6Ijm = f("subscribedLocation", &iMums, &mMums, nil, kT, &e6Ijm)
 var sBbys = f("subscriptionId", &ixs3k, nil, nil, ks, &eBbys)
 var sbrXV = s(&ibrXV, &mbrXV, nil, kT, &ebrXV)
 var s9cwE = f("domainIdentifier", &i3z67, nil, &t209, ks, &e9cwE)
@@ -8864,6 +8885,7 @@ var s4WN7 = f("clientToken", &pString, nil, nil, ks, &e4WN7)
 var sOtpt = f("metadataForms", &iWdF9, &mWdF9, nil, kL, &eOtpt)
 var s0VfD = f("assetPermissions", &i0J10, &m0J10, nil, kL, &e0VfD)
 var s5Oxv = f("assetScopes", &ilN37, &mlN37, nil, kL, &e5Oxv)
+var sdsjY = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &edsjY)
 var sAT8B = s(&iAT8B, &mAT8B, nil, kT, &eAT8B)
 var sxLID = f("id", &igbK7, nil, nil, ks, &exLID)
 var sxAf8 = f("createdBy", &iwEVg, nil, nil, ks, &exAf8)
@@ -8879,6 +8901,7 @@ var sTQx0 = f("reviewerId", &pString, nil, nil, ks, &eTQx0)
 var s5Q14 = f("decisionComment", &i31ar, nil, &t197, ks, &e5Q14)
 var sUZ0V = f("existingSubscriptionId", &ixs3k, nil, nil, ks, &eUZ0V)
 var sf0bL = f("metadataForms", &iKDYi, &mKDYi, nil, kL, &ef0bL)
+var sHfyp = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eHfyp)
 var s1Grp = s(&i1Grp, &m1Grp, nil, kT, &e1Grp)
 var syUrS = f("domainIdentifier", &i3z67, nil, &t209, ks, &eyUrS)
 var sAw0g = f("environmentIdentifier", &iRgdw, nil, &t209, ks, &eAw0g)
@@ -9068,6 +9091,8 @@ var sMa7J = f("subscriptionTargetId", &ihzA7, nil, nil, ks, &eMa7J)
 var sDIL2 = f("grantedEntity", &iDbaa, &mDbaa, nil, kU, &eDIL2)
 var stBiG = f("status", &iwT33, &mwT33, nil, ke, &etBiG)
 var shD62 = f("assets", &iahrO, &mahrO, nil, kL, &ehD62)
+var s3wRR = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &e3wRR)
+var s4mev = f("subscribedLocation", &iMums, &mMums, nil, kT, &e4mev)
 var sfe1K = f("subscriptionId", &ixs3k, nil, nil, ks, &efe1K)
 var sW4XW = s(&iW4XW, &mW4XW, nil, kT, &eW4XW)
 var s0wAc = f("domainIdentifier", &i3z67, nil, &t209, ks, &e0wAc)
@@ -9680,6 +9705,8 @@ var sFbiw = f("subscriptionTargetId", &ihzA7, nil, nil, ks, &eFbiw)
 var sbNXv = f("grantedEntity", &iDbaa, &mDbaa, nil, kU, &ebNXv)
 var sxeF0 = f("status", &iwT33, &mwT33, nil, ke, &exeF0)
 var sB4QR = f("assets", &iahrO, &mahrO, nil, kL, &eB4QR)
+var s2Xb1 = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &e2Xb1)
+var sywOk = f("subscribedLocation", &iMums, &mMums, nil, kT, &eywOk)
 var sbsBC = f("subscriptionId", &ixs3k, nil, nil, ks, &ebsBC)
 var sSKxc = s(&iSKxc, &mSKxc, nil, kT, &eSKxc)
 var s2jon = f("domainIdentifier", &i3z67, nil, &t209, ks, &e2jon)
@@ -9696,6 +9723,7 @@ var secVG = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &eecVG)
 var sQP0p = f("subscribedListing", &iT7ij, &mT7ij, nil, kT, &eQP0p)
 var sMuZZ = f("subscriptionRequestId", &igbK7, nil, nil, ks, &eMuZZ)
 var s6rTN = f("retainPermissions", &pBoolean, nil, nil, kz, &e6rTN)
+var sCATo = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eCATo)
 var stdVb = s(&itdVb, &mtdVb, nil, kT, &etdVb)
 var s3L7K = f("domainIdentifier", &i3z67, nil, &t209, ks, &e3L7K)
 var swKNG = f("identifier", &igbK7, nil, &t209, ks, &ewKNG)
@@ -9714,6 +9742,7 @@ var seLNh = f("reviewerId", &pString, nil, nil, ks, &eeLNh)
 var sAGgV = f("decisionComment", &i31ar, nil, &t197, ks, &eAGgV)
 var spUjg = f("existingSubscriptionId", &ixs3k, nil, nil, ks, &epUjg)
 var sIC1n = f("metadataForms", &iKDYi, &mKDYi, nil, kL, &eIC1n)
+var saSJa = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eaSJa)
 var sgF2s = s(&igF2s, &mgF2s, nil, kT, &egF2s)
 var sbWv4 = f("domainIdentifier", &i3z67, nil, &t209, ks, &ebWv4)
 var syQj0 = f("environmentIdentifier", &iRgdw, nil, &t209, ks, &eyQj0)
@@ -10073,6 +10102,7 @@ var sqSCu = f("owningProjectId", &iEGay, nil, &t276, ks, &eqSCu)
 var sh1xp = f("owningIamPrincipalArn", &icfEL, nil, &t277, ks, &eh1xp)
 var scsht = f("owningUserId", &ic8wA, nil, &t278, ks, &ecsht)
 var sjj4A = f("owningGroupId", &i6TaM, nil, &t279, ks, &ejj4A)
+var sDeBR = f("requesterId", &ic8wA, nil, &t280, ks, &eDeBR)
 var sN23K = f("sortBy", &iClA5, &mClA5, &t231, ke, &eN23K)
 var smGJG = f("sortOrder", &iUAS0, &mUAS0, &t232, ke, &emGJG)
 var sdgQK = f("maxResults", &iXYwW, nil, &t234, ki, &edgQK)
@@ -10086,9 +10116,10 @@ var sL6BC = f("status", &iX39w, &mX39w, &t235, ke, &eL6BC)
 var sfc1z = f("subscribedListingId", &iKnS1, nil, &t274, ks, &efc1z)
 var s4ZA9 = f("owningProjectId", &iEGay, nil, &t276, ks, &e4ZA9)
 var sTjoV = f("owningIamPrincipalArn", &icfEL, nil, &t277, ks, &eTjoV)
-var senrw = f("approverProjectId", &iEGay, nil, &t280, ks, &eenrw)
+var senrw = f("approverProjectId", &iEGay, nil, &t281, ks, &eenrw)
 var sI0p5 = f("owningUserId", &ic8wA, nil, &t278, ks, &eI0p5)
 var sZmcE = f("owningGroupId", &i6TaM, nil, &t279, ks, &eZmcE)
+var sYlhv = f("requesterId", &ic8wA, nil, &t280, ks, &eYlhv)
 var soHx9 = f("sortBy", &iClA5, &mClA5, &t231, ke, &eoHx9)
 var snrT6 = f("sortOrder", &iUAS0, &mUAS0, &t232, ke, &enrT6)
 var sz0Pt = f("maxResults", &iXYwW, nil, &t234, ki, &ez0Pt)
@@ -10098,14 +10129,15 @@ var sPtQJ = f("items", &iwrY1, &mwrY1, nil, kL, &ePtQJ)
 var sUfha = f("nextToken", &iMfLZ, nil, nil, ks, &eUfha)
 var sUwPq = s(&iUwPq, &mUwPq, nil, kT, &eUwPq)
 var svpiz = f("domainIdentifier", &i3z67, nil, &t209, ks, &evpiz)
-var sLDz5 = f("subscriptionRequestIdentifier", &igbK7, nil, &t281, ks, &eLDz5)
+var sLDz5 = f("subscriptionRequestIdentifier", &igbK7, nil, &t282, ks, &eLDz5)
 var s8SoJ = f("status", &i0gBh, &m0gBh, &t235, ke, &e8SoJ)
 var s2Vp4 = f("subscribedListingId", &iKnS1, nil, &t274, ks, &e2Vp4)
 var sm7Rf = f("owningProjectId", &iEGay, nil, &t276, ks, &em7Rf)
 var snaQE = f("owningIamPrincipalArn", &icfEL, nil, &t277, ks, &enaQE)
 var sjPWq = f("owningUserId", &ic8wA, nil, &t278, ks, &ejPWq)
 var skLnU = f("owningGroupId", &i6TaM, nil, &t279, ks, &ekLnU)
-var sxgmj = f("approverProjectId", &iEGay, nil, &t280, ks, &exgmj)
+var sxgmj = f("approverProjectId", &iEGay, nil, &t281, ks, &exgmj)
+var sWb9V = f("requesterId", &ic8wA, nil, &t280, ks, &eWb9V)
 var swebs = f("sortBy", &iClA5, &mClA5, &t231, ke, &ewebs)
 var sZYyR = f("sortOrder", &iUAS0, &mUAS0, &t232, ke, &eZYyR)
 var sSEgv = f("maxResults", &iXYwW, nil, &t234, ki, &eSEgv)
@@ -10132,8 +10164,8 @@ var scA5L = f("domainIdentifier", &i3z67, nil, &t209, ks, &ecA5L)
 var sc8Hq = f("entityIdentifier", &iplBA, nil, &t209, ks, &ec8Hq)
 var s4R0L = f("entityType", &iXeMh, &mXeMh, &t209, ke, &e4R0L)
 var sFKdM = f("formName", &ilyEg, nil, &t217, ks, &eFKdM)
-var s8qCX = f("startedAt", &pTimestamp, nil, &t282, kt, &e8qCX)
-var sFLue = f("endedAt", &pTimestamp, nil, &t283, kt, &eFLue)
+var s8qCX = f("startedAt", &pTimestamp, nil, &t283, kt, &e8qCX)
+var sFLue = f("endedAt", &pTimestamp, nil, &t284, kt, &eFLue)
 var sj3TS = f("nextToken", &iMfLZ, nil, &t233, ks, &ej3TS)
 var sZgev = f("maxResults", &iXYwW, nil, &t234, ki, &eZgev)
 var sMdXU = s(&iMdXU, &mMdXU, nil, kT, &eMdXU)
@@ -10142,7 +10174,7 @@ var sOAcs = f("nextToken", &iMfLZ, nil, nil, ks, &eOAcs)
 var s8iIp = s(&i8iIp, &m8iIp, nil, kT, &e8iIp)
 var s1PXh = f("domainIdentifier", &i3z67, nil, &t209, ks, &e1PXh)
 var sMjFa = f("event", &ikify, nil, &t221, kb, &eMjFa)
-var s18uz = f("clientToken", &iMQq9, nil, &t284, ks, &e18uz)
+var s18uz = f("clientToken", &iMQq9, nil, &t285, ks, &e18uz)
 var shCOn = s(&ihCOn, &mhCOn, nil, kT, &ehCOn)
 var sjPrU = f("id", &ia00b, nil, nil, ks, &ejPrU)
 var sWqkR = f("domainId", &i3z67, nil, nil, ks, &eWqkR)
@@ -10227,6 +10259,7 @@ var s6zfQ = f("reviewerId", &pString, nil, nil, ks, &e6zfQ)
 var stfle = f("decisionComment", &i31ar, nil, &t197, ks, &etfle)
 var sLNgt = f("existingSubscriptionId", &ixs3k, nil, nil, ks, &eLNgt)
 var s1GDf = f("metadataForms", &iKDYi, &mKDYi, nil, kL, &e1GDf)
+var soJjf = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eoJjf)
 var slGhK = s(&ilGhK, &mlGhK, nil, kT, &elGhK)
 var sLh4R = f("domainIdentifier", &i3z67, nil, &t209, ks, &eLh4R)
 var s9hPK = f("entityType", &iiDVy, &miDVy, &t209, ke, &e9hPK)
@@ -10259,6 +10292,7 @@ var sPahv = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &ePahv)
 var suJGa = f("subscribedListing", &iT7ij, &mT7ij, nil, kT, &euJGa)
 var sJQc8 = f("subscriptionRequestId", &igbK7, nil, nil, ks, &eJQc8)
 var sig3E = f("retainPermissions", &pBoolean, nil, nil, kz, &eig3E)
+var seZsM = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &eeZsM)
 var sK8Jc = s(&iK8Jc, &mK8Jc, nil, kT, &eK8Jc)
 var sOniw = f("domainIdentifier", &i3z67, nil, &t209, ks, &eOniw)
 var szLrb = f("groupType", &iFEcj, &mFEcj, nil, ke, &ezLrb)
@@ -10461,7 +10495,7 @@ var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
 var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
 var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
 var s0qZ7 = f("resourceArn", &pString, nil, &t209, ks, &e0qZ7)
-var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t285, kL, &e38Ee)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t286, kL, &e38Ee)
 var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
 var s30TY = s(&i30TY, &m30TY, nil, kT, &e30TY)
 var s0n48 = f("domainIdentifier", &i3z67, nil, &t209, ks, &e0n48)
@@ -10884,6 +10918,8 @@ var sn1F6 = f("subscriptionTargetId", &ihzA7, nil, nil, ks, &en1F6)
 var sJnIO = f("grantedEntity", &iDbaa, &mDbaa, nil, kU, &eJnIO)
 var saCop = f("status", &iwT33, &mwT33, nil, ke, &eaCop)
 var sEjFb = f("assets", &iahrO, &mahrO, nil, kL, &eEjFb)
+var sT3f2 = f("subscribedPrincipal", &iaqWY, &maqWY, nil, kU, &eT3f2)
+var sPziu = f("subscribedLocation", &iMums, &mMums, nil, kT, &ePziu)
 var sQm1l = f("subscriptionId", &ixs3k, nil, nil, ks, &eQm1l)
 var sqwDF = s(&iqwDF, &mqwDF, nil, kT, &eqwDF)
 var sTx1A = f("domainIdentifier", &i3z67, nil, &t209, ks, &eTx1A)
@@ -10904,6 +10940,7 @@ var s6Ios = f("reviewerId", &pString, nil, nil, ks, &e6Ios)
 var slaWN = f("decisionComment", &i31ar, nil, &t197, ks, &elaWN)
 var srGGl = f("existingSubscriptionId", &ixs3k, nil, nil, ks, &erGGl)
 var s0pHz = f("metadataForms", &iKDYi, &mKDYi, nil, kL, &e0pHz)
+var ssdaY = f("defaultSubscribedLocation", &iMums, &mMums, nil, kT, &esdaY)
 var sM3NI = s(&iM3NI, &mM3NI, nil, kT, &eM3NI)
 var sh6R0 = f("domainIdentifier", &i3z67, nil, &t209, ks, &eh6R0)
 var sWLNp = f("environmentIdentifier", &iRgdw, nil, &t209, ks, &eWLNp)
@@ -14494,6 +14531,10 @@ var SubscribedListingItem_productListing = &srMwM
 var _SubscribedListings = &sY0Zb
 var _SubscribedListings_member = &sRjkW
 
+var SubscribedLocation = &sMums
+var SubscribedLocation_accountId = &sm4ac
+var SubscribedLocation_region = &s8nvE
+
 var SubscribedPrincipal = &saqWY
 var SubscribedPrincipal_project = &sjn6F
 var SubscribedPrincipal_user = &szw6z
@@ -14574,6 +14615,8 @@ var SubscriptionGrantSummary_subscriptionTargetId = &suKot
 var SubscriptionGrantSummary_grantedEntity = &sNDVp
 var SubscriptionGrantSummary_status = &sOc7q
 var SubscriptionGrantSummary_assets = &sEwT0
+var SubscriptionGrantSummary_subscribedPrincipal = &sMM8J
+var SubscriptionGrantSummary_subscribedLocation = &sYqM0
 var SubscriptionGrantSummary_subscriptionId = &sTB62
 
 var _SubscriptionId = &sxs3k
@@ -14603,6 +14646,7 @@ var SubscriptionRequestSummary_reviewerId = &sFb9V
 var SubscriptionRequestSummary_decisionComment = &sdQlI
 var SubscriptionRequestSummary_existingSubscriptionId = &simOm
 var SubscriptionRequestSummary_metadataFormsSummary = &sjEGe
+var SubscriptionRequestSummary_defaultSubscribedLocation = &sNiK3
 
 var _Subscriptions = &shCZR
 var _Subscriptions_member = &sHomV
@@ -14624,6 +14668,7 @@ var SubscriptionSummary_subscribedPrincipal = &sk7dS
 var SubscriptionSummary_subscribedListing = &szs1p
 var SubscriptionSummary_subscriptionRequestId = &s2GHJ
 var SubscriptionSummary_retainPermissions = &saR53
+var SubscriptionSummary_defaultSubscribedLocation = &seTPU
 
 var SubscriptionTargetForm = &stLqf
 var SubscriptionTargetForm_formName = &sCC7J
@@ -14989,6 +15034,7 @@ var AcceptSubscriptionRequestOutput_reviewerId = &sLZNl
 var AcceptSubscriptionRequestOutput_decisionComment = &sGlhZ
 var AcceptSubscriptionRequestOutput_existingSubscriptionId = &sW9YE
 var AcceptSubscriptionRequestOutput_metadataForms = &sN6LA
+var AcceptSubscriptionRequestOutput_defaultSubscribedLocation = &sFWQJ
 
 var AddEntityOwnerInput = &sgWDg
 var AddEntityOwnerInput_domainIdentifier = &slYfW
@@ -15070,6 +15116,7 @@ var CancelSubscriptionOutput_subscribedPrincipal = &s27on
 var CancelSubscriptionOutput_subscribedListing = &sM6HW
 var CancelSubscriptionOutput_subscriptionRequestId = &s1Qrm
 var CancelSubscriptionOutput_retainPermissions = &sDkyn
+var CancelSubscriptionOutput_defaultSubscribedLocation = &smfwK
 
 var CreateAccountPoolInput = &sfD0r
 var CreateAccountPoolInput_domainIdentifier = &srLTo
@@ -15693,6 +15740,8 @@ var CreateSubscriptionGrantInput_subscriptionTargetIdentifier = &srYZE
 var CreateSubscriptionGrantInput_grantedEntity = &sIaXO
 var CreateSubscriptionGrantInput_assetTargetNames = &sESwZ
 var CreateSubscriptionGrantInput_clientToken = &sqrCo
+var CreateSubscriptionGrantInput_subscribedPrincipal = &s4bpx
+var CreateSubscriptionGrantInput_subscribedLocation = &ssB4o
 
 var CreateSubscriptionGrantOutput = &s0OTS
 var CreateSubscriptionGrantOutput_id = &sB3dx
@@ -15706,6 +15755,8 @@ var CreateSubscriptionGrantOutput_subscriptionTargetId = &sv5CW
 var CreateSubscriptionGrantOutput_grantedEntity = &sPk4p
 var CreateSubscriptionGrantOutput_status = &sgU2H
 var CreateSubscriptionGrantOutput_assets = &slYtD
+var CreateSubscriptionGrantOutput_subscribedPrincipal = &s9TyR
+var CreateSubscriptionGrantOutput_subscribedLocation = &s6Ijm
 var CreateSubscriptionGrantOutput_subscriptionId = &sBbys
 
 var CreateSubscriptionRequestInput = &sbrXV
@@ -15717,6 +15768,7 @@ var CreateSubscriptionRequestInput_clientToken = &s4WN7
 var CreateSubscriptionRequestInput_metadataForms = &sOtpt
 var CreateSubscriptionRequestInput_assetPermissions = &s0VfD
 var CreateSubscriptionRequestInput_assetScopes = &s5Oxv
+var CreateSubscriptionRequestInput_defaultSubscribedLocation = &sdsjY
 
 var CreateSubscriptionRequestOutput = &sAT8B
 var CreateSubscriptionRequestOutput_id = &sxLID
@@ -15733,6 +15785,7 @@ var CreateSubscriptionRequestOutput_reviewerId = &sTQx0
 var CreateSubscriptionRequestOutput_decisionComment = &s5Q14
 var CreateSubscriptionRequestOutput_existingSubscriptionId = &sUZ0V
 var CreateSubscriptionRequestOutput_metadataForms = &sf0bL
+var CreateSubscriptionRequestOutput_defaultSubscribedLocation = &sHfyp
 
 var CreateSubscriptionTargetInput = &s1Grp
 var CreateSubscriptionTargetInput_domainIdentifier = &syUrS
@@ -15975,6 +16028,8 @@ var DeleteSubscriptionGrantOutput_subscriptionTargetId = &sMa7J
 var DeleteSubscriptionGrantOutput_grantedEntity = &sDIL2
 var DeleteSubscriptionGrantOutput_status = &stBiG
 var DeleteSubscriptionGrantOutput_assets = &shD62
+var DeleteSubscriptionGrantOutput_subscribedPrincipal = &s3wRR
+var DeleteSubscriptionGrantOutput_subscribedLocation = &s4mev
 var DeleteSubscriptionGrantOutput_subscriptionId = &sfe1K
 
 var DeleteSubscriptionRequestInput = &sW4XW
@@ -16665,6 +16720,8 @@ var GetSubscriptionGrantOutput_subscriptionTargetId = &sFbiw
 var GetSubscriptionGrantOutput_grantedEntity = &sbNXv
 var GetSubscriptionGrantOutput_status = &sxeF0
 var GetSubscriptionGrantOutput_assets = &sB4QR
+var GetSubscriptionGrantOutput_subscribedPrincipal = &s2Xb1
+var GetSubscriptionGrantOutput_subscribedLocation = &sywOk
 var GetSubscriptionGrantOutput_subscriptionId = &sbsBC
 
 var GetSubscriptionInput = &sSKxc
@@ -16683,6 +16740,7 @@ var GetSubscriptionOutput_subscribedPrincipal = &secVG
 var GetSubscriptionOutput_subscribedListing = &sQP0p
 var GetSubscriptionOutput_subscriptionRequestId = &sMuZZ
 var GetSubscriptionOutput_retainPermissions = &s6rTN
+var GetSubscriptionOutput_defaultSubscribedLocation = &sCATo
 
 var GetSubscriptionRequestDetailsInput = &stdVb
 var GetSubscriptionRequestDetailsInput_domainIdentifier = &s3L7K
@@ -16703,6 +16761,7 @@ var GetSubscriptionRequestDetailsOutput_reviewerId = &seLNh
 var GetSubscriptionRequestDetailsOutput_decisionComment = &sAGgV
 var GetSubscriptionRequestDetailsOutput_existingSubscriptionId = &spUjg
 var GetSubscriptionRequestDetailsOutput_metadataForms = &sIC1n
+var GetSubscriptionRequestDetailsOutput_defaultSubscribedLocation = &saSJa
 
 var GetSubscriptionTargetInput = &sgF2s
 var GetSubscriptionTargetInput_domainIdentifier = &sbWv4
@@ -17129,6 +17188,7 @@ var ListSubscriptionGrantsInput_owningProjectId = &sqSCu
 var ListSubscriptionGrantsInput_owningIamPrincipalArn = &sh1xp
 var ListSubscriptionGrantsInput_owningUserId = &scsht
 var ListSubscriptionGrantsInput_owningGroupId = &sjj4A
+var ListSubscriptionGrantsInput_requesterId = &sDeBR
 var ListSubscriptionGrantsInput_sortBy = &sN23K
 var ListSubscriptionGrantsInput_sortOrder = &smGJG
 var ListSubscriptionGrantsInput_maxResults = &sdgQK
@@ -17147,6 +17207,7 @@ var ListSubscriptionRequestsInput_owningIamPrincipalArn = &sTjoV
 var ListSubscriptionRequestsInput_approverProjectId = &senrw
 var ListSubscriptionRequestsInput_owningUserId = &sI0p5
 var ListSubscriptionRequestsInput_owningGroupId = &sZmcE
+var ListSubscriptionRequestsInput_requesterId = &sYlhv
 var ListSubscriptionRequestsInput_sortBy = &soHx9
 var ListSubscriptionRequestsInput_sortOrder = &snrT6
 var ListSubscriptionRequestsInput_maxResults = &sz0Pt
@@ -17166,6 +17227,7 @@ var ListSubscriptionsInput_owningIamPrincipalArn = &snaQE
 var ListSubscriptionsInput_owningUserId = &sjPWq
 var ListSubscriptionsInput_owningGroupId = &skLnU
 var ListSubscriptionsInput_approverProjectId = &sxgmj
+var ListSubscriptionsInput_requesterId = &sWb9V
 var ListSubscriptionsInput_sortBy = &swebs
 var ListSubscriptionsInput_sortOrder = &sZYyR
 var ListSubscriptionsInput_maxResults = &sSEgv
@@ -17308,6 +17370,7 @@ var RejectSubscriptionRequestOutput_reviewerId = &s6zfQ
 var RejectSubscriptionRequestOutput_decisionComment = &stfle
 var RejectSubscriptionRequestOutput_existingSubscriptionId = &sLNgt
 var RejectSubscriptionRequestOutput_metadataForms = &s1GDf
+var RejectSubscriptionRequestOutput_defaultSubscribedLocation = &soJjf
 
 var RemoveEntityOwnerInput = &slGhK
 var RemoveEntityOwnerInput_domainIdentifier = &sLh4R
@@ -17346,6 +17409,7 @@ var RevokeSubscriptionOutput_subscribedPrincipal = &sPahv
 var RevokeSubscriptionOutput_subscribedListing = &suJGa
 var RevokeSubscriptionOutput_subscriptionRequestId = &sJQc8
 var RevokeSubscriptionOutput_retainPermissions = &sig3E
+var RevokeSubscriptionOutput_defaultSubscribedLocation = &seZsM
 
 var SearchGroupProfilesInput = &sK8Jc
 var SearchGroupProfilesInput_domainIdentifier = &sOniw
@@ -18041,6 +18105,8 @@ var UpdateSubscriptionGrantStatusOutput_subscriptionTargetId = &sn1F6
 var UpdateSubscriptionGrantStatusOutput_grantedEntity = &sJnIO
 var UpdateSubscriptionGrantStatusOutput_status = &saCop
 var UpdateSubscriptionGrantStatusOutput_assets = &sEjFb
+var UpdateSubscriptionGrantStatusOutput_subscribedPrincipal = &sT3f2
+var UpdateSubscriptionGrantStatusOutput_subscribedLocation = &sPziu
 var UpdateSubscriptionGrantStatusOutput_subscriptionId = &sQm1l
 
 var UpdateSubscriptionRequestInput = &sqwDF
@@ -18063,6 +18129,7 @@ var UpdateSubscriptionRequestOutput_reviewerId = &s6Ios
 var UpdateSubscriptionRequestOutput_decisionComment = &slaWN
 var UpdateSubscriptionRequestOutput_existingSubscriptionId = &srGGl
 var UpdateSubscriptionRequestOutput_metadataForms = &s0pHz
+var UpdateSubscriptionRequestOutput_defaultSubscribedLocation = &ssdaY
 
 var UpdateSubscriptionTargetInput = &sM3NI
 var UpdateSubscriptionTargetInput_domainIdentifier = &sh6R0

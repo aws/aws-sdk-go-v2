@@ -1842,6 +1842,30 @@ func TestUpdateResponseSnapshot_DeletePipeline(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeletePipelineExecutionArtifacts(t *testing.T) {
+	want := &DeletePipelineExecutionArtifactsOutput{
+		ArtifactsPersistenceStatus: types.ArtifactsPersistenceStatus("AVAILABLE"),
+	}
+	proto := restjson1.New(schemas.AWSIoTSiteWise)
+	opSchema := smithy.NewOperationSchema(schemas.DeletePipelineExecutionArtifacts, schemas.DeletePipelineExecutionArtifactsResponse, schemas.DeletePipelineExecutionArtifactsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeletePipelineExecutionArtifacts.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeletePortal(t *testing.T) {
 	want := &DeletePortalOutput{
 		PortalStatus: &types.PortalStatus{
@@ -4662,6 +4686,9 @@ func TestUpdateResponseSnapshot_DescribePipeline(t *testing.T) {
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
 		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
+		},
 		Computations: []types.ComputeNode{
 			{
 				ComputeNodeName: ptr.String("__ComputeNodeName__"),
@@ -4780,12 +4807,18 @@ func TestUpdateResponseSnapshot_DescribePipelineExecution(t *testing.T) {
 			},
 		},
 		ExecutionPriority: ptr.Int32(1),
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
+		},
+		ArtifactsPersistenceStatus:    types.ArtifactsPersistenceStatus("AVAILABLE"),
+		ArtifactsPersistenceExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ComputeNodeExecutionDetails: []types.ComputeNodeExecutionDetails{
 			{
 				ComputeNodeName: ptr.String("__ComputeNodeName__"),
 				TaskName:        ptr.String("__TaskName__"),
 				TaskArn:         ptr.String("__TaskArn__"),
 				TaskVersion:     ptr.String("__TaskVersion__"),
+				AttemptNumber:   ptr.Int32(1),
 				DependsOn: []string{
 					"__Member__",
 					"__Member__",
@@ -4842,6 +4875,7 @@ func TestUpdateResponseSnapshot_DescribePipelineExecution(t *testing.T) {
 				TaskName:        ptr.String("__TaskName__"),
 				TaskArn:         ptr.String("__TaskArn__"),
 				TaskVersion:     ptr.String("__TaskVersion__"),
+				AttemptNumber:   ptr.Int32(1),
 				DependsOn: []string{
 					"__Member__",
 					"__Member__",
@@ -8123,6 +8157,34 @@ func TestUpdateResponseSnapshot_PutStorageConfiguration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("PutStorageConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RedrivePipelineExecution(t *testing.T) {
+	want := &RedrivePipelineExecutionOutput{
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+		ComputeNodeNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.AWSIoTSiteWise)
+	opSchema := smithy.NewOperationSchema(schemas.RedrivePipelineExecution, schemas.RedrivePipelineExecutionResponse, schemas.RedrivePipelineExecutionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RedrivePipelineExecution.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

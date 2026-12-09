@@ -54,6 +54,11 @@ type StartPipelineExecutionInput struct {
 	// successful request without performing the operation again.
 	ClientToken *string
 
+	// Overrides the pipeline's artifacts persistence configuration for this
+	// execution. When omitted, the execution uses the configuration defined on the
+	// pipeline.
+	ExecutionArtifactsPersistenceConfigurationOverrides *types.ArtifactsPersistenceConfiguration
+
 	// Runtime environment variable overrides for the execution. Includes global
 	// variables that apply to all compute nodes and computeNodes for per-node
 	// overrides. These take the highest priority in the environment variable
@@ -83,6 +88,11 @@ func (v *StartPipelineExecutionInput) Serialize(s smithy.ShapeSerializer) {
 func (v *StartPipelineExecutionInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.StartPipelineExecutionRequest_clientToken, *v.ClientToken)
+	}
+	if v.ExecutionArtifactsPersistenceConfigurationOverrides != nil {
+		s.WriteStruct(schemas.StartPipelineExecutionRequest_executionArtifactsPersistenceConfigurationOverrides)
+		v.ExecutionArtifactsPersistenceConfigurationOverrides.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.ExecutionEnvironmentVariableOverrides != nil {
 		s.WriteStruct(schemas.StartPipelineExecutionRequest_executionEnvironmentVariableOverrides)

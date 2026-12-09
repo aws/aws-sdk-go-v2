@@ -33141,6 +33141,14 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 						},
 					},
 				},
+				OwnerOrganizationPaths: []types.OwnerOrganizationPath{
+					{
+						Path: ptr.String("__Path__"),
+					},
+					{
+						Path: ptr.String("__Path__"),
+					},
+				},
 				ImageId:       ptr.String("__ImageId__"),
 				ImageLocation: ptr.String("__ImageLocation__"),
 				State:         types.ImageState("pending"),
@@ -33310,6 +33318,14 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 						{
 							InstanceType: ptr.String("__InstanceType__"),
 						},
+					},
+				},
+				OwnerOrganizationPaths: []types.OwnerOrganizationPath{
+					{
+						Path: ptr.String("__Path__"),
+					},
+					{
+						Path: ptr.String("__Path__"),
 					},
 				},
 				ImageId:       ptr.String("__ImageId__"),
@@ -68153,6 +68169,53 @@ func TestCheckResponseSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t 
 	}
 }
 
+func TestCheckResponseSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	want := &DisableAwsOrganizationsFeatureOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisableAwsOrganizationsFeature.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisableAwsOrganizationsFeature(context.Background(), &DisableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisableAwsOrganizationsFeature.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	want := &DisableAwsOrganizationsManagementOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisableAwsOrganizationsManagement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisableAwsOrganizationsManagement(context.Background(), &DisableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisableAwsOrganizationsManagement.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DisableCapacityManager(t *testing.T) {
 	want := &DisableCapacityManagerOutput{
 		CapacityManagerStatus: types.CapacityManagerStatus("enabled"),
@@ -69644,6 +69707,57 @@ func TestCheckResponseSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *
 	}
 }
 
+func TestCheckResponseSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	want := &EnableAwsOrganizationsFeatureOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("EnableAwsOrganizationsFeature.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.EnableAwsOrganizationsFeature(context.Background(), &EnableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "EnableAwsOrganizationsFeature.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	want := &EnableAwsOrganizationsManagementOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("EnableAwsOrganizationsManagement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.EnableAwsOrganizationsManagement(context.Background(), &EnableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+		Features: []types.AwsOrganizationsFeature{
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "EnableAwsOrganizationsManagement.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_EnableCapacityManager(t *testing.T) {
 	want := &EnableCapacityManagerOutput{
 		CapacityManagerStatus: types.CapacityManagerStatus("enabled"),
@@ -70987,6 +71101,31 @@ func TestCheckResponseSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetAwsNetworkPerformanceData.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	want := &GetAwsOrganizationsFeatureStateOutput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		State:   types.AwsOrganizationsFeatureStateValue("enabled"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAwsOrganizationsFeatureState.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAwsOrganizationsFeatureState(context.Background(), &GetAwsOrganizationsFeatureStateInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAwsOrganizationsFeatureState.response", err)
 	}
 }
 

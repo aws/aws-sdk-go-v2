@@ -16081,8 +16081,7 @@ type EbsInstanceBlockDevice struct {
 	// default EBS card index is 0.
 	EbsCardIndex *int32
 
-	// The Multi-Availability Zone configuration of the volume. Returned only for
-	// Multi-Availability Zone volumes.
+	// Reserved for future use.
 	MultiAvailabilityZoneConfiguration *MultiAvailabilityZoneVolumeConfiguration
 
 	// The service provider that manages the EBS volume.
@@ -24306,6 +24305,19 @@ type Image struct {
 	// The ID of the Amazon Web Services account that owns the image.
 	OwnerId *string
 
+	// The organization path of the account that owns the AMI, as it was when the AMI
+	// was created, in the format of the aws:PrincipalOrgPaths condition key. When
+	// present, the list contains one path. Amazon EC2 records the path when the owning
+	// account creates the AMI, if the account's organization has image organization
+	// path stamping enabled in that Amazon Web Services Region. The path doesn't
+	// change if the account later moves to another organizational unit or
+	// organization, and Amazon EC2 doesn't add it to AMIs that already exist.
+	//
+	// For more information, see [Organization path on AMIs] in the Amazon EC2 User Guide.
+	//
+	// [Organization path on AMIs]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html
+	OwnerOrganizationPaths []OwnerOrganizationPath
+
 	// This value is set to windows for Windows AMIs; otherwise, it is blank.
 	Platform PlatformValues
 
@@ -24472,6 +24484,9 @@ func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OwnerId != nil {
 		s.WriteString(schemas.Image_OwnerId, *v.OwnerId)
 	}
+	if v.OwnerOrganizationPaths != nil {
+		serializeOwnerOrganizationPathList(s, schemas.Image_OwnerOrganizationPaths, v.OwnerOrganizationPaths)
+	}
 	if v.Platform != "" {
 		s.WriteString(schemas.Image_Platform, string(v.Platform))
 	}
@@ -24621,6 +24636,8 @@ func (v *Image) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Image_OwnerId:
 			v.OwnerId = new(string)
 			return d.ReadString(schemas.Image_OwnerId, v.OwnerId)
+		case schemas.Image_OwnerOrganizationPaths:
+			return deserializeOwnerOrganizationPathList(d, schemas.Image_OwnerOrganizationPaths, &v.OwnerOrganizationPaths)
 		case schemas.Image_Platform:
 			var ev string
 			if err := d.ReadString(schemas.Image_Platform, &ev); err != nil {
@@ -24815,9 +24832,17 @@ type ImageCriterion struct {
 	//   - 12-digit account ID: Allow AMIs created by this account. One or more
 	//   account IDs can be specified.
 	//
+	//   - Organization path: Allow AMIs whose owning account is in the specified
+	//   organization or organizational unit (OU). Use the format of the
+	//   aws:PrincipalOrgPaths condition key, for example o-123/* for an organization
+	//   or o-123/r-xxx/ou-def/ for an OU. An AMI matches only if it has an
+	//   organization path. For more information, see [Allow AMIs by organization path]in the Amazon EC2 User Guide.
+	//
 	//   - none : Allow AMIs created by your own account only.
 	//
 	// Maximum: 200 values
+	//
+	// [Allow AMIs by organization path]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis
 	ImageProviders []string
 
 	// The watermark criteria that an AMI must match to be allowed. An AMI is allowed
@@ -24965,10 +24990,18 @@ type ImageCriterionRequest struct {
 	//   - 12-digit account ID: Allow AMIs created by the specified accounts. One or
 	//   more account IDs can be specified.
 	//
+	//   - Organization path: Allow AMIs whose owning account is in the specified
+	//   organization or organizational unit (OU). Use the format of the
+	//   aws:PrincipalOrgPaths condition key, for example o-123/* for an organization
+	//   or o-123/r-xxx/ou-def/ for an OU. An AMI matches only if it has an
+	//   organization path. For more information, see [Allow AMIs by organization path]in the Amazon EC2 User Guide.
+	//
 	//   - none : Allow AMIs created by your own account only. When none is specified,
 	//   no other values can be specified.
 	//
 	// Maximum: 200 values
+	//
+	// [Allow AMIs by organization path]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis
 	ImageProviders []string
 
 	// The watermark criteria that an AMI must match to be allowed. An AMI is allowed
@@ -48247,10 +48280,10 @@ type NetworkFirewallAssociation struct {
 	//
 	//   - active : The firewall inspects traffic for the VPC.
 	//
-	//   - disabling : AWS is removing the firewall from the VPC.
+	//   - disabling : Amazon Web Services is removing the firewall from the VPC.
 	//
-	//   - pending : AWS is setting up the firewall for the VPC. The firewall might not
-	//   inspect traffic yet.
+	//   - pending : Amazon Web Services is setting up the firewall for the VPC. The
+	//   firewall might not inspect traffic yet.
 	FirewallOnboardingStatus FirewallOnboardingStatus
 
 	noSmithyDocumentSerde
@@ -50732,6 +50765,41 @@ func (v *OutpostLag) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.OutpostLag_State, v.State)
 		case schemas.OutpostLag_Tags:
 			return deserializeTagList(d, schemas.OutpostLag_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// The organization path of the account that owns an AMI, as it was when the AMI
+// was created.
+type OwnerOrganizationPath struct {
+
+	// The organization path, in the format of the aws:PrincipalOrgPaths condition
+	// key. The path starts with the organization ID and the root ID, followed by the
+	// organizational units (OUs) from the root down to the account's parent, for
+	// example o-123/r-xxx/ou-def/ou-abc/ .
+	Path *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OwnerOrganizationPath) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OwnerOrganizationPath)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OwnerOrganizationPath) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Path != nil {
+		s.WriteString(schemas.OwnerOrganizationPath_Path, *v.Path)
+	}
+}
+func (v *OwnerOrganizationPath) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OwnerOrganizationPath, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OwnerOrganizationPath_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.OwnerOrganizationPath_Path, v.Path)
 		}
 		return nil
 	})

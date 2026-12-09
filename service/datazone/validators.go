@@ -7104,6 +7104,24 @@ func validateSubscribedListingInputs(v []types.SubscribedListingInput) error {
 	}
 }
 
+func validateSubscribedLocation(v *types.SubscribedLocation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SubscribedLocation"}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSubscriptionTargetForm(v *types.SubscriptionTargetForm) error {
 	if v == nil {
 		return nil
@@ -8144,6 +8162,11 @@ func validateOpCreateSubscriptionGrantInput(v *CreateSubscriptionGrantInput) err
 			invalidParams.AddNested("AssetTargetNames", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SubscribedLocation != nil {
+		if err := validateSubscribedLocation(v.SubscribedLocation); err != nil {
+			invalidParams.AddNested("SubscribedLocation", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -8185,6 +8208,11 @@ func validateOpCreateSubscriptionRequestInput(v *CreateSubscriptionRequestInput)
 	if v.AssetScopes != nil {
 		if err := validateAcceptedAssetScopes(v.AssetScopes); err != nil {
 			invalidParams.AddNested("AssetScopes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DefaultSubscribedLocation != nil {
+		if err := validateSubscribedLocation(v.DefaultSubscribedLocation); err != nil {
+			invalidParams.AddNested("DefaultSubscribedLocation", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

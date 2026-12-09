@@ -5685,7 +5685,12 @@ func (v *Layer) Deserialize(d smithy.ShapeDeserializer) error {
 // [Lambda layer]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
 type LayersListItem struct {
 
-	// The newest version of the layer.
+	// The description of the layer. Not returned for layer versions that have no
+	// parent layer.
+	Description *string
+
+	// The newest version of the layer. Not returned when the layer has no versions or
+	// is in the Deleting state.
 	LatestMatchingVersion *LayerVersionsListItem
 
 	// The Amazon Resource Name (ARN) of the function layer.
@@ -5693,6 +5698,10 @@ type LayersListItem struct {
 
 	// The name of the layer.
 	LayerName *string
+
+	// The current state of the layer. Possible values are Pending , Active , Failed ,
+	// and Deleting . Not returned for layer versions that have no parent layer.
+	State LayerState
 
 	noSmithyDocumentSerde
 }
@@ -5704,6 +5713,9 @@ func (v *LayersListItem) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LayersListItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.LayersListItem_Description, *v.Description)
+	}
 	if v.LatestMatchingVersion != nil {
 		s.WriteStruct(schemas.LayersListItem_LatestMatchingVersion)
 		v.LatestMatchingVersion.SerializeMembers(s)
@@ -5715,10 +5727,16 @@ func (v *LayersListItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LayerName != nil {
 		s.WriteString(schemas.LayersListItem_LayerName, *v.LayerName)
 	}
+	if v.State != "" {
+		s.WriteString(schemas.LayersListItem_State, string(v.State))
+	}
 }
 func (v *LayersListItem) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LayersListItem, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.LayersListItem_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.LayersListItem_Description, v.Description)
 		case schemas.LayersListItem_LatestMatchingVersion:
 			v.LatestMatchingVersion = &LayerVersionsListItem{}
 			return v.LatestMatchingVersion.Deserialize(d)
@@ -5728,6 +5746,13 @@ func (v *LayersListItem) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.LayersListItem_LayerName:
 			v.LayerName = new(string)
 			return d.ReadString(schemas.LayersListItem_LayerName, v.LayerName)
+		case schemas.LayersListItem_State:
+			var ev string
+			if err := d.ReadString(schemas.LayersListItem_State, &ev); err != nil {
+				return err
+			}
+			v.State = LayerState(ev)
+			return nil
 		}
 		return nil
 	})

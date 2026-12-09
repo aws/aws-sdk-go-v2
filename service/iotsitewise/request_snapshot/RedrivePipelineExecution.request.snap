@@ -1,0 +1,5 @@
+POST /workspaces/__WorkspaceName__/pipelines/__PipelineName__/executions/__PipelineExecutionId__/redrive
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","computeNodeNames":["__Member__","__Member__"]}

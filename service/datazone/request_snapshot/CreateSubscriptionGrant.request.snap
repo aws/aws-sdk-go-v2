@@ -2,4 +2,4 @@ POST /v2/domains/__DomainIdentifier__/subscription-grants
 
 Content-Type: application/json
 
-{"assetTargetNames":[{"assetId":"__AssetId__","targetName":"__TargetName__"},{"assetId":"__AssetId__","targetName":"__TargetName__"}],"clientToken":"__ClientToken__","environmentIdentifier":"__EnvironmentIdentifier__","grantedEntity":{"listing":{"identifier":"__Identifier__","revision":"__Revision__"}},"subscriptionTargetIdentifier":"__SubscriptionTargetIdentifier__"}
+{"assetTargetNames":[{"assetId":"__AssetId__","targetName":"__TargetName__"},{"assetId":"__AssetId__","targetName":"__TargetName__"}],"clientToken":"__ClientToken__","environmentIdentifier":"__EnvironmentIdentifier__","grantedEntity":{"listing":{"identifier":"__Identifier__","revision":"__Revision__"}},"subscribedLocation":{"accountId":"__AccountId__","region":"__Region__"},"subscribedPrincipal":{"project":{"identifier":"__Identifier__"}},"subscriptionTargetIdentifier":"__SubscriptionTargetIdentifier__"}

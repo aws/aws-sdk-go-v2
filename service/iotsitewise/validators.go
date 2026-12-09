@@ -830,6 +830,26 @@ func (m *validateOpDeleteGateway) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeletePipelineExecutionArtifacts struct {
+}
+
+func (*validateOpDeletePipelineExecutionArtifacts) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeletePipelineExecutionArtifacts) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeletePipelineExecutionArtifactsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeletePipelineExecutionArtifactsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeletePipeline struct {
 }
 
@@ -2250,6 +2270,26 @@ func (m *validateOpPutStorageConfiguration) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpRedrivePipelineExecution struct {
+}
+
+func (*validateOpRedrivePipelineExecution) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRedrivePipelineExecution) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RedrivePipelineExecutionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRedrivePipelineExecutionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStartPipelineExecution struct {
 }
 
@@ -2814,6 +2854,10 @@ func addOpDeleteGatewayValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteGateway{}, middleware.After)
 }
 
+func addOpDeletePipelineExecutionArtifactsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeletePipelineExecutionArtifacts{}, middleware.After)
+}
+
 func addOpDeletePipelineValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeletePipeline{}, middleware.After)
 }
@@ -3098,6 +3142,10 @@ func addOpPutStorageConfigurationValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpPutStorageConfiguration{}, middleware.After)
 }
 
+func addOpRedrivePipelineExecutionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRedrivePipelineExecution{}, middleware.After)
+}
+
 func addOpStartPipelineExecutionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartPipelineExecution{}, middleware.After)
 }
@@ -3200,6 +3248,21 @@ func validateAlarms(v *types.Alarms) error {
 	invalidParams := smithy.InvalidParamsError{Context: "Alarms"}
 	if v.AlarmRoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AlarmRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateArtifactsPersistenceConfiguration(v *types.ArtifactsPersistenceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ArtifactsPersistenceConfiguration"}
+	if v.FailedExecutionRetentionInHours == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FailedExecutionRetentionInHours"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5966,6 +6029,11 @@ func validateOpCreatePipelineInput(v *CreatePipelineInput) error {
 	if v.PipelineName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PipelineName"))
 	}
+	if v.ArtifactsPersistenceConfiguration != nil {
+		if err := validateArtifactsPersistenceConfiguration(v.ArtifactsPersistenceConfiguration); err != nil {
+			invalidParams.AddNested("ArtifactsPersistenceConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.Computations == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Computations"))
 	} else if v.Computations != nil {
@@ -6227,6 +6295,27 @@ func validateOpDeleteGatewayInput(v *DeleteGatewayInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteGatewayInput"}
 	if v.GatewayId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("GatewayId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeletePipelineExecutionArtifactsInput(v *DeletePipelineExecutionArtifactsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeletePipelineExecutionArtifactsInput"}
+	if v.WorkspaceName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceName"))
+	}
+	if v.PipelineName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PipelineName"))
+	}
+	if v.PipelineExecutionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PipelineExecutionId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -7457,6 +7546,27 @@ func validateOpPutStorageConfigurationInput(v *PutStorageConfigurationInput) err
 	}
 }
 
+func validateOpRedrivePipelineExecutionInput(v *RedrivePipelineExecutionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RedrivePipelineExecutionInput"}
+	if v.WorkspaceName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceName"))
+	}
+	if v.PipelineName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PipelineName"))
+	}
+	if v.PipelineExecutionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PipelineExecutionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStartPipelineExecutionInput(v *StartPipelineExecutionInput) error {
 	if v == nil {
 		return nil
@@ -7471,6 +7581,11 @@ func validateOpStartPipelineExecutionInput(v *StartPipelineExecutionInput) error
 	if v.ExecutionMountOverrides != nil {
 		if err := validateMountOverrides(v.ExecutionMountOverrides); err != nil {
 			invalidParams.AddNested("ExecutionMountOverrides", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ExecutionArtifactsPersistenceConfigurationOverrides != nil {
+		if err := validateArtifactsPersistenceConfiguration(v.ExecutionArtifactsPersistenceConfigurationOverrides); err != nil {
+			invalidParams.AddNested("ExecutionArtifactsPersistenceConfigurationOverrides", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -7816,6 +7931,11 @@ func validateOpUpdatePipelineInput(v *UpdatePipelineInput) error {
 	}
 	if v.PipelineName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PipelineName"))
+	}
+	if v.ArtifactsPersistenceConfiguration != nil {
+		if err := validateArtifactsPersistenceConfiguration(v.ArtifactsPersistenceConfiguration); err != nil {
+			invalidParams.AddNested("ArtifactsPersistenceConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.Computations != nil {
 		if err := validateComputeNodeList(v.Computations); err != nil {

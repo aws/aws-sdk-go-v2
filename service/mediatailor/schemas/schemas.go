@@ -137,7 +137,7 @@ var e0K0I,
 	eOl7Z, eGrbP, eB9nq, eRfcQ, e4gZf, e2t8a,
 	eNgTs, e4dgp, em0xV, eE2Oe, eBdty, eiXmz, eiVHl,
 	eIgND, esLht, eyJaN, ePTGB,
-	eToPR, eYTn2, eQpmh, ezfCx, eS4YI, eOIbo, eMEBP, eCcaA,
+	eToPR, eYTn2, eQpmh, ezfCx, eS4YI, eOIbo, eMEBP, eCcaA, eYuGk,
 	eOkR1,
 	eIsEX, eRGm5, equKn, evQfn,
 	evLUM, evxzi, eJLzF,
@@ -214,6 +214,7 @@ var e0K0I,
 	elpSy, etJ4C,
 	elcCO, eo9E1, e71CR,
 	ezLR3, eeqqj,
+	erfWn, eoje4, euXsy,
 	epDD5, e2Onj, eXLj9,
 	ekFI3, ewWja, ePxVW, eltfK, ecyHj,
 	enttk, eb84q, eo19h, e4hwF, eQyfZ, eShvz,
@@ -225,11 +226,13 @@ var e0K0I,
 	eazMP, elG2w,
 	ePcdU, eZUlA, ezaJA, eynNP, esmze,
 	eESE6, eNu6G, e2JQk,
-	eKalk, eKxBN, ecVcw, e3WsF, eWtXU, eFzYG, eEOm2, e68T5, eehq8, eUi2L, eWCUl, eDg92,
+	eKalk, eKxBN, ecVcw, e3WsF, eWtXU, eFzYG, eEOm2, e68T5, eehq8, eUi2L, eWCUl, eDg92, e8Tel,
 	eT48S, eDFEP, e365Z, eQ5xN,
+	eqjts, eqcN5,
 	eMOft, eVx3Y, eZb7Q, ePns9,
 	eZXJm, e8NYR, enEzm, eTkmi, eRz7I, ewdZC, enBjE, encof, eB9qJ,
 	eraZS, eYzzj,
+	ec2ro,
 	ex4DQ, e4d2F, e5Lh9,
 	eny4q, eLn8M, enV9c, elftZ, eKNTb,
 	e5cgi, eGEjF, eFr9J,
@@ -262,8 +265,8 @@ var e0K0I,
 	e0EPR, e0riW, eZOYl, earD1, eHWXN, e1cxg, eJf86, eynbo,
 	emonM, eClRJ, eVmAu, eAvPk, eiIyY, epmio, eJo4V, exbwH, em5To,
 	ei3MA, eHghz, ebzPY, eej9v, eMAul, eFIcY, eMPvR, eECom, elnox, e5xZ1,
-	eiGrZ, eViJZ, e9FRh, e1M4t, eV8td, e6AM8, ez67c, euale, eQlp5, e5JeR,
-	eSFqG, e8H3b, eDQ1k, eY9Hx, e01oC, e9J0o, eLr4p, efSqe, eRNII, erFeP, edD7a, eIXW3, ew6Yw, eBPSa,
+	eiGrZ, eViJZ, e9FRh, e1M4t, eV8td, e6AM8, ez67c, euale, eQlp5, e0zAT, e5JeR,
+	eSFqG, e8H3b, eDQ1k, eY9Hx, e01oC, e9J0o, eLr4p, efSqe, eRNII, erFeP, edD7a, eIXW3, ew6Yw, en74a, eBPSa,
 	eAIHU, eid1k, eGm18, eUMiL, eJ8mY, ekJZR, e4zTG,
 	ePyGB, eA1pN, e1NDc, e73VH, erswY, em6lX, e263P, ejMPO, e4R1x, ezcO3,
 	eVVql, eynge, eElB4, e9WLY, eYpsF,
@@ -291,7 +294,7 @@ var e0K0I,
 	e77qV, eW40k, eMLNr,
 	e1alT, eWfee, eJdfW, e0X2j, exZgU, eV5QU, eKeo3, eGxD9,
 	evyj6, eIdTv, eyPn0,
-	eVHbc, exY5a, eyQHV, eOeqM, eS53B, efvjg, e09NZ, eZYRj, ekcAh, ezlZs, ec9O0, eOFVX, eZgun, eWD3r,
+	eVHbc, exY5a, eyQHV, eOeqM, eS53B, efvjg, e09NZ, eZYRj, ekcAh, ezlZs, ec9O0, eOFVX, eZgun, eg8PV, eWD3r,
 	eQFcT, esNpF,
 	eFtJI, eJ5Dh, eEXx7, eKzrO, e1Vl7, emJHp, eHdau, eTBeF, eF92s, ey2y8,
 	eSZtU, eLi6A, eak7a,
@@ -340,8 +343,8 @@ var e0K0I,
 	e17Dc, eVWVh, ejVFW, eexrB, eQPEX, euqtg, epecw, eS6cT, ebcpG, eWUN5, eCY48, e25hA, e3XeH,
 	egud0, epPls, e6u4e, eMnEQ,
 	eutXJ, ehYT4, etPdV, eC2zO, eNFmM, eCQ8f, eTrDy, eOC8b,
-	ewltQ, eToCF, eGeXn, eTK7X, e9OkY, eIY2K,
-	erH8a, eVSJK, ewz7f, e4Sjl, eQjtR, e8rMU, ef7M0, eczfu, ezoEl, e9vd4, e495K, etUHe, eh7ST, eqHRf,
+	ewltQ, eToCF, eGeXn, eTK7X, e9OkY, eIY2K, e9oY1,
+	erH8a, eVSJK, ewz7f, e4Sjl, eQjtR, e8rMU, ef7M0, eczfu, ezoEl, e9vd4, e495K, etUHe, eh7ST, eOshK, eqHRf,
 	eT3Ia, eGtll, eiLg8, eOyAE, eeltI, etcly,
 	e65TP, e0LSh, eQ3bR, e6c6Z, ezkmU, ecLFS, eqsBp, eb5CW, eC8dF, eAIuI,
 	eQxpR, ekfby, eM8YS, eOJqm,
@@ -522,6 +525,7 @@ var iuio1 = n("PrefetchScheduleType")
 var ilpSy = n("PreRollAdDecisionServerConfiguration")
 var ilcCO = n("PreRollAdSequencingMode")
 var izLR3 = n("PreRollVastResponse")
+var irfWn = n("ProgramStartEndMarkers")
 var ipDD5 = n("RecurringConsumption")
 var ikFI3 = n("RecurringPrefetchConfiguration")
 var inttk = n("RecurringRetrieval")
@@ -535,9 +539,11 @@ var iPcdU = n("ScheduleAdBreak")
 var iESE6 = n("ScheduleConfiguration")
 var iKalk = n("ScheduleEntry")
 var iT48S = n("ScheduleEntryType")
+var iqjts = n("Scte35Markers")
 var iMOft = n("SecretsManagerAccessTokenConfiguration")
 var iZXJm = n("SegmentationDescriptor")
 var iraZS = n("SegmentationDescriptorList")
+var ic2ro = n("SegmentationUpidTypeValue")
 var ix4DQ = n("SegmentDeliveryConfiguration")
 var iny4q = n("SequentialExecutorConfiguration")
 var i5cgi = n("SlateSource")
@@ -859,7 +865,7 @@ var mTfiA = l(&sEOZO, &syZCM)
 var mOl7Z = l(&sGrbP, &sB9nq, &sRfcQ, &s4gZf, &s2t8a)
 var mNgTs = l(&s4dgp, &sm0xV, &sE2Oe, &sBdty, &siXmz, &siVHl)
 var mIgND = l(&ssLht, &syJaN, &sPTGB)
-var mToPR = l(&sYTn2, &sQpmh, &szfCx, &sS4YI, &sOIbo, &sMEBP, &sCcaA)
+var mToPR = l(&sYTn2, &sQpmh, &szfCx, &sS4YI, &sOIbo, &sMEBP, &sCcaA, &sYuGk)
 var mIsEX = l(&sRGm5, &squKn, &svQfn)
 var mvLUM = l(&svxzi, &sJLzF)
 var mVin5 = l(&swnLy)
@@ -931,6 +937,7 @@ var muio1 = l(&spSvu, &s1u3O)
 var mlpSy = l(&stJ4C)
 var mlcCO = l(&so9E1, &s71CR)
 var mzLR3 = l(&seqqj)
+var mrfWn = l(&soje4, &suXsy)
 var mpDD5 = l(&s2Onj, &sXLj9)
 var mkFI3 = l(&swWja, &sPxVW, &sltfK, &scyHj)
 var mnttk = l(&sb84q, &so19h, &s4hwF, &sQyfZ, &sShvz)
@@ -942,8 +949,9 @@ var mP1Ev = l(&sb8NW)
 var mazMP = l(&slG2w)
 var mPcdU = l(&sZUlA, &szaJA, &synNP, &ssmze)
 var mESE6 = l(&sNu6G, &s2JQk)
-var mKalk = lh(&hKalk, &sKxBN, &scVcw, &s3WsF, &sWtXU, &sFzYG, &sEOm2, &s68T5, &sehq8, &sUi2L, &sWCUl, &sDg92)
+var mKalk = lh(&hKalk, &sKxBN, &scVcw, &s3WsF, &sWtXU, &sFzYG, &sEOm2, &s68T5, &sehq8, &sUi2L, &sWCUl, &sDg92, &s8Tel)
 var mT48S = l(&sDFEP, &s365Z, &sQ5xN)
+var mqjts = l(&sqcN5)
 var mMOft = l(&sVx3Y, &sZb7Q, &sPns9)
 var mZXJm = l(&s8NYR, &snEzm, &sTkmi, &sRz7I, &swdZC, &snBjE, &sncof, &sB9qJ)
 var mraZS = l(&sYzzj)
@@ -979,8 +987,8 @@ var mUzLA = l(&skIi6, &s6ZG1, &sxgxz, &sS8DB)
 var m0EPR = l(&s0riW, &sZOYl, &sarD1, &sHWXN, &s1cxg, &sJf86, &synbo)
 var mmonM = l(&sClRJ, &sVmAu, &sAvPk, &siIyY, &spmio, &sJo4V, &sxbwH, &sm5To)
 var mi3MA = lh(&hi3MA, &sHghz, &sbzPY, &sej9v, &sMAul, &sFIcY, &sMPvR, &sECom, &slnox, &s5xZ1)
-var miGrZ = lh(&hiGrZ, &sViJZ, &s9FRh, &s1M4t, &sV8td, &s6AM8, &sz67c, &suale, &sQlp5, &s5JeR)
-var mSFqG = lh(&hSFqG, &s8H3b, &sDQ1k, &sY9Hx, &s01oC, &s9J0o, &sLr4p, &sfSqe, &sRNII, &srFeP, &sdD7a, &sIXW3, &sw6Yw, &sBPSa)
+var miGrZ = lh(&hiGrZ, &sViJZ, &s9FRh, &s1M4t, &sV8td, &s6AM8, &sz67c, &suale, &sQlp5, &s0zAT, &s5JeR)
+var mSFqG = lh(&hSFqG, &s8H3b, &sDQ1k, &sY9Hx, &s01oC, &s9J0o, &sLr4p, &sfSqe, &sRNII, &srFeP, &sdD7a, &sIXW3, &sw6Yw, &sn74a, &sBPSa)
 var mAIHU = l(&sid1k, &sGm18, &sUMiL, &sJ8mY, &skJZR, &s4zTG)
 var mPyGB = lh(&hPyGB, &sA1pN, &s1NDc, &s73VH, &srswY, &sm6lX, &s263P, &sjMPO, &s4R1x, &szcO3)
 var mVVql = l(&synge, &sElB4, &s9WLY, &sYpsF)
@@ -999,7 +1007,7 @@ var mtGnx = lh(&htGnx, &sR8yh, &sKLK3, &sEnOq, &si4ex, &snIeg, &sOPdU, &sm1cL, &
 var m77qV = l(&sW40k, &sMLNr)
 var m1alT = l(&sWfee, &sJdfW, &s0X2j, &sxZgU, &sV5QU, &sKeo3, &sGxD9)
 var mvyj6 = l(&sIdTv, &syPn0)
-var mVHbc = lh(&hVHbc, &sxY5a, &syQHV, &sOeqM, &sS53B, &sfvjg, &s09NZ, &sZYRj, &skcAh, &szlZs, &sc9O0, &sOFVX, &sZgun, &sWD3r)
+var mVHbc = lh(&hVHbc, &sxY5a, &syQHV, &sOeqM, &sS53B, &sfvjg, &s09NZ, &sZYRj, &skcAh, &szlZs, &sc9O0, &sOFVX, &sZgun, &sg8PV, &sWD3r)
 var mQFcT = l(&ssNpF)
 var mFtJI = lh(&hFtJI, &sJ5Dh, &sEXx7, &sKzrO, &s1Vl7, &smJHp, &sHdau, &sTBeF, &sF92s, &sy2y8)
 var mSZtU = l(&sLi6A, &sak7a)
@@ -1045,8 +1053,8 @@ var m3XIt = l(&sd36J, &s5xs5, &s4Xnf, &sQosg, &spnjs)
 var m17Dc = lh(&h17Dc, &sVWVh, &sjVFW, &sexrB, &sQPEX, &suqtg, &specw, &sS6cT, &sbcpG, &sWUN5, &sCY48, &s25hA, &s3XeH)
 var mgud0 = l(&spPls, &s6u4e, &sMnEQ)
 var mutXJ = l(&shYT4, &stPdV, &sC2zO, &sNFmM, &sCQ8f, &sTrDy, &sOC8b)
-var mwltQ = l(&sToCF, &sGeXn, &sTK7X, &s9OkY, &sIY2K)
-var mrH8a = lh(&hrH8a, &sVSJK, &swz7f, &s4Sjl, &sQjtR, &s8rMU, &sf7M0, &sczfu, &szoEl, &s9vd4, &s495K, &stUHe, &sh7ST, &sqHRf)
+var mwltQ = l(&sToCF, &sGeXn, &sTK7X, &s9OkY, &sIY2K, &s9oY1)
+var mrH8a = lh(&hrH8a, &sVSJK, &swz7f, &s4Sjl, &sQjtR, &s8rMU, &sf7M0, &sczfu, &szoEl, &s9vd4, &s495K, &stUHe, &sh7ST, &sOshK, &sqHRf)
 var mT3Ia = l(&sGtll, &siLg8, &sOyAE, &seltI, &stcly)
 var m65TP = lh(&h65TP, &s0LSh, &sQ3bR, &s6c6Z, &szkmU, &scLFS, &sqsBp, &sb5CW, &sC8dF, &sAIuI)
 var mQxpR = l(&skfby, &sM8YS, &sOJqm)
@@ -1093,9 +1101,9 @@ var hIEw5 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 7, 3, 0, 0, 0, 0, 4, 5, 0, 0, 6, 0, 0, 1, 0, 0, 0, 0, 0, 0,
 	8, 0, 0, 0, 0, 2, 0, 9,
 }}
-var hKalk = smithy.MemberHash{Seed: 3, Slots: []uint16{
-	9, 0, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 10, 5, 0, 11, 0, 0, 2, 0, 0, 0, 3, 0,
-	0, 0, 8, 0, 0, 6, 0, 7,
+var hKalk = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 0, 2, 0, 0, 0, 0, 9, 10, 1, 11, 0, 0, 0, 3, 7, 12, 0, 0, 0, 0, 5,
+	0, 0, 0, 8, 0, 6, 0, 4,
 }}
 var hPzAk = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 9, 0, 8, 6, 0, 0, 5, 0, 0, 2, 0,
@@ -1111,11 +1119,11 @@ var hi3MA = smithy.MemberHash{Seed: 6, Slots: []uint16{
 }}
 var hiGrZ = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 0, 0, 0, 7, 2, 0, 0, 6, 0, 0, 0, 0, 5, 0, 0, 0, 3, 0, 0, 0, 1, 0,
-	0, 4, 0, 0, 0, 9, 0, 8,
+	0, 4, 0, 0, 9, 10, 0, 8,
 }}
 var hSFqG = smithy.MemberHash{Seed: 20, Slots: []uint16{
-	5, 0, 4, 0, 12, 0, 0, 0, 0, 0, 0, 2, 0, 0, 11, 0, 0, 3, 0, 0, 1, 0, 0, 0,
-	8, 9, 13, 0, 6, 0, 7, 10,
+	5, 0, 4, 0, 12, 13, 0, 0, 0, 0, 0, 2, 0, 0, 11, 0, 0, 3, 0, 0, 1, 0, 0, 0,
+	8, 9, 14, 0, 6, 0, 7, 10,
 }}
 var hPyGB = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 9, 0, 8, 6, 0, 0, 5, 0, 0, 2, 0,
@@ -1126,8 +1134,8 @@ var htGnx = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 3, 4, 0, 0, 0, 0, 0,
 }}
 var hVHbc = smithy.MemberHash{Seed: 20, Slots: []uint16{
-	5, 0, 4, 0, 12, 0, 0, 0, 0, 0, 0, 2, 0, 0, 11, 0, 0, 3, 0, 0, 1, 0, 0, 0,
-	8, 9, 13, 0, 6, 0, 7, 10,
+	5, 0, 4, 0, 12, 13, 0, 0, 0, 0, 0, 2, 0, 0, 11, 0, 0, 3, 0, 0, 1, 0, 0, 0,
+	8, 9, 14, 0, 6, 0, 7, 10,
 }}
 var hFtJI = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 9, 0, 8, 6, 0, 0, 5, 0, 0, 2, 0,
@@ -1169,8 +1177,8 @@ var h17Dc = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 3, 4, 0, 0, 0, 0, 0,
 }}
 var hrH8a = smithy.MemberHash{Seed: 20, Slots: []uint16{
-	8, 0, 4, 0, 12, 0, 0, 0, 0, 0, 0, 2, 0, 0, 10, 0, 0, 3, 0, 0, 1, 0, 0, 0,
-	6, 7, 13, 0, 5, 0, 11, 9,
+	8, 0, 4, 0, 12, 13, 0, 0, 0, 0, 0, 2, 0, 0, 10, 0, 0, 3, 0, 0, 1, 0, 0, 0,
+	6, 7, 14, 0, 5, 0, 11, 9,
 }}
 var h65TP = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 9, 0, 8, 6, 0, 0, 5, 0, 0, 2, 0,
@@ -1408,6 +1416,7 @@ var sS4YI = f("ClipRange", &ixe6n, &mxe6n, nil, kT, &eS4YI)
 var sOIbo = f("ScheduledStartTimeMillis", &iAjWc, nil, nil, kl, &eOIbo)
 var sMEBP = f("AdBreaks", &iR2rP, &mR2rP, nil, kL, &eMEBP)
 var sCcaA = f("DurationMillis", &iAjWc, nil, nil, kl, &eCcaA)
+var sYuGk = f("Scte35Markers", &iqjts, &mqjts, nil, kT, &eYuGk)
 var sOkR1 = s(&iOkR1, nil, nil, ks, &eOkR1)
 var sIsEX = s(&iIsEX, &mIsEX, nil, ke, &eIsEX)
 var sRGm5 = f("AMERICAS", &pUnit, nil, nil, kT, &eRGm5)
@@ -1756,6 +1765,9 @@ var so9E1 = f("FOLLOW_AD_SEQUENCE", &pUnit, nil, nil, kT, &eo9E1)
 var s71CR = f("IGNORE_AD_SEQUENCE", &pUnit, nil, nil, kT, &e71CR)
 var szLR3 = s(&izLR3, &mzLR3, nil, kT, &ezLR3)
 var seqqj = f("AdSequencingMode", &ilcCO, &mlcCO, nil, ke, &eeqqj)
+var srfWn = s(&irfWn, &mrfWn, nil, kT, &erfWn)
+var soje4 = f("SegmentationUpidType", &ic2ro, nil, nil, ki, &eoje4)
+var suXsy = f("SegmentationUpid", &ioC68, nil, nil, ks, &euXsy)
 var spDD5 = s(&ipDD5, &mpDD5, nil, kT, &epDD5)
 var s2Onj = f("RetrievedAdExpirationSeconds", &iJ8LX, nil, nil, ki, &e2Onj)
 var sXLj9 = f("AvailMatchingCriteria", &iRzQm, &mRzQm, nil, kL, &eXLj9)
@@ -1811,10 +1823,13 @@ var sehq8 = f("ScheduleEntryType", &iT48S, &mT48S, nil, ke, &eehq8)
 var sUi2L = f("SourceLocationName", &ioC68, nil, nil, ks, &eUi2L)
 var sWCUl = f("VodSourceName", &ioC68, nil, nil, ks, &eWCUl)
 var sDg92 = f("Audiences", &iVin5, &mVin5, nil, kL, &eDg92)
+var s8Tel = f("Scte35Markers", &iqjts, &mqjts, nil, kT, &e8Tel)
 var sT48S = s(&iT48S, &mT48S, nil, ke, &eT48S)
 var sDFEP = f("PROGRAM", &pUnit, nil, nil, kT, &eDFEP)
 var s365Z = f("FILLER_SLATE", &pUnit, nil, nil, kT, &e365Z)
 var sQ5xN = f("ALTERNATE_MEDIA", &pUnit, nil, nil, kT, &eQ5xN)
+var sqjts = s(&iqjts, &mqjts, nil, kT, &eqjts)
+var sqcN5 = f("ProgramStartEndMarkers", &irfWn, &mrfWn, nil, kT, &eqcN5)
 var sMOft = s(&iMOft, &mMOft, nil, kT, &eMOft)
 var sVx3Y = f("HeaderName", &ioC68, nil, nil, ks, &eVx3Y)
 var sZb7Q = f("SecretArn", &ioC68, nil, nil, ks, &eZb7Q)
@@ -1830,6 +1845,7 @@ var sncof = f("SubSegmentNum", &pInteger, nil, nil, ki, &encof)
 var sB9qJ = f("SubSegmentsExpected", &pInteger, nil, nil, ki, &eB9qJ)
 var sraZS = s(&iraZS, &mraZS, nil, kL, &eraZS)
 var sYzzj = f("member", &iZXJm, &mZXJm, nil, kT, &eYzzj)
+var sc2ro = s(&ic2ro, nil, nil, ki, &ec2ro)
 var sx4DQ = s(&ix4DQ, &mx4DQ, nil, kT, &ex4DQ)
 var s4d2F = f("BaseUrl", &ioC68, nil, nil, ks, &e4d2F)
 var s5Lh9 = f("Name", &ioC68, nil, nil, ks, &e5Lh9)
@@ -1999,6 +2015,7 @@ var s6AM8 = f("ScheduleConfiguration", &iESE6, &mESE6, nil, kT, &e6AM8)
 var sz67c = f("SourceLocationName", &ioC68, nil, nil, ks, &ez67c)
 var suale = f("VodSourceName", &ioC68, nil, nil, ks, &euale)
 var sQlp5 = f("AudienceMedia", &idrPD, &mdrPD, nil, kL, &eQlp5)
+var s0zAT = f("Scte35Markers", &iqjts, &mqjts, nil, kT, &e0zAT)
 var s5JeR = f("Tags", &iV5ao, &mV5ao, &t52, kM, &e5JeR)
 var sSFqG = s(&iSFqG, &mSFqG, nil, kT, &eSFqG)
 var s8H3b = f("AdBreaks", &iR2rP, &mR2rP, nil, kL, &e8H3b)
@@ -2013,6 +2030,7 @@ var srFeP = f("VodSourceName", &ioC68, nil, nil, ks, &erFeP)
 var sdD7a = f("ClipRange", &ixe6n, &mxe6n, nil, kT, &edD7a)
 var sIXW3 = f("DurationMillis", &iAjWc, nil, nil, kl, &eIXW3)
 var sw6Yw = f("AudienceMedia", &idrPD, &mdrPD, nil, kL, &ew6Yw)
+var sn74a = f("Scte35Markers", &iqjts, &mqjts, nil, kT, &en74a)
 var sBPSa = f("Tags", &iV5ao, &mV5ao, &t52, kM, &eBPSa)
 var sAIHU = s(&iAIHU, &mAIHU, nil, kT, &eAIHU)
 var sid1k = f("AccessConfiguration", &iBMEu, &mBMEu, nil, kT, &eid1k)
@@ -2118,6 +2136,7 @@ var szlZs = f("VodSourceName", &ioC68, nil, nil, ks, &ezlZs)
 var sc9O0 = f("ClipRange", &ixe6n, &mxe6n, nil, kT, &ec9O0)
 var sOFVX = f("DurationMillis", &pLong, nil, nil, kl, &eOFVX)
 var sZgun = f("AudienceMedia", &idrPD, &mdrPD, nil, kL, &eZgun)
+var sg8PV = f("Scte35Markers", &iqjts, &mqjts, nil, kT, &eg8PV)
 var sWD3r = f("Tags", &iV5ao, &mV5ao, &t52, kM, &eWD3r)
 var sQFcT = s(&iQFcT, &mQFcT, nil, kT, &eQFcT)
 var ssNpF = f("SourceLocationName", &ioC68, nil, &t53, ks, &esNpF)
@@ -2405,6 +2424,7 @@ var sGeXn = f("ChannelName", &ioC68, nil, &t53, ks, &eGeXn)
 var sTK7X = f("ProgramName", &ioC68, nil, &t53, ks, &eTK7X)
 var s9OkY = f("ScheduleConfiguration", &idYfT, &mdYfT, nil, kT, &e9OkY)
 var sIY2K = f("AudienceMedia", &idrPD, &mdrPD, nil, kL, &eIY2K)
+var s9oY1 = f("Scte35Markers", &iqjts, &mqjts, nil, kT, &e9oY1)
 var srH8a = s(&irH8a, &mrH8a, nil, kT, &erH8a)
 var sVSJK = f("AdBreaks", &iR2rP, &mR2rP, nil, kL, &eVSJK)
 var swz7f = f("Arn", &ioC68, nil, nil, ks, &ewz7f)
@@ -2418,6 +2438,7 @@ var s9vd4 = f("ClipRange", &ixe6n, &mxe6n, nil, kT, &e9vd4)
 var s495K = f("DurationMillis", &iAjWc, nil, nil, kl, &e495K)
 var stUHe = f("ScheduledStartTime", &iUeB3, nil, &t50, kt, &etUHe)
 var sh7ST = f("AudienceMedia", &idrPD, &mdrPD, nil, kL, &eh7ST)
+var sOshK = f("Scte35Markers", &iqjts, &mqjts, nil, kT, &eOshK)
 var sqHRf = f("Tags", &iV5ao, &mV5ao, &t52, kM, &eqHRf)
 var sT3Ia = s(&iT3Ia, &mT3Ia, nil, kT, &eT3Ia)
 var sGtll = f("AccessConfiguration", &iBMEu, &mBMEu, nil, kT, &eGtll)
@@ -2777,6 +2798,7 @@ var AlternateMedia_ClipRange = &sS4YI
 var AlternateMedia_ScheduledStartTimeMillis = &sOIbo
 var AlternateMedia_AdBreaks = &sMEBP
 var AlternateMedia_DurationMillis = &sCcaA
+var AlternateMedia_Scte35Markers = &sYuGk
 
 var _ApsPublisherId = &sOkR1
 
@@ -3202,6 +3224,10 @@ var PreRollAdSequencingMode_IGNORE_AD_SEQUENCE = &s71CR
 var PreRollVastResponse = &szLR3
 var PreRollVastResponse_AdSequencingMode = &seqqj
 
+var ProgramStartEndMarkers = &srfWn
+var ProgramStartEndMarkers_SegmentationUpidType = &soje4
+var ProgramStartEndMarkers_SegmentationUpid = &suXsy
+
 var RecurringConsumption = &spDD5
 var RecurringConsumption_RetrievedAdExpirationSeconds = &s2Onj
 var RecurringConsumption_AvailMatchingCriteria = &sXLj9
@@ -3268,11 +3294,15 @@ var ScheduleEntry_ScheduleEntryType = &sehq8
 var ScheduleEntry_SourceLocationName = &sUi2L
 var ScheduleEntry_VodSourceName = &sWCUl
 var ScheduleEntry_Audiences = &sDg92
+var ScheduleEntry_Scte35Markers = &s8Tel
 
 var ScheduleEntryType = &sT48S
 var ScheduleEntryType_PROGRAM = &sDFEP
 var ScheduleEntryType_FILLER_SLATE = &s365Z
 var ScheduleEntryType_ALTERNATE_MEDIA = &sQ5xN
+
+var Scte35Markers = &sqjts
+var Scte35Markers_ProgramStartEndMarkers = &sqcN5
 
 var SecretsManagerAccessTokenConfiguration = &sMOft
 var SecretsManagerAccessTokenConfiguration_HeaderName = &sVx3Y
@@ -3291,6 +3321,8 @@ var SegmentationDescriptor_SubSegmentsExpected = &sB9qJ
 
 var _SegmentationDescriptorList = &sraZS
 var _SegmentationDescriptorList_member = &sYzzj
+
+var _SegmentationUpidTypeValue = &sc2ro
 
 var SegmentDeliveryConfiguration = &sx4DQ
 var SegmentDeliveryConfiguration_BaseUrl = &s4d2F
@@ -3493,6 +3525,7 @@ var CreateProgramRequest_ScheduleConfiguration = &s6AM8
 var CreateProgramRequest_SourceLocationName = &sz67c
 var CreateProgramRequest_VodSourceName = &suale
 var CreateProgramRequest_AudienceMedia = &sQlp5
+var CreateProgramRequest_Scte35Markers = &s0zAT
 var CreateProgramRequest_Tags = &s5JeR
 
 var CreateProgramResponse = &sSFqG
@@ -3508,6 +3541,7 @@ var CreateProgramResponse_VodSourceName = &srFeP
 var CreateProgramResponse_ClipRange = &sdD7a
 var CreateProgramResponse_DurationMillis = &sIXW3
 var CreateProgramResponse_AudienceMedia = &sw6Yw
+var CreateProgramResponse_Scte35Markers = &sn74a
 var CreateProgramResponse_Tags = &sBPSa
 
 var CreateSourceLocationRequest = &sAIHU
@@ -3641,6 +3675,7 @@ var DescribeProgramResponse_VodSourceName = &szlZs
 var DescribeProgramResponse_ClipRange = &sc9O0
 var DescribeProgramResponse_DurationMillis = &sOFVX
 var DescribeProgramResponse_AudienceMedia = &sZgun
+var DescribeProgramResponse_Scte35Markers = &sg8PV
 var DescribeProgramResponse_Tags = &sWD3r
 
 var DescribeSourceLocationRequest = &sQFcT
@@ -3977,6 +4012,7 @@ var UpdateProgramRequest_ChannelName = &sGeXn
 var UpdateProgramRequest_ProgramName = &sTK7X
 var UpdateProgramRequest_ScheduleConfiguration = &s9OkY
 var UpdateProgramRequest_AudienceMedia = &sIY2K
+var UpdateProgramRequest_Scte35Markers = &s9oY1
 
 var UpdateProgramResponse = &srH8a
 var UpdateProgramResponse_AdBreaks = &sVSJK
@@ -3991,6 +4027,7 @@ var UpdateProgramResponse_ClipRange = &s9vd4
 var UpdateProgramResponse_DurationMillis = &s495K
 var UpdateProgramResponse_ScheduledStartTime = &stUHe
 var UpdateProgramResponse_AudienceMedia = &sh7ST
+var UpdateProgramResponse_Scte35Markers = &sOshK
 var UpdateProgramResponse_Tags = &sqHRf
 
 var UpdateSourceLocationRequest = &sT3Ia

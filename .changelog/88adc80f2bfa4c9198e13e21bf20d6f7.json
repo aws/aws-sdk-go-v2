@@ -1,0 +1,8 @@
+{
+    "id": "88adc80f-2bfa-4c91-98e1-3e21bf20d6f7",
+    "type": "feature",
+    "description": "Adds support for worker node Certificate Authorities (CA) cluster insights.",
+    "modules": [
+        "service/eks"
+    ]
+}

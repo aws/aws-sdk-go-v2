@@ -278,6 +278,18 @@ func TestCheckSnapshot_DeleteStackSet(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeregisterType(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeregisterType(context.Background(), nil, func(o *Options) {
@@ -662,6 +674,18 @@ func TestCheckSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ImportStacksToStackSet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ImportStacksToStackSet(context.Background(), nil, func(o *Options) {
@@ -931,6 +955,18 @@ func TestCheckSnapshot_PublishType(t *testing.T) {
 	_, err := svc.PublishType(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PublishType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutTypePolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1381,6 +1417,18 @@ func TestUpdateSnapshot_DeleteStackSet(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeregisterType(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeregisterType(context.Background(), nil, func(o *Options) {
@@ -1765,6 +1813,18 @@ func TestUpdateSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetTypePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ImportStacksToStackSet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ImportStacksToStackSet(context.Background(), nil, func(o *Options) {
@@ -2034,6 +2094,18 @@ func TestUpdateSnapshot_PublishType(t *testing.T) {
 	_, err := svc.PublishType(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PublishType")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutTypePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutTypePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutTypePolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

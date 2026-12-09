@@ -110,6 +110,10 @@ type DescribePipelineOutput struct {
 	// This member is required.
 	WorkspaceName *string
 
+	// The configured retention period for artifacts from failed executions. This
+	// field is omitted if the configuration was not set on the pipeline.
+	ArtifactsPersistenceConfiguration *types.ArtifactsPersistenceConfiguration
+
 	// The description of the pipeline.
 	Description *string
 
@@ -129,6 +133,11 @@ func (v *DescribePipelineOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribePipelineOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArtifactsPersistenceConfiguration != nil {
+		s.WriteStruct(schemas.DescribePipelineResponse_artifactsPersistenceConfiguration)
+		v.ArtifactsPersistenceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Computations != nil {
 		serializeComputeNodeList(s, schemas.DescribePipelineResponse_computations, v.Computations)
 	}
@@ -165,6 +174,9 @@ func (v *DescribePipelineOutput) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *DescribePipelineOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribePipelineResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DescribePipelineResponse_artifactsPersistenceConfiguration:
+			v.ArtifactsPersistenceConfiguration = &types.ArtifactsPersistenceConfiguration{}
+			return v.ArtifactsPersistenceConfiguration.Deserialize(d)
 		case schemas.DescribePipelineResponse_computations:
 			return deserializeComputeNodeList(d, schemas.DescribePipelineResponse_computations, &v.Computations)
 		case schemas.DescribePipelineResponse_createdAt:

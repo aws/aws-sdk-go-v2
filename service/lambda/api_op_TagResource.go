@@ -9,7 +9,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Adds [tags] to a function, event source mapping, or code signing configuration.
+// Adds [tags] to a function, event source mapping, code signing configuration, capacity
+// provider, network connector, customer-managed runtime, or layer.
 //
 // [tags]: https://docs.aws.amazon.com/lambda/latest/dg/tagging.html
 func (c *Client) TagResource(ctx context.Context, params *TagResourceInput, optFns ...func(*Options)) (*TagResourceOutput, error) {
@@ -29,7 +30,8 @@ func (c *Client) TagResource(ctx context.Context, params *TagResourceInput, optF
 
 type TagResourceInput struct {
 
-	// The resource's Amazon Resource Name (ARN).
+	// The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding
+	// tags to versions or aliases, for example function versions or function aliases.
 	//
 	// This member is required.
 	Resource *string

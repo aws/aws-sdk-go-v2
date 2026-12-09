@@ -9,7 +9,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Removes [tags] from a function, event source mapping, or code signing configuration.
+// Removes [tags] from a function, event source mapping, code signing configuration,
+// capacity provider, network connector, customer-managed runtime, or layer.
 //
 // [tags]: https://docs.aws.amazon.com/lambda/latest/dg/tagging.html
 func (c *Client) UntagResource(ctx context.Context, params *UntagResourceInput, optFns ...func(*Options)) (*UntagResourceOutput, error) {
@@ -29,7 +30,9 @@ func (c *Client) UntagResource(ctx context.Context, params *UntagResourceInput, 
 
 type UntagResourceInput struct {
 
-	// The resource's Amazon Resource Name (ARN).
+	// The resource's Amazon Resource Name (ARN). Note: Lambda does not support
+	// removing tags from versions or aliases, for example function versions or
+	// function aliases.
 	//
 	// This member is required.
 	Resource *string

@@ -58,6 +58,7 @@ var eEi6i,
 	evIB7,
 	eQmM7,
 	eIP52,
+	ewjGE,
 	eRSn2,
 	eEVej,
 	e8V3T,
@@ -90,6 +91,7 @@ var eEi6i,
 	eB7bJ,
 	eo39m,
 	eyFYj,
+	eeffV,
 	eqWK4,
 	euePc,
 	eAKCp,
@@ -113,6 +115,7 @@ var eEi6i,
 	eQEaq,
 	e1JK1,
 	eG3tT,
+	e9B7v,
 	ehAHZ,
 	efKk5,
 	ezcnl,
@@ -139,6 +142,7 @@ var eEi6i,
 	e0pMs, e6JQX, eHRVL,
 	e0bvq, ed2mn, egnKA, eH7I8,
 	elE1c,
+	eB6R6,
 	eMhXI, eir1Y, eMVQN,
 	eo5MM, eJnih,
 	e7V3s, ecZuf,
@@ -337,6 +341,7 @@ var eEi6i,
 	eeCEk,
 	e7sZe,
 	eKc4p, ebevF,
+	eLsDb,
 	e4Gqi, eQJuY, e1nKi, eYBaA,
 	eMUT4, ecTxz, e1Fdv, ei1XZ, eabL7,
 	eUCQJ,
@@ -626,6 +631,8 @@ var eEi6i,
 	eBrYd,
 	eHVsF,
 	eLFbO, eNm6X,
+	eMX7e,
+	ewIMH, eseYF,
 	eRisv,
 	eMmos, eqHuE,
 	eqSlc, erVFs, e9fJF, eRzyS, eUe7o, ejx2x, eQLaJ, eTyUG, ex1W6, eDINI, eks5D, eZFlW, epJjM, eW2eF,
@@ -639,6 +646,7 @@ var eEi6i,
 	ealQ4,
 	eKrfw,
 	eJWh7,
+	eOfYK, ed9Ix,
 	ehI08,
 	exjk6,
 	eCACe, eLr1G, ezfC1,
@@ -646,7 +654,7 @@ var eEi6i,
 	e6R8s,
 	eo6Dg,
 	edL7g, eimZA, e5xyc,
-	e32fo, epNY1, etoYE,
+	e32fo, epNY1, etoYE, eTDEt,
 	eZIUo, eWIoq, eKagf,
 	eqgQU, eFK1g,
 	er96V, e1X42,
@@ -686,6 +694,8 @@ var eEi6i,
 	ewYBK, evGps,
 	ejHiB, ePB3D, efBhC,
 	eoTFI,
+	eliYJ, eMOTM, e1KLc,
+	eToJx,
 	eHuq1, ezZ3g, euuWy, eS0JB, espSq,
 	eO7FX,
 	eQnEx, eTX6R,
@@ -749,6 +759,8 @@ var eEi6i,
 	eS5QH, eds26, e530i,
 	enz33, eCzs2, eaz4J, ecQEB, eNvAI, eX6YW, eFsiF,
 	ewYVs, e7V6v, eRQHf, eAi5B, eutBo, e42FQ, eqBb7, ehLF3, eGifY, eFDmm, ehCJC,
+	ed1kp, eH4Rd, eSLBm,
+	e6m07, e7lZD, eDhQ2, e2wcj, eTnb7,
 	eG9YG, ekEb7, eDurr, ed4OC, eDXhL, eVw2g, e6rxb, eYX8r,
 	e3fGo, enJ2z,
 	eQqwW, enlPG, eWnrg,
@@ -795,6 +807,8 @@ var eEi6i,
 	e2L25, eUE8s, eul7O,
 	ePoIO, enXlm, ee5AJ, eySAM, eEOeo,
 	eAhvY, eIVJB,
+	egQ9S, eh3DY, epV6O, eBktM,
+	eDYad,
 	e1inb, eVxCt, eolQi, eU9ab, eetR8, eGbIU, elpAJ, einD6,
 	e3Vqa,
 	ePlEn, e4K8g, eCiuI,
@@ -848,6 +862,7 @@ var ieSGQ = n("DeleteGeneratedTemplate")
 var ivIB7 = n("DeleteStack")
 var iQmM7 = n("DeleteStackInstances")
 var iIP52 = n("DeleteStackSet")
+var iwjGE = n("DeleteTypePolicy")
 var iRSn2 = n("DeregisterType")
 var iEVej = n("DescribeAccountLimits")
 var i8V3T = n("DescribeChangeSet")
@@ -880,6 +895,7 @@ var i1XvH = n("GetHookResult")
 var iB7bJ = n("GetStackPolicy")
 var io39m = n("GetTemplate")
 var iyFYj = n("GetTemplateSummary")
+var ieffV = n("GetTypePolicy")
 var iqWK4 = n("ImportStacksToStackSet")
 var iuePc = n("ListChangeSets")
 var iAKCp = n("ListExports")
@@ -903,6 +919,7 @@ var iX9wW = n("ListTypeRegistrations")
 var iQEaq = n("ListTypes")
 var i1JK1 = n("ListTypeVersions")
 var iG3tT = n("PublishType")
+var i9B7v = n("PutTypePolicy")
 var ihAHZ = n("RecordHandlerProgress")
 var ifKk5 = n("RegisterPublisher")
 var izcnl = n("RegisterType")
@@ -929,6 +946,7 @@ var iWRTN = n("AccountFilterType")
 var i0pMs = n("AccountGateResult")
 var i0bvq = n("AccountGateStatus")
 var ilE1c = n("AccountGateStatusReason")
+var iB6R6 = n("AccountId")
 var iMhXI = n("AccountLimit")
 var io5MM = n("AccountLimitList")
 var i7V3s = n("AccountList")
@@ -1127,6 +1145,7 @@ var i4xjI = n("OperationType")
 var ieCEk = n("OptionalSecureUrl")
 var i7sZe = n("OrganizationalUnitId")
 var iKc4p = n("OrganizationalUnitIdList")
+var iLsDb = n("OrganizationId")
 var i4Gqi = n("OrganizationStatus")
 var iMUT4 = n("Output")
 var iUCQJ = n("OutputKey")
@@ -1416,6 +1435,8 @@ var iMIVu = n("TypeHierarchy")
 var iBrYd = n("TypeName")
 var iHVsF = n("TypeNamePrefix")
 var iLFbO = n("TypeNotFoundException")
+var iMX7e = n("TypePolicyDocument")
+var iwIMH = n("TypePolicyNotFoundException")
 var iRisv = n("TypeSchema")
 var iMmos = n("TypeSummaries")
 var iqSlc = n("TypeSummary")
@@ -1429,6 +1450,7 @@ var i0vDA = n("Url")
 var ialQ4 = n("UseAdminExecutionRoleNullable")
 var iKrfw = n("UsePreviousTemplate")
 var iJWh7 = n("UsePreviousValue")
+var iOfYK = n("ValidationException")
 var ihI08 = n("ValidationName")
 var ixjk6 = n("ValidationPath")
 var iCACe = n("ValidationStatus")
@@ -1476,6 +1498,8 @@ var iGL7J = n("DeleteStackInstancesInput")
 var iwYBK = n("DeleteStackInstancesOutput")
 var ijHiB = n("DeleteStackSetInput")
 var ioTFI = n("DeleteStackSetOutput")
+var iliYJ = n("DeleteTypePolicyInput")
+var iToJx = n("DeleteTypePolicyOutput")
 var iHuq1 = n("DeregisterTypeInput")
 var iO7FX = n("DeregisterTypeOutput")
 var iQnEx = n("DescribeAccountLimitsInput")
@@ -1539,6 +1563,8 @@ var ixPPk = n("GetTemplateInput")
 var iS5QH = n("GetTemplateOutput")
 var inz33 = n("GetTemplateSummaryInput")
 var iwYVs = n("GetTemplateSummaryOutput")
+var id1kp = n("GetTypePolicyInput")
+var i6m07 = n("GetTypePolicyOutput")
 var iG9YG = n("ImportStacksToStackSetInput")
 var i3fGo = n("ImportStacksToStackSetOutput")
 var iQqwW = n("ListChangeSetsInput")
@@ -1585,6 +1611,8 @@ var iLXmy = n("ListTypeVersionsInput")
 var i2L25 = n("ListTypeVersionsOutput")
 var iPoIO = n("PublishTypeInput")
 var iAhvY = n("PublishTypeOutput")
+var igQ9S = n("PutTypePolicyInput")
+var iDYad = n("PutTypePolicyOutput")
 var i1inb = n("RecordHandlerProgressInput")
 var i3Vqa = n("RecordHandlerProgressOutput")
 var iPlEn = n("RegisterPublisherInput")
@@ -1680,6 +1708,10 @@ var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, 
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TypeNotFoundException",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TypePolicyNotFoundException",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
 var mWRTN = l(&szxkx, &sjQWd, &ssDQU, &sXUbH)
 var m0pMs = l(&s6JQX, &sHRVL)
@@ -1963,15 +1995,17 @@ var magiu = l(&sh0f8)
 var mJqQ5 = l(&sUXlj)
 var mybCa = l(&sNNXv, &sOyz1, &s7Os5)
 var mLFbO = l(&sNm6X)
+var mwIMH = l(&sseYF)
 var mMmos = l(&sqHuE)
 var mqSlc = lh(&hqSlc, &srVFs, &s9fJF, &sRzyS, &sUe7o, &sjx2x, &sQLaJ, &sTyUG, &sx1W6, &sDINI, &sks5D, &sZFlW, &spJjM, &sW2eF)
 var mwjt3 = l(&sCinZ, &sC5a6, &sNng0, &s3BrQ)
 var mzA2n = l(&szQBf)
 var mvuf7 = l(&s0Eem, &svtqJ, &sqB0x, &sDpx5, &sftgr, &seM3D, &suJOR, &sP58K)
 var mVYas = l(&sgtdA)
+var mOfYK = l(&sd9Ix)
 var mCACe = l(&sLr1G, &szfC1)
 var mdL7g = l(&simZA, &s5xyc)
-var m32fo = l(&spNY1, &stoYE)
+var m32fo = l(&spNY1, &stoYE, &sTDEt)
 var mZIUo = l(&sWIoq, &sKagf)
 var mqgQU = l(&sFK1g)
 var mr96V = l(&s1X42)
@@ -2003,6 +2037,7 @@ var mqp9U = l(&sWuZ4, &sWtaJ, &sDjQe, &sNooG, &sWGfb, &sRc4N)
 var mGL7J = l(&sQRNX, &sEroh, &stS5G, &sRutc, &srNtD, &sJmeD, &sYmAe, &sDYV3)
 var mwYBK = l(&svGps)
 var mjHiB = l(&sPB3D, &sfBhC)
+var mliYJ = l(&sMOTM, &s1KLc)
 var mHuq1 = l(&szZ3g, &suuWy, &sS0JB, &sspSq)
 var mQnEx = l(&sTX6R)
 var mdU3k = l(&sY8Qb, &sn72M)
@@ -2064,6 +2099,8 @@ var mxPPk = l(&sXAzD, &swX4O, &sjepu)
 var mS5QH = l(&sds26, &s530i)
 var mnz33 = l(&sCzs2, &saz4J, &scQEB, &sNvAI, &sX6YW, &sFsiF)
 var mwYVs = lh(&hwYVs, &s7V6v, &sRQHf, &sAi5B, &sutBo, &s42FQ, &sqBb7, &shLF3, &sGifY, &sFDmm, &shCJC)
+var md1kp = l(&sH4Rd, &sSLBm)
+var m6m07 = l(&s7lZD, &sDhQ2, &s2wcj, &sTnb7)
 var mG9YG = l(&skEb7, &sDurr, &sd4OC, &sDXhL, &sVw2g, &s6rxb, &sYX8r)
 var m3fGo = l(&snJ2z)
 var mQqwW = l(&snlPG, &sWnrg)
@@ -2110,6 +2147,7 @@ var mLXmy = l(&sfLIi, &sJxzA, &sTS0K, &sJou9, &sXY4w, &sazj6, &sZDdm)
 var m2L25 = l(&sUE8s, &sul7O)
 var mPoIO = l(&snXlm, &se5AJ, &sySAM, &sEOeo)
 var mAhvY = l(&sIVJB)
+var mgQ9S = l(&sh3DY, &spV6O, &sBktM)
 var m1inb = l(&sVxCt, &solQi, &sU9ab, &setR8, &sGbIU, &slpAJ, &sinD6)
 var mPlEn = l(&s4K8g, &sCiuI)
 var mt5HU = l(&sXxLR)
@@ -2315,6 +2353,7 @@ var seSGQ = s(&ieSGQ, nil, nil, kO, &eeSGQ)
 var svIB7 = s(&ivIB7, nil, nil, kO, &evIB7)
 var sQmM7 = s(&iQmM7, nil, nil, kO, &eQmM7)
 var sIP52 = s(&iIP52, nil, nil, kO, &eIP52)
+var swjGE = s(&iwjGE, nil, nil, kO, &ewjGE)
 var sRSn2 = s(&iRSn2, nil, nil, kO, &eRSn2)
 var sEVej = s(&iEVej, nil, nil, kO, &eEVej)
 var s8V3T = s(&i8V3T, nil, nil, kO, &e8V3T)
@@ -2347,6 +2386,7 @@ var s1XvH = s(&i1XvH, nil, nil, kO, &e1XvH)
 var sB7bJ = s(&iB7bJ, nil, nil, kO, &eB7bJ)
 var so39m = s(&io39m, nil, nil, kO, &eo39m)
 var syFYj = s(&iyFYj, nil, nil, kO, &eyFYj)
+var seffV = s(&ieffV, nil, nil, kO, &eeffV)
 var sqWK4 = s(&iqWK4, nil, nil, kO, &eqWK4)
 var suePc = s(&iuePc, nil, nil, kO, &euePc)
 var sAKCp = s(&iAKCp, nil, nil, kO, &eAKCp)
@@ -2370,6 +2410,7 @@ var sX9wW = s(&iX9wW, nil, nil, kO, &eX9wW)
 var sQEaq = s(&iQEaq, nil, nil, kO, &eQEaq)
 var s1JK1 = s(&i1JK1, nil, nil, kO, &e1JK1)
 var sG3tT = s(&iG3tT, nil, nil, kO, &eG3tT)
+var s9B7v = s(&i9B7v, nil, nil, kO, &e9B7v)
 var shAHZ = s(&ihAHZ, nil, nil, kO, &ehAHZ)
 var sfKk5 = s(&ifKk5, nil, nil, kO, &efKk5)
 var szcnl = s(&izcnl, nil, nil, kO, &ezcnl)
@@ -2405,6 +2446,7 @@ var sd2mn = f("SUCCEEDED", &pUnit, nil, nil, kT, &ed2mn)
 var sgnKA = f("FAILED", &pUnit, nil, nil, kT, &egnKA)
 var sH7I8 = f("SKIPPED", &pUnit, nil, nil, kT, &eH7I8)
 var slE1c = s(&ilE1c, nil, nil, ks, &elE1c)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
 var sMhXI = s(&iMhXI, &mMhXI, nil, kT, &eMhXI)
 var sir1Y = f("Name", &iDLBp, nil, nil, ks, &eir1Y)
 var sMVQN = f("Value", &iGxy4, nil, nil, ki, &eMVQN)
@@ -2907,6 +2949,7 @@ var seCEk = s(&ieCEk, nil, nil, ks, &eeCEk)
 var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
 var sKc4p = s(&iKc4p, &mKc4p, nil, kL, &eKc4p)
 var sbevF = f("member", &i7sZe, nil, nil, ks, &ebevF)
+var sLsDb = s(&iLsDb, nil, nil, ks, &eLsDb)
 var s4Gqi = s(&i4Gqi, &m4Gqi, nil, ke, &e4Gqi)
 var sQJuY = f("ENABLED", &pUnit, nil, nil, kT, &eQJuY)
 var s1nKi = f("DISABLED", &pUnit, nil, nil, kT, &e1nKi)
@@ -3848,6 +3891,9 @@ var sBrYd = s(&iBrYd, nil, nil, ks, &eBrYd)
 var sHVsF = s(&iHVsF, nil, nil, ks, &eHVsF)
 var sLFbO = s(&iLFbO, &mLFbO, &t30, kT, &eLFbO)
 var sNm6X = f("Message", &iuPT3, nil, nil, ks, &eNm6X)
+var sMX7e = s(&iMX7e, nil, nil, ks, &eMX7e)
+var swIMH = s(&iwIMH, &mwIMH, &t31, kT, &ewIMH)
+var sseYF = f("Message", &iuPT3, nil, nil, ks, &eseYF)
 var sRisv = s(&iRisv, nil, nil, ks, &eRisv)
 var sMmos = s(&iMmos, &mMmos, nil, kL, &eMmos)
 var sqHuE = f("member", &iqSlc, &mqSlc, nil, kT, &eqHuE)
@@ -3889,6 +3935,8 @@ var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
 var salQ4 = s(&ialQ4, nil, nil, kz, &ealQ4)
 var sKrfw = s(&iKrfw, nil, nil, kz, &eKrfw)
 var sJWh7 = s(&iJWh7, nil, nil, kz, &eJWh7)
+var sOfYK = s(&iOfYK, &mOfYK, &t32, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
 var shI08 = s(&ihI08, nil, nil, ks, &ehI08)
 var sxjk6 = s(&ixjk6, nil, nil, ks, &exjk6)
 var sCACe = s(&iCACe, &mCACe, nil, ke, &eCACe)
@@ -3903,6 +3951,7 @@ var s5xyc = f("MINOR", &pUnit, nil, nil, kT, &e5xyc)
 var s32fo = s(&i32fo, &m32fo, nil, ke, &e32fo)
 var spNY1 = f("PUBLIC", &pUnit, nil, nil, kT, &epNY1)
 var stoYE = f("PRIVATE", &pUnit, nil, nil, kT, &etoYE)
+var sTDEt = f("ORG", &pUnit, nil, nil, kT, &eTDEt)
 var sZIUo = s(&iZIUo, &mZIUo, nil, kT, &eZIUo)
 var sWIoq = f("Type", &ieelc, &meelc, nil, ke, &eWIoq)
 var sKagf = f("Properties", &ir96V, &mr96V, nil, kL, &eKagf)
@@ -4084,6 +4133,10 @@ var sjHiB = s(&ijHiB, &mjHiB, nil, kT, &ejHiB)
 var sPB3D = f("StackSetName", &iwIaW, nil, nil, ks, &ePB3D)
 var sfBhC = f("CallAs", &iairx, &mairx, nil, ke, &efBhC)
 var soTFI = s(&ioTFI, nil, nil, kT, &eoTFI)
+var sliYJ = s(&iliYJ, &mliYJ, nil, kT, &eliYJ)
+var sMOTM = f("Type", &iiNR1, &miNR1, nil, ke, &eMOTM)
+var s1KLc = f("TypeName", &iBrYd, nil, nil, ks, &e1KLc)
+var sToJx = s(&iToJx, nil, nil, kT, &eToJx)
 var sHuq1 = s(&iHuq1, &mHuq1, nil, kT, &eHuq1)
 var szZ3g = f("Arn", &iyvSJ, nil, nil, ks, &ezZ3g)
 var suuWy = f("Type", &iiNR1, &miNR1, nil, ke, &euuWy)
@@ -4379,6 +4432,14 @@ var shLF3 = f("Metadata", &iAobr, nil, nil, ks, &ehLF3)
 var sGifY = f("DeclaredTransforms", &imwzH, &mmwzH, nil, kL, &eGifY)
 var sFDmm = f("ResourceIdentifierSummaries", &iMCPc, &mMCPc, nil, kL, &eFDmm)
 var shCJC = f("Warnings", &i0Fs9, &m0Fs9, nil, kT, &ehCJC)
+var sd1kp = s(&id1kp, &md1kp, nil, kT, &ed1kp)
+var sH4Rd = f("Type", &iiNR1, &miNR1, nil, ke, &eH4Rd)
+var sSLBm = f("TypeName", &iBrYd, nil, nil, ks, &eSLBm)
+var s6m07 = s(&i6m07, &m6m07, nil, kT, &e6m07)
+var s7lZD = f("PolicyDocument", &iMX7e, nil, nil, ks, &e7lZD)
+var sDhQ2 = f("OrganizationId", &iLsDb, nil, nil, ks, &eDhQ2)
+var s2wcj = f("OwnerAccountId", &iB6R6, nil, nil, ks, &e2wcj)
+var sTnb7 = f("UpdatedAt", &inIVj, nil, nil, kt, &eTnb7)
 var sG9YG = s(&iG9YG, &mG9YG, nil, kT, &eG9YG)
 var skEb7 = f("StackSetName", &intAl, nil, nil, ks, &ekEb7)
 var sDurr = f("StackIds", &i4plA, &m4plA, nil, kL, &eDurr)
@@ -4572,6 +4633,11 @@ var sySAM = f("TypeName", &iBrYd, nil, nil, ks, &eySAM)
 var sEOeo = f("PublicVersionNumber", &i1tNf, nil, nil, ks, &eEOeo)
 var sAhvY = s(&iAhvY, &mAhvY, nil, kT, &eAhvY)
 var sIVJB = f("PublicTypeArn", &iftJB, nil, nil, ks, &eIVJB)
+var sgQ9S = s(&igQ9S, &mgQ9S, nil, kT, &egQ9S)
+var sh3DY = f("Type", &iiNR1, &miNR1, nil, ke, &eh3DY)
+var spV6O = f("TypeName", &iBrYd, nil, nil, ks, &epV6O)
+var sBktM = f("PolicyDocument", &iMX7e, nil, nil, ks, &eBktM)
+var sDYad = s(&iDYad, nil, nil, kT, &eDYad)
 var s1inb = s(&i1inb, &m1inb, nil, kT, &e1inb)
 var sVxCt = f("BearerToken", &iMQq9, nil, nil, ks, &eVxCt)
 var solQi = f("OperationStatus", &igMwI, &mgMwI, nil, ke, &eolQi)
@@ -4771,6 +4837,8 @@ var DeleteStackInstances = &sQmM7
 
 var DeleteStackSet = &sIP52
 
+var DeleteTypePolicy = &swjGE
+
 var DeregisterType = &sRSn2
 
 var DescribeAccountLimits = &sEVej
@@ -4835,6 +4903,8 @@ var GetTemplate = &so39m
 
 var GetTemplateSummary = &syFYj
 
+var GetTypePolicy = &seffV
+
 var ImportStacksToStackSet = &sqWK4
 
 var ListChangeSets = &suePc
@@ -4880,6 +4950,8 @@ var ListTypes = &sQEaq
 var ListTypeVersions = &s1JK1
 
 var PublishType = &sG3tT
+
+var PutTypePolicy = &s9B7v
 
 var RecordHandlerProgress = &shAHZ
 
@@ -4941,6 +5013,8 @@ var AccountGateStatus_FAILED = &sgnKA
 var AccountGateStatus_SKIPPED = &sH7I8
 
 var _AccountGateStatusReason = &slE1c
+
+var _AccountId = &sB6R6
 
 var AccountLimit = &sMhXI
 var AccountLimit_Name = &sir1Y
@@ -5641,6 +5715,8 @@ var _OrganizationalUnitId = &s7sZe
 
 var _OrganizationalUnitIdList = &sKc4p
 var _OrganizationalUnitIdList_member = &sbevF
+
+var _OrganizationId = &sLsDb
 
 var OrganizationStatus = &s4Gqi
 var OrganizationStatus_ENABLED = &sQJuY
@@ -6872,6 +6948,11 @@ var _TypeNamePrefix = &sHVsF
 var TypeNotFoundException = &sLFbO
 var TypeNotFoundException_Message = &sNm6X
 
+var _TypePolicyDocument = &sMX7e
+
+var TypePolicyNotFoundException = &swIMH
+var TypePolicyNotFoundException_Message = &sseYF
+
 var _TypeSchema = &sRisv
 
 var _TypeSummaries = &sMmos
@@ -6926,6 +7007,9 @@ var _UsePreviousTemplate = &sKrfw
 
 var _UsePreviousValue = &sJWh7
 
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
 var _ValidationName = &shI08
 
 var _ValidationPath = &sxjk6
@@ -6947,6 +7031,7 @@ var VersionBump_MINOR = &s5xyc
 var Visibility = &s32fo
 var Visibility_PUBLIC = &spNY1
 var Visibility_PRIVATE = &stoYE
+var Visibility_ORG = &sTDEt
 
 var WarningDetail = &sZIUo
 var WarningDetail_Type = &sWIoq
@@ -7167,6 +7252,12 @@ var DeleteStackSetInput_StackSetName = &sPB3D
 var DeleteStackSetInput_CallAs = &sfBhC
 
 var DeleteStackSetOutput = &soTFI
+
+var DeleteTypePolicyInput = &sliYJ
+var DeleteTypePolicyInput_Type = &sMOTM
+var DeleteTypePolicyInput_TypeName = &s1KLc
+
+var DeleteTypePolicyOutput = &sToJx
 
 var DeregisterTypeInput = &sHuq1
 var DeregisterTypeInput_Arn = &szZ3g
@@ -7526,6 +7617,16 @@ var GetTemplateSummaryOutput_DeclaredTransforms = &sGifY
 var GetTemplateSummaryOutput_ResourceIdentifierSummaries = &sFDmm
 var GetTemplateSummaryOutput_Warnings = &shCJC
 
+var GetTypePolicyInput = &sd1kp
+var GetTypePolicyInput_Type = &sH4Rd
+var GetTypePolicyInput_TypeName = &sSLBm
+
+var GetTypePolicyOutput = &s6m07
+var GetTypePolicyOutput_PolicyDocument = &s7lZD
+var GetTypePolicyOutput_OrganizationId = &sDhQ2
+var GetTypePolicyOutput_OwnerAccountId = &s2wcj
+var GetTypePolicyOutput_UpdatedAt = &sTnb7
+
 var ImportStacksToStackSetInput = &sG9YG
 var ImportStacksToStackSetInput_StackSetName = &skEb7
 var ImportStacksToStackSetInput_StackIds = &sDurr
@@ -7764,6 +7865,13 @@ var PublishTypeInput_PublicVersionNumber = &sEOeo
 
 var PublishTypeOutput = &sAhvY
 var PublishTypeOutput_PublicTypeArn = &sIVJB
+
+var PutTypePolicyInput = &sgQ9S
+var PutTypePolicyInput_Type = &sh3DY
+var PutTypePolicyInput_TypeName = &spV6O
+var PutTypePolicyInput_PolicyDocument = &sBktM
+
+var PutTypePolicyOutput = &sDYad
 
 var RecordHandlerProgressInput = &s1inb
 var RecordHandlerProgressInput_BearerToken = &sVxCt

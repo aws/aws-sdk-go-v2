@@ -463,13 +463,16 @@ func TestUpdateResponseSnapshot_GetFindingMetrics(t *testing.T) {
 		FindingsIngestedGuardDuty:         ptr.Int64(1),
 		FindingsTriaged:                   ptr.Int64(1),
 		FindingsTriagedFalsePositive:      ptr.Int64(1),
+		TotalFindingsInvestigated:         ptr.Int64(1),
 		FindingsInvestigated:              ptr.Int64(1),
 		FindingsInvestigatedFalsePositive: ptr.Int64(1),
 		FindingsEscalated:                 ptr.Int64(1),
 		FindingsEscalatedFalsePositive:    ptr.Int64(1),
 		FindingsTruePositive:              ptr.Int64(1),
+		FindingsTriagedInProgress:         ptr.Int64(1),
 		FindingsInvestigatedInProgress:    ptr.Int64(1),
 		FindingsEscalatedInProgress:       ptr.Int64(1),
+		PostureFindings:                   ptr.Int64(1),
 	}
 	proto := restjson1.New(schemas.SecurityIncidentResponse)
 	opSchema := smithy.NewOperationSchema(schemas.GetFindingMetrics, schemas.GetFindingMetricsResponse, schemas.GetFindingMetricsResponse)

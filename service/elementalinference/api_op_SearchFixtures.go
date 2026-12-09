@@ -35,8 +35,15 @@ func (c *Client) SearchFixtures(ctx context.Context, params *SearchFixturesInput
 
 type SearchFixturesInput struct {
 
-	// The sport to search for fixtures. Valid values: basketball (search for
-	// basketball fixtures), american-football (search for american-football fixtures).
+	// The sport to search for fixtures. Valid values:
+	//
+	//   - basketball
+	//
+	//   - american-football
+	//
+	//   - ice-hockey
+	//
+	//   - soccer
 	//
 	// This member is required.
 	Sport types.DataSourceSport

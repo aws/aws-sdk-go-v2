@@ -179,7 +179,7 @@ var e4krf,
 	eocnl, eqVj7, e87vf, ezYMP,
 	eOgN2,
 	eJYbH, evv7D, eg7yO, eymJI,
-	eqIEM, eUhw3, e96gQ, eYwCh,
+	eqIEM, eUhw3, e96gQ, eYwCh, eVct3,
 	eP3bt, eLT8J,
 	e0cLm, eWEGD, e4Dfp,
 	eU1VD, ejRYF, eUXX6, eylI6, ezbJH, e9WEn, eRYIF, eUXIQ, el6gJ, ePjiZ, eluRY, eU2oH,
@@ -1411,7 +1411,7 @@ var ml6JH = l(&sjVfW, &sdSKp, &sRrur, &svRQu, &sGkeR, &sM3IK, &s19hv)
 var m2FGk = l(&sIzCr)
 var mocnl = l(&sqVj7, &s87vf, &szYMP)
 var mJYbH = l(&svv7D, &sg7yO, &symJI)
-var mqIEM = l(&sUhw3, &s96gQ, &sYwCh)
+var mqIEM = l(&sUhw3, &s96gQ, &sYwCh, &sVct3)
 var mP3bt = l(&sLT8J)
 var m0cLm = l(&sWEGD, &s4Dfp)
 var mU1VD = lh(&hU1VD, &sjRYF, &sUXX6, &sylI6, &szbJH, &s9WEn, &sRYIF, &sUXIQ, &sl6gJ, &sPjiZ, &sluRY, &sU2oH)
@@ -2236,6 +2236,7 @@ var sqIEM = s(&iqIEM, &mqIEM, nil, ke, &eqIEM)
 var sUhw3 = f("UPGRADE_READINESS", &pUnit, nil, nil, kT, &eUhw3)
 var s96gQ = f("MISCONFIGURATION", &pUnit, nil, nil, kT, &e96gQ)
 var sYwCh = f("ROLLBACK_READINESS", &pUnit, nil, nil, kT, &eYwCh)
+var sVct3 = f("CA_ROTATION", &pUnit, nil, nil, kT, &eVct3)
 var sP3bt = s(&iP3bt, &mP3bt, nil, kL, &eP3bt)
 var sLT8J = f("member", &iqIEM, &mqIEM, nil, ke, &eLT8J)
 var s0cLm = s(&i0cLm, &m0cLm, nil, kT, &e0cLm)
@@ -4285,6 +4286,7 @@ var Category = &sqIEM
 var Category_UPGRADE_READINESS = &sUhw3
 var Category_MISCONFIGURATION = &s96gQ
 var Category_ROLLBACK_READINESS = &sYwCh
+var Category_CA_ROTATION = &sVct3
 
 var _CategoryList = &sP3bt
 var _CategoryList_member = &sLT8J

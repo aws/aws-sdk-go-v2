@@ -245,6 +245,12 @@ func TestCheckResponseSnapshot_CreateConfigurationSet(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
 			TlsPolicy:              types.TlsPolicy("REQUIRE"),
@@ -1448,6 +1454,12 @@ func TestCheckResponseSnapshot_GetConfigurationSet(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
 			TlsPolicy:              types.TlsPolicy("REQUIRE"),
@@ -4747,6 +4759,16 @@ func TestCheckResponseSnapshot_UpdateConfigurationSet(t *testing.T) {
 				Value: types.DefaultSigningScheme{},
 			},
 		},
+		TrackingOptions: &types.TrackingOptions{
+			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
+			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -5207,6 +5229,12 @@ func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
 			TlsPolicy:              types.TlsPolicy("REQUIRE"),
@@ -5410,6 +5438,12 @@ func TestCheckResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
 			TlsPolicy:              types.TlsPolicy("REQUIRE"),

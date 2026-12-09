@@ -541,6 +541,14 @@ func serializeAvailableInstanceCapacityList(s smithy.ShapeSerializer, schema *sm
 	s.CloseList()
 }
 
+func serializeAwsOrganizationsFeatureList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AwsOrganizationsFeature) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeBandwidthWeightingTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BandwidthWeightingType) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -4656,6 +4664,16 @@ func serializeOutpostLagIdSet(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeOutpostLagSet(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.OutpostLag) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeOwnerOrganizationPathList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.OwnerOrganizationPath) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -9265,6 +9283,27 @@ func deserializeAvailableInstanceCapacityList(d smithy.ShapeDeserializer, s *smi
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAwsOrganizationsFeatureList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.AwsOrganizationsFeature) error {
+	*v = make([]types.AwsOrganizationsFeature, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AwsOrganizationsFeature
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.AwsOrganizationsFeature(vv))
 		return nil
 	})
 }
@@ -18785,6 +18824,28 @@ func deserializeOutpostLagSet(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 		}
 
 		vv = types.OutpostLag{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeOwnerOrganizationPathList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.OwnerOrganizationPath) error {
+	*v = make([]types.OwnerOrganizationPath, 0)
+	var vv types.OwnerOrganizationPath
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.OwnerOrganizationPath
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.OwnerOrganizationPath{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
