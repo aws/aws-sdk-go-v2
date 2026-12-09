@@ -1637,7 +1637,7 @@
                         "smithy.api#documentation": "<p>The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available.</p>",
                         "smithy.api#required": {},
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 }
@@ -1645,7 +1645,7 @@
             "traits": {
                 "smithy.api#documentation": "<p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate.</p>",
                 "smithy.api#tags": [
-                    "feature:lmi-gpu"
+                    "feature:public"
                 ]
             }
         },
@@ -1658,7 +1658,7 @@
                         "smithy.api#documentation": "<p>Allocates at least 3 GB of accelerator memory to each execution environment.</p>",
                         "smithy.api#enumValue": 3,
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 },
@@ -1668,7 +1668,7 @@
                         "smithy.api#documentation": "<p>Allocates at least 6 GB of accelerator memory to each execution environment.</p>",
                         "smithy.api#enumValue": 6,
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 },
@@ -1678,7 +1678,7 @@
                         "smithy.api#documentation": "<p>Allocates at least 12 GB of accelerator memory to each execution environment.</p>",
                         "smithy.api#enumValue": 12,
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 },
@@ -1688,7 +1688,7 @@
                         "smithy.api#documentation": "<p>Allocates at least 16 GB of accelerator memory to each execution environment.</p>",
                         "smithy.api#enumValue": 16,
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 },
@@ -1698,7 +1698,7 @@
                         "smithy.api#documentation": "<p>Allocates at least 24 GB of accelerator memory to each execution environment.</p>",
                         "smithy.api#enumValue": 24,
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 },
@@ -1708,14 +1708,14 @@
                         "smithy.api#documentation": "<p>Allocates at least 48 GB of accelerator memory to each execution environment.</p>",
                         "smithy.api#enumValue": 48,
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 }
             },
             "traits": {
                 "smithy.api#tags": [
-                    "feature:lmi-gpu"
+                    "feature:public"
                 ]
             }
         },
@@ -1898,7 +1898,7 @@
                 "LayerName": {
                     "target": "com.amazonaws.lambda#LayerNameOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -3203,7 +3203,7 @@
                     "traits": {
                         "smithy.api#enumValue": "LambdaCapacityProviderAverageGPUUtilization",
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 }
@@ -5702,7 +5702,7 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>",
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 },
@@ -5711,7 +5711,7 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The accelerator resource settings for a Lambda execution environment.</p>",
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 }
@@ -5899,6 +5899,197 @@
                 "smithy.api#output": {},
                 "smithy.api#tags": [
                     "feature:public"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#CreateLayer": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.lambda#CreateLayerRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.lambda#CreateLayerResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.lambda#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ResourceConflictException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ServiceException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "aws.iam#conditionKeys": [
+                    "aws:RequestTag/${TagKey}",
+                    "aws:TagKeys"
+                ],
+                "aws.iam#iamAction": {
+                    "createsResources": [
+                        "layer"
+                    ],
+                    "documentation": "Grants permission to create an AWS Lambda layer",
+                    "relativeDocumentation": "API_CreateLayer.html",
+                    "resources": {
+                        "required": {
+                            "layer": {}
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Creates an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html\">Define permissions based on attributes with ABAC authorization</a>. To add a version to the layer, use <a>PublishLayerVersion</a>.</p> <p>The layer's <code>State</code> is <code>Pending</code> until the layer is ready. Use <a>GetLayer</a> to check when the <code>State</code> is <code>Active</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2018-10-31/layers",
+                    "code": 202
+                },
+                "smithy.api#idempotent": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#CreateLayerRequest": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerNameOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+                        "smithy.api#required": {},
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.lambda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.lambda#Tags",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of tags to apply to the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#CreateLayerResponse": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LayerArn": {
+                    "target": "com.amazonaws.lambda#LayerArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.lambda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.lambda#LayerState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastModified": {
+                    "target": "com.amazonaws.lambda#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the layer was last modified.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "StateReason": {
+                    "target": "com.amazonaws.lambda#StateReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "StateReasonCode": {
+                    "target": "com.amazonaws.lambda#LayerStateReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatus": {
+                    "target": "com.amazonaws.lambda#LastUpdateStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the last update to the layer. CreateLayer doesn't return this value.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatusReason": {
+                    "target": "com.amazonaws.lambda#LastUpdateStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatusReasonCode": {
+                    "target": "com.amazonaws.lambda#LayerLastUpdateStatusReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
                 ]
             }
         },
@@ -6811,6 +7002,131 @@
                 ]
             }
         },
+        "com.amazonaws.lambda#DeleteLayer": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.lambda#DeleteLayerRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.lambda#DeleteLayerResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.lambda#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ResourceConflictException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ServiceException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to delete an AWS Lambda layer and all of its versions",
+                    "relativeDocumentation": "API_DeleteLayer.html",
+                    "resources": {
+                        "required": {
+                            "layer": {}
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Deletes an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.</p> <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/2018-10-31/layers/{LayerName}",
+                    "code": 202
+                },
+                "smithy.api#idempotent": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#DeleteLayerRequest": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerNameOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#DeleteLayerResponse": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LayerArn": {
+                    "target": "com.amazonaws.lambda#LayerArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.lambda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.lambda#LayerState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastModified": {
+                    "target": "com.amazonaws.lambda#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the layer was last modified.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
         "com.amazonaws.lambda#DeleteLayerVersion": {
             "type": "operation",
             "input": {
@@ -6871,7 +7187,7 @@
                 "LayerName": {
                     "target": "com.amazonaws.lambda#LayerNameOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -10650,7 +10966,7 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>",
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 },
@@ -10818,7 +11134,7 @@
                     "max": 128
                 },
                 "smithy.api#tags": [
-                    "feature:cmr"
+                    "feature:public"
                 ]
             }
         },
@@ -10831,7 +11147,7 @@
                 },
                 "smithy.api#pattern": "^arn:[a-z-]+:lambda:[a-z0-9-]+:\\d{12}:runtime/.+$",
                 "smithy.api#tags": [
-                    "feature:cmr"
+                    "feature:public"
                 ]
             }
         },
@@ -10844,7 +11160,7 @@
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the customer-managed runtime that your function uses.</p>",
                         "smithy.api#required": {},
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 },
@@ -10854,7 +11170,7 @@
                         "smithy.api#documentation": "<p>The name of the customer-managed runtime alias that your function uses. A runtime alias is a name that points to a runtime version.</p>",
                         "smithy.api#required": {},
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 }
@@ -10862,7 +11178,7 @@
             "traits": {
                 "smithy.api#documentation": "<p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>",
                 "smithy.api#tags": [
-                    "feature:cmr"
+                    "feature:public"
                 ]
             }
         },
@@ -13381,6 +13697,249 @@
                 ]
             }
         },
+        "com.amazonaws.lambda#GetLayer": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.lambda#GetLayerRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.lambda#GetLayerResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.lambda#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ServiceException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to view details about an AWS Lambda layer",
+                    "relativeDocumentation": "API_GetLayer.html",
+                    "resources": {
+                        "required": {
+                            "layer": {}
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Gets information about an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource, including its state and description. To get information about a version of the layer, use <a>GetLayerVersion</a>.</p> <p>If the layer name has versions but no layer resource, GetLayer returns <code>ResourceNotFoundException</code>. To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/2018-10-31/layers/{LayerName}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ],
+                "smithy.waiters#waitable": {
+                    "LayerActive": {
+                        "documentation": "Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation.",
+                        "acceptors": [
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "output": {
+                                        "path": "State",
+                                        "expected": "Active",
+                                        "comparator": "stringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "State",
+                                        "expected": "Failed",
+                                        "comparator": "stringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "retry",
+                                "matcher": {
+                                    "output": {
+                                        "path": "State",
+                                        "expected": "Pending",
+                                        "comparator": "stringEquals"
+                                    }
+                                }
+                            }
+                        ],
+                        "minDelay": 1,
+                        "maxDelay": 300
+                    },
+                    "LayerUpdated": {
+                        "documentation": "Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates.",
+                        "acceptors": [
+                            {
+                                "state": "success",
+                                "matcher": {
+                                    "output": {
+                                        "path": "LastUpdateStatus",
+                                        "expected": "Successful",
+                                        "comparator": "stringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "failure",
+                                "matcher": {
+                                    "output": {
+                                        "path": "LastUpdateStatus",
+                                        "expected": "Failed",
+                                        "comparator": "stringEquals"
+                                    }
+                                }
+                            },
+                            {
+                                "state": "retry",
+                                "matcher": {
+                                    "output": {
+                                        "path": "LastUpdateStatus",
+                                        "expected": "InProgress",
+                                        "comparator": "stringEquals"
+                                    }
+                                }
+                            }
+                        ],
+                        "minDelay": 1,
+                        "maxDelay": 300
+                    }
+                }
+            }
+        },
+        "com.amazonaws.lambda#GetLayerRequest": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerNameOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#GetLayerResponse": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LayerArn": {
+                    "target": "com.amazonaws.lambda#LayerArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.lambda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.lambda#LayerState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastModified": {
+                    "target": "com.amazonaws.lambda#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the layer was last modified.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "StateReason": {
+                    "target": "com.amazonaws.lambda#StateReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "StateReasonCode": {
+                    "target": "com.amazonaws.lambda#LayerStateReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatus": {
+                    "target": "com.amazonaws.lambda#LastUpdateStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the last update to the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatusReason": {
+                    "target": "com.amazonaws.lambda#LastUpdateStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatusReasonCode": {
+                    "target": "com.amazonaws.lambda#LayerLastUpdateStatusReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
         "com.amazonaws.lambda#GetLayerVersion": {
             "type": "operation",
             "input": {
@@ -13593,7 +14152,7 @@
                 "LayerName": {
                     "target": "com.amazonaws.lambda#LayerNameOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -13656,7 +14215,7 @@
                 "LayerName": {
                     "target": "com.amazonaws.lambda#LayerNameOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -13934,21 +14493,6 @@
                 "smithy.api#documentation": "<p>Retrieves the provisioned concurrency configuration for a function's alias or version.</p>",
                 "smithy.api#examples": [
                     {
-                        "documentation": "The following example displays details for the provisioned concurrency configuration for the BLUE alias of the specified function.",
-                        "input": {
-                            "FunctionName": "my-function",
-                            "Qualifier": "BLUE"
-                        },
-                        "output": {
-                            "AllocatedProvisionedConcurrentExecutions": 100,
-                            "AvailableProvisionedConcurrentExecutions": 100,
-                            "LastModified": "2019-12-31T20:28:49+0000",
-                            "RequestedProvisionedConcurrentExecutions": 100,
-                            "Status": "READY"
-                        },
-                        "title": "To view a provisioned concurrency configuration"
-                    },
-                    {
                         "documentation": "The following example returns details for the provisioned concurrency configuration for the BLUE alias of the specified function.",
                         "input": {
                             "FunctionName": "my-function",
@@ -13962,6 +14506,21 @@
                             "Status": "READY"
                         },
                         "title": "To get a provisioned concurrency configuration"
+                    },
+                    {
+                        "documentation": "The following example displays details for the provisioned concurrency configuration for the BLUE alias of the specified function.",
+                        "input": {
+                            "FunctionName": "my-function",
+                            "Qualifier": "BLUE"
+                        },
+                        "output": {
+                            "AllocatedProvisionedConcurrentExecutions": 100,
+                            "AvailableProvisionedConcurrentExecutions": 100,
+                            "LastModified": "2019-12-31T20:28:49+0000",
+                            "RequestedProvisionedConcurrentExecutions": 100,
+                            "Status": "READY"
+                        },
+                        "title": "To view a provisioned concurrency configuration"
                     }
                 ],
                 "smithy.api#http": {
@@ -16626,7 +17185,7 @@
                     "traits": {
                         "smithy.api#enumValue": "IncompatibleAcceleratorInstanceTypes",
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 },
@@ -16711,6 +17270,25 @@
                 ]
             }
         },
+        "com.amazonaws.lambda#LayerLastUpdateStatusReasonCode": {
+            "type": "enum",
+            "members": {
+                "InternalError": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InternalError",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
         "com.amazonaws.lambda#LayerList": {
             "type": "list",
             "member": {
@@ -16786,6 +17364,18 @@
                     "target": "com.amazonaws.lambda#LayerNameOrArn"
                 }
             },
+            "put": {
+                "target": "com.amazonaws.lambda#CreateLayer"
+            },
+            "read": {
+                "target": "com.amazonaws.lambda#GetLayer"
+            },
+            "update": {
+                "target": "com.amazonaws.lambda#UpdateLayer"
+            },
+            "delete": {
+                "target": "com.amazonaws.lambda#DeleteLayer"
+            },
             "list": {
                 "target": "com.amazonaws.lambda#ListLayers"
             },
@@ -16804,6 +17394,146 @@
                 "smithy.api#documentation": "Represents an AWS Lambda function layer",
                 "smithy.api#tags": [
                     "feature:public"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#LayerState": {
+            "type": "enum",
+            "members": {
+                "Active": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Active",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Deleting": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Deleting",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Failed": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Failed",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Pending": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Pending",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#LayerStateFilter": {
+            "type": "enum",
+            "members": {
+                "None": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "None",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Active": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Active",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Deleting": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Deleting",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Failed": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Failed",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Pending": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Pending",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#LayerStateFilters": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.lambda#LayerStateFilter",
+                "traits": {
+                    "smithy.api#tags": [
+                        "feature:layer-abac"
+                    ]
+                }
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                },
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#LayerStateReasonCode": {
+            "type": "enum",
+            "members": {
+                "InternalError": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InternalError",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#tags": [
+                    "feature:layer-abac"
                 ]
             }
         },
@@ -17140,10 +17870,28 @@
                         ]
                     }
                 },
+                "Description": {
+                    "target": "com.amazonaws.lambda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the layer. Not returned for layer versions that have no parent layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.lambda#LayerState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
                 "LatestMatchingVersion": {
                     "target": "com.amazonaws.lambda#LayerVersionsListItem",
                     "traits": {
-                        "smithy.api#documentation": "<p>The newest version of the layer.</p>",
+                        "smithy.api#documentation": "<p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>",
                         "smithy.api#tags": [
                             "feature:public"
                         ]
@@ -17579,7 +18327,7 @@
             ],
             "traits": {
                 "aws.iam#iamAction": {
-                    "documentation": "Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda function",
+                    "documentation": "Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda durable function",
                     "relativeDocumentation": "API_ListDurableExecutionsByFunction.html",
                     "resources": {
                         "required": {
@@ -18685,7 +19433,7 @@
                 "LayerName": {
                     "target": "com.amazonaws.lambda#LayerNameOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -18856,6 +19604,16 @@
                         "smithy.api#httpQuery": "MaxItems",
                         "smithy.api#tags": [
                             "feature:public"
+                        ]
+                    }
+                },
+                "States": {
+                    "target": "com.amazonaws.lambda#LayerStateFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>",
+                        "smithy.api#httpQuery": "States",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
                         ]
                     }
                 }
@@ -19080,7 +19838,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "<p>Returns a function, event source mapping, or code signing configuration's <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a>. You can also view function tags with <a>GetFunction</a>.</p>",
+                "smithy.api#documentation": "<p>Returns the <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with <a>GetFunction</a>.</p>",
                 "smithy.api#examples": [
                     {
                         "documentation": "The following example displays the tags attached to the my-function Lambda function.",
@@ -19113,7 +19871,7 @@
                 "Resource": {
                     "target": "com.amazonaws.lambda#TaggableResource",
                     "traits": {
-                        "smithy.api#documentation": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.</p>",
+                        "smithy.api#documentation": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -19135,7 +19893,7 @@
                 "Tags": {
                     "target": "com.amazonaws.lambda#Tags",
                     "traits": {
-                        "smithy.api#documentation": "<p>The function's tags.</p>",
+                        "smithy.api#documentation": "<p>The resource's tags.</p>",
                         "smithy.api#tags": [
                             "feature:public"
                         ]
@@ -21266,7 +22024,7 @@
                 "LayerName": {
                     "target": "com.amazonaws.lambda#LayerNameOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -22742,7 +23500,7 @@
                 "LayerName": {
                     "target": "com.amazonaws.lambda#LayerNameOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -23839,7 +24597,7 @@
                     "traits": {
                         "smithy.api#enumValue": "custom",
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 }
@@ -23858,7 +24616,7 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates the exception type for a deleted runtime alias.</p>",
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 },
@@ -23866,7 +24624,7 @@
                     "target": "com.amazonaws.lambda#String",
                     "traits": {
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 }
@@ -23876,7 +24634,7 @@
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 409,
                 "smithy.api#tags": [
-                    "feature:cmr"
+                    "feature:public"
                 ]
             }
         },
@@ -23930,7 +24688,7 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates the exception type for a deleted runtime version.</p>",
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 },
@@ -23938,7 +24696,7 @@
                     "target": "com.amazonaws.lambda#String",
                     "traits": {
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 }
@@ -23948,7 +24706,7 @@
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 409,
                 "smithy.api#tags": [
-                    "feature:cmr"
+                    "feature:public"
                 ]
             }
         },
@@ -25629,7 +26387,7 @@
                     "traits": {
                         "smithy.api#enumValue": "IncompatibleAcceleratorInstanceTypes",
                         "smithy.api#tags": [
-                            "feature:lmi-gpu"
+                            "feature:public"
                         ]
                     }
                 },
@@ -26115,7 +26873,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "<p>Adds <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> to a function, event source mapping, or code signing configuration.</p>",
+                "smithy.api#documentation": "<p>Adds <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>",
                 "smithy.api#examples": [
                     {
                         "documentation": "The following example adds a tag with the key name DEPARTMENT and a value of 'Department A' to the specified Lambda function.",
@@ -26144,7 +26902,7 @@
                 "Resource": {
                     "target": "com.amazonaws.lambda#TaggableResource",
                     "traits": {
-                        "smithy.api#documentation": "<p>The resource's Amazon Resource Name (ARN).</p>",
+                        "smithy.api#documentation": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -26190,7 +26948,7 @@
                     "min": 1,
                     "max": 10000
                 },
-                "smithy.api#pattern": "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$",
+                "smithy.api#pattern": "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|layer:([a-zA-Z0-9-_]+)|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$",
                 "smithy.api#tags": [
                     "feature:public"
                 ]
@@ -26760,7 +27518,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "<p>Removes <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> from a function, event source mapping, or code signing configuration.</p>",
+                "smithy.api#documentation": "<p>Removes <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>",
                 "smithy.api#examples": [
                     {
                         "documentation": "The following example removes the tag with the key name DEPARTMENT tag from the my-function Lambda function.",
@@ -26789,7 +27547,7 @@
                 "Resource": {
                     "target": "com.amazonaws.lambda#TaggableResource",
                     "traits": {
-                        "smithy.api#documentation": "<p>The resource's Amazon Resource Name (ARN).</p>",
+                        "smithy.api#documentation": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {},
                         "smithy.api#tags": [
@@ -27997,7 +28755,7 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>",
                         "smithy.api#tags": [
-                            "feature:cmr"
+                            "feature:public"
                         ]
                     }
                 },
@@ -28334,6 +29092,185 @@
                 "smithy.api#output": {},
                 "smithy.api#tags": [
                     "feature:public"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#UpdateLayer": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.lambda#UpdateLayerRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.lambda#UpdateLayerResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.lambda#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ResourceConflictException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#ServiceException"
+                },
+                {
+                    "target": "com.amazonaws.lambda#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to update the configuration of an AWS Lambda layer",
+                    "relativeDocumentation": "API_UpdateLayer.html",
+                    "resources": {
+                        "required": {
+                            "layer": {}
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Updates the description of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource. The layer must be in the <code>Active</code> state. To change the layer's tags, use <a>TagResource</a>.</p> <p>The layer's <code>LastUpdateStatus</code> is <code>InProgress</code> until the update finishes. Use <a>GetLayer</a> to check when the <code>LastUpdateStatus</code> is <code>Successful</code>.</p>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/2018-10-31/layers/{LayerName}",
+                    "code": 202
+                },
+                "smithy.api#idempotent": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#UpdateLayerRequest": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerNameOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.lambda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
+                ]
+            }
+        },
+        "com.amazonaws.lambda#UpdateLayerResponse": {
+            "type": "structure",
+            "members": {
+                "LayerName": {
+                    "target": "com.amazonaws.lambda#LayerName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LayerArn": {
+                    "target": "com.amazonaws.lambda#LayerArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.lambda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.lambda#LayerState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastModified": {
+                    "target": "com.amazonaws.lambda#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the layer was last modified.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "StateReason": {
+                    "target": "com.amazonaws.lambda#StateReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "StateReasonCode": {
+                    "target": "com.amazonaws.lambda#LayerStateReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatus": {
+                    "target": "com.amazonaws.lambda#LastUpdateStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the last update to the layer.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatusReason": {
+                    "target": "com.amazonaws.lambda#LastUpdateStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                },
+                "LastUpdateStatusReasonCode": {
+                    "target": "com.amazonaws.lambda#LayerLastUpdateStatusReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+                        "smithy.api#tags": [
+                            "feature:layer-abac"
+                        ]
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {},
+                "smithy.api#tags": [
+                    "feature:layer-abac"
                 ]
             }
         },

@@ -375,6 +375,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The metadata form in the subscription request.</p>"
                     }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3189,6 +3195,12 @@
                     "target": "smithy.api#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether the permissions to the asset are retained after the subscription is cancelled.</p>"
+                    }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which grants for this subscription are fulfilled.</p>"
                     }
                 }
             },
@@ -9288,6 +9300,18 @@
                         "smithy.api#documentation": "<p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
+                },
+                "subscribedPrincipal": {
+                    "target": "com.amazonaws.datazone#SubscribedPrincipalInput",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal to which the subscription grant is given.</p>"
+                    }
+                },
+                "subscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>"
+                    }
                 }
             },
             "traits": {
@@ -9369,6 +9393,18 @@
                     "target": "com.amazonaws.datazone#SubscribedAssets",
                     "traits": {
                         "smithy.api#documentation": "<p>The assets for which the subscription grant is created.</p>"
+                    }
+                },
+                "subscribedPrincipal": {
+                    "target": "com.amazonaws.datazone#SubscribedPrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal that has the subscription grant.</p>"
+                    }
+                },
+                "subscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The location in which the subscription grant is fulfilled.</p>"
                     }
                 },
                 "subscriptionId": {
@@ -9481,6 +9517,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The asset scopes of the subscription request.</p>"
                     }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>"
+                    }
                 }
             },
             "traits": {
@@ -9589,6 +9631,12 @@
                     "target": "com.amazonaws.datazone#MetadataForms",
                     "traits": {
                         "smithy.api#documentation": "<p>The metadata form included in the subscription request.</p>"
+                    }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"
                     }
                 }
             },
@@ -14487,6 +14535,18 @@
                     "target": "com.amazonaws.datazone#SubscribedAssets",
                     "traits": {
                         "smithy.api#documentation": "<p>The assets for which the subsctiption grant that is deleted gave access.</p>"
+                    }
+                },
+                "subscribedPrincipal": {
+                    "target": "com.amazonaws.datazone#SubscribedPrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal that has the subscription grant.</p>"
+                    }
+                },
+                "subscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The location in which the subscription grant is fulfilled.</p>"
                     }
                 },
                 "subscriptionId": {
@@ -22799,6 +22859,18 @@
                         "smithy.api#documentation": "<p>The assets for which the subscription grant is created.</p>"
                     }
                 },
+                "subscribedPrincipal": {
+                    "target": "com.amazonaws.datazone#SubscribedPrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal that has the subscription grant.</p>"
+                    }
+                },
+                "subscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The location in which the subscription grant is fulfilled.</p>"
+                    }
+                },
                 "subscriptionId": {
                     "target": "com.amazonaws.datazone#SubscriptionId",
                     "traits": {
@@ -22912,6 +22984,12 @@
                     "target": "smithy.api#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p>The retain permissions of the subscription.</p>"
+                    }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which grants for this subscription are fulfilled.</p>"
                     }
                 }
             },
@@ -23080,6 +23158,12 @@
                     "target": "com.amazonaws.datazone#MetadataForms",
                     "traits": {
                         "smithy.api#documentation": "<p>The metadata forms included in the subscription request.</p>"
+                    }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"
                     }
                 }
             },
@@ -29891,6 +29975,13 @@
                         "smithy.api#httpQuery": "owningGroupId"
                     }
                 },
+                "requesterId": {
+                    "target": "com.amazonaws.datazone#UserProfileId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>",
+                        "smithy.api#httpQuery": "requesterId"
+                    }
+                },
                 "sortBy": {
                     "target": "com.amazonaws.datazone#SortKey",
                     "traits": {
@@ -30048,6 +30139,13 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the owning group.</p>",
                         "smithy.api#httpQuery": "owningGroupId"
+                    }
+                },
+                "requesterId": {
+                    "target": "com.amazonaws.datazone#UserProfileId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>",
+                        "smithy.api#httpQuery": "requesterId"
                     }
                 },
                 "sortBy": {
@@ -30328,6 +30426,13 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The identifier of the project for the subscription's approver.</p>",
                         "smithy.api#httpQuery": "approverProjectId"
+                    }
+                },
+                "requesterId": {
+                    "target": "com.amazonaws.datazone#UserProfileId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.</p>",
+                        "smithy.api#httpQuery": "requesterId"
                     }
                 },
                 "sortBy": {
@@ -35488,6 +35593,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Metadata forms included in the subscription request.</p>"
                     }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"
+                    }
                 }
             },
             "traits": {
@@ -36207,6 +36318,12 @@
                     "target": "smithy.api#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether permissions are retained when the subscription is revoked.</p>"
+                    }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which grants for this subscription are fulfilled.</p>"
                     }
                 }
             },
@@ -40242,6 +40359,28 @@
                 "target": "com.amazonaws.datazone#SubscribedListing"
             }
         },
+        "com.amazonaws.datazone#SubscribedLocation": {
+            "type": "structure",
+            "members": {
+                "accountId": {
+                    "target": "com.amazonaws.datazone#AwsAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the Amazon Web Services account in which the subscription grant is fulfilled.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "region": {
+                    "target": "com.amazonaws.datazone#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region in which the subscription grant is fulfilled.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Web Services account and Region in which a subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource.</p>"
+            }
+        },
         "com.amazonaws.datazone#SubscribedPrincipal": {
             "type": "union",
             "members": {
@@ -40636,6 +40775,18 @@
                         "smithy.api#documentation": "<p>The assets included in the subscription grant.</p>"
                     }
                 },
+                "subscribedPrincipal": {
+                    "target": "com.amazonaws.datazone#SubscribedPrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal that has the subscription grant.</p>"
+                    }
+                },
+                "subscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The location in which the subscription grant is fulfilled.</p>"
+                    }
+                },
                 "subscriptionId": {
                     "target": "com.amazonaws.datazone#SubscriptionId",
                     "traits": {
@@ -40794,6 +40945,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The summary of the metadata forms.</p>"
                     }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"
+                    }
                 }
             },
             "traits": {
@@ -40904,6 +41061,12 @@
                     "target": "smithy.api#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p>The retain permissions included in the subscription.</p>"
+                    }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which grants for this subscription are fulfilled.</p>"
                     }
                 }
             },
@@ -45803,6 +45966,18 @@
                         "smithy.api#documentation": "<p>The details of the asset for which the subscription grant is created.</p>"
                     }
                 },
+                "subscribedPrincipal": {
+                    "target": "com.amazonaws.datazone#SubscribedPrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal that has the subscription grant.</p>"
+                    }
+                },
+                "subscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The location in which the subscription grant is fulfilled.</p>"
+                    }
+                },
                 "subscriptionId": {
                     "target": "com.amazonaws.datazone#SubscriptionId",
                     "traits": {
@@ -45988,6 +46163,12 @@
                     "target": "com.amazonaws.datazone#MetadataForms",
                     "traits": {
                         "smithy.api#documentation": "<p>Metadata forms included in the subscription request.</p>"
+                    }
+                },
+                "defaultSubscribedLocation": {
+                    "target": "com.amazonaws.datazone#SubscribedLocation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"
                     }
                 }
             },

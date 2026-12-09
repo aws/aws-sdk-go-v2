@@ -4494,6 +4494,12 @@
                     "target": "com.amazonaws.ec2#DisableAwsNetworkPerformanceMetricSubscription"
                 },
                 {
+                    "target": "com.amazonaws.ec2#DisableAwsOrganizationsFeature"
+                },
+                {
+                    "target": "com.amazonaws.ec2#DisableAwsOrganizationsManagement"
+                },
+                {
                     "target": "com.amazonaws.ec2#DisableCapacityManager"
                 },
                 {
@@ -4623,6 +4629,12 @@
                     "target": "com.amazonaws.ec2#EnableAwsNetworkPerformanceMetricSubscription"
                 },
                 {
+                    "target": "com.amazonaws.ec2#EnableAwsOrganizationsFeature"
+                },
+                {
+                    "target": "com.amazonaws.ec2#EnableAwsOrganizationsManagement"
+                },
+                {
                     "target": "com.amazonaws.ec2#EnableCapacityManager"
                 },
                 {
@@ -4717,6 +4729,9 @@
                 },
                 {
                     "target": "com.amazonaws.ec2#GetAwsNetworkPerformanceData"
+                },
+                {
+                    "target": "com.amazonaws.ec2#GetAwsOrganizationsFeatureState"
                 },
                 {
                     "target": "com.amazonaws.ec2#GetCapacityManagerAttributes"
@@ -12031,6 +12046,43 @@
                 "target": "com.amazonaws.ec2#InstanceCapacity",
                 "traits": {
                     "smithy.api#xmlName": "item"
+                }
+            }
+        },
+        "com.amazonaws.ec2#AwsOrganizationsFeature": {
+            "type": "enum",
+            "members": {
+                "IMAGE_ORGANIZATION_PATH_STAMPING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "image-organization-path-stamping"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.ec2#AwsOrganizationsFeatureList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.ec2#AwsOrganizationsFeature",
+                "traits": {
+                    "smithy.api#xmlName": "item"
+                }
+            }
+        },
+        "com.amazonaws.ec2#AwsOrganizationsFeatureStateValue": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "enabled"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "disabled"
+                    }
                 }
             }
         },
@@ -46340,7 +46392,7 @@
                 "Filters": {
                     "target": "com.amazonaws.ec2#FilterList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>architecture</code> - The image architecture (<code>i386</code> |\n            <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> |\n            <code>arm64_mac</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates\n          whether the Amazon EBS volume is deleted on instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.device-name</code> - The device name specified in the block\n          device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS\n          volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in\n          GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume\n            (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> | \n            <code>gp3a</code> | <code>sc1\n          </code>| <code>st1</code> | <code>standard</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS\n          volume is encrypted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> |\n            <code>uefi</code> | <code>uefi-preferred</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>creation-date</code> - The time when the image was created, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,\n            <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for\n          example, <code>2021-09-29T*</code>, which matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>description</code> - The description of the image (provided during image\n          creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>ena-support</code> - A Boolean that indicates whether enhanced networking with\n          ENA is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be\n          used under the Amazon Web Services Free Tier  (<code>true</code> | <code>false</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>hypervisor</code> - The hypervisor type (<code>ovm</code> |\n          <code>xen</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-allowed</code> - A Boolean that indicates whether the image meets the\n          criteria specified for Allowed AMIs.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-id</code> - The ID of the image.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-creation-time</code> - The creation date of the\n          source AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-id</code> - The ID of the AMI to which the\n          watermark was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-region</code> - The Region where the watermark\n          was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-creation-time</code> - The date and time the\n          watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-key</code> - The watermark identifier, in\n            <code>accountId:watermarkName</code> format (for example,\n            <code>123456789012:approvedAmi</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> |\n            <code>ramdisk</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.supported-instance-type</code> – The instance\n          types that are compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.unsupported-instance-type</code> – The instance\n          types that are not compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>is-public</code> - A Boolean that indicates whether the image is public.</p>\n            </li>\n            <li>\n               <p>\n                  <code>kernel-id</code> - The kernel ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>manifest-location</code> - The location of the image manifest.</p>\n            </li>\n            <li>\n               <p>\n                  <code>name</code> - The name of the AMI (provided during image creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-alias</code> - The owner alias (<code>amazon</code> |\n            <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are\n          defined in an Amazon-maintained list. This is not the Amazon Web Services account alias\n          that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend\n          that you use the <b>Owner</b> request parameter instead of this\n          filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>platform</code> - The platform. The only supported value is\n          <code>windows</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code</code> - The product code.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code.type</code> - The type of the product code\n          (<code>marketplace</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>public-ssm-parameter-name</code> - The name of a public Systems Manager\n          parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace\n          under <code>aws/service/</code>. Returns all AMIs that have ever been associated with\n          the parameter, including previous versions.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ramdisk-id</code> - The RAM disk ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-name</code> - The device name of the root device volume (for example,\n            <code>/dev/sda1</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> |\n            <code>instance-store</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>critical</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon\n          Inspector scan of the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>high</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.highest-finding-severity-label</code> - The highest severity among\n          the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values\n          are the following Amazon Inspector severity levels:</p>\n               <ul>\n                  <li>\n                     <p>\n                        <code>informational</code> - CVSS score of 0.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>low</code> - CVSS score of 0.1 to 3.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>medium</code> - CVSS score of 4.0 to 6.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>high</code> - CVSS score of 7.0 to 8.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>critical</code> - CVSS score of 9.0 to 10.0.</p>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.informational-fix-available-since</code> - The earliest date and\n          time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which\n          Amazon Inspector reported a fix as available for an <code>informational</code> severity\n          finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>low</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>medium</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-id</code> - The ID of the source AMI from which the AMI was\n          created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-region</code> - The Region of the source AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-instance-id</code> - The ID of the instance that the AMI was created from\n          if the AMI was created using CreateImage. This filter is applicable only if the AMI was\n          created using <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html\">CreateImage</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state</code> - The state of the image (<code>available</code> | <code>pending</code>\n          | <code>failed</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-code</code> - The reason code for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-message</code> - The message for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sriov-net-support</code> - A value of <code>simple</code> indicates that\n          enhanced networking with the Intel 82599 VF interface is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> |\n            <code>hvm</code>).</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>architecture</code> - The image architecture (<code>i386</code> |\n            <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> |\n            <code>arm64_mac</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates\n          whether the Amazon EBS volume is deleted on instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.device-name</code> - The device name specified in the block\n          device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS\n          volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in\n          GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume\n            (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> | \n            <code>gp3a</code> | <code>sc1\n          </code>| <code>st1</code> | <code>standard</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS\n          volume is encrypted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> |\n            <code>uefi</code> | <code>uefi-preferred</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>creation-date</code> - The time when the image was created, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,\n            <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for\n          example, <code>2021-09-29T*</code>, which matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>description</code> - The description of the image (provided during image\n          creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>ena-support</code> - A Boolean that indicates whether enhanced networking with\n          ENA is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be\n          used under the Amazon Web Services Free Tier  (<code>true</code> | <code>false</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>hypervisor</code> - The hypervisor type (<code>ovm</code> |\n          <code>xen</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-allowed</code> - A Boolean that indicates whether the image meets the\n          criteria specified for Allowed AMIs.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-id</code> - The ID of the image.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-creation-time</code> - The creation date of the\n          source AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-id</code> - The ID of the AMI to which the\n          watermark was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-region</code> - The Region where the watermark\n          was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-creation-time</code> - The date and time the\n          watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-key</code> - The watermark identifier, in\n            <code>accountId:watermarkName</code> format (for example,\n            <code>123456789012:approvedAmi</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> |\n            <code>ramdisk</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.supported-instance-type</code> – The instance\n          types that are compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.unsupported-instance-type</code> – The instance\n          types that are not compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>is-public</code> - A Boolean that indicates whether the image is public.</p>\n            </li>\n            <li>\n               <p>\n                  <code>kernel-id</code> - The kernel ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>manifest-location</code> - The location of the image manifest.</p>\n            </li>\n            <li>\n               <p>\n                  <code>name</code> - The name of the AMI (provided during image creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-alias</code> - The owner alias (<code>amazon</code> |\n            <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are\n          defined in an Amazon-maintained list. This is not the Amazon Web Services account alias\n          that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend\n          that you use the <b>Owner</b> request parameter instead of this\n          filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-organization-path</code> - The organization path of the owning account,\n          in the format of the <code>aws:PrincipalOrgPaths</code> condition key (for example,\n            <code>o-123/r-xxx/ou-def/ou-abc/</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>platform</code> - The platform. The only supported value is\n          <code>windows</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code</code> - The product code.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code.type</code> - The type of the product code\n          (<code>marketplace</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>public-ssm-parameter-name</code> - The name of a public Systems Manager\n          parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace\n          under <code>aws/service/</code>. Returns all AMIs that have ever been associated with\n          the parameter, including previous versions.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ramdisk-id</code> - The RAM disk ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-name</code> - The device name of the root device volume (for example,\n            <code>/dev/sda1</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> |\n            <code>instance-store</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>critical</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon\n          Inspector scan of the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>high</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.highest-finding-severity-label</code> - The highest severity among\n          the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values\n          are the following Amazon Inspector severity levels:</p>\n               <ul>\n                  <li>\n                     <p>\n                        <code>informational</code> - CVSS score of 0.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>low</code> - CVSS score of 0.1 to 3.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>medium</code> - CVSS score of 4.0 to 6.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>high</code> - CVSS score of 7.0 to 8.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>critical</code> - CVSS score of 9.0 to 10.0.</p>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.informational-fix-available-since</code> - The earliest date and\n          time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which\n          Amazon Inspector reported a fix as available for an <code>informational</code> severity\n          finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>low</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>medium</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-id</code> - The ID of the source AMI from which the AMI was\n          created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-region</code> - The Region of the source AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-instance-id</code> - The ID of the instance that the AMI was created from\n          if the AMI was created using CreateImage. This filter is applicable only if the AMI was\n          created using <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html\">CreateImage</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state</code> - The state of the image (<code>available</code> | <code>pending</code>\n          | <code>failed</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-code</code> - The reason code for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-message</code> - The message for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sriov-net-support</code> - A value of <code>simple</code> indicates that\n          enhanced networking with the Intel 82599 VF interface is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> |\n            <code>hvm</code>).</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "Filter"
                     }
                 }
@@ -47230,7 +47282,7 @@
                 "target": "com.amazonaws.ec2#DescribeInstanceStatusResult"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Describes the status of the specified instances or all of your instances. By default,\n            only running instances are described, unless you specifically indicate to return the\n            status of all instances.</p>\n         <p>Instance status includes the following components:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>Status checks</b> - Amazon EC2 performs status\n                    checks on running EC2 instances to identify hardware and software issues. For\n                    more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html\">Status checks for your instances</a> and <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstances.html\">Troubleshoot\n                        instances with failed status checks</a> in the <i>Amazon EC2 User\n                        Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Application status checks</b> - Amazon EC2 reports\n                    application-level health status for instances, indicating whether applications\n                    running on the instance are functioning properly.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Scheduled events</b> - Amazon EC2 can schedule\n                    events (such as reboot, stop, or terminate) for your instances related to\n                    hardware issues, software updates, or system maintenance. For more information,\n                    see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html\">Scheduled events for your instances</a> in the <i>Amazon EC2 User\n                        Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Instance state</b> - You can manage your instances\n                    from the moment you launch them through their termination. For more information,\n                    see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html\">Instance\n                        lifecycle</a> in the <i>Amazon EC2 User Guide</i>.</p>\n            </li>\n         </ul>\n         <p>The Amazon EC2 API follows an eventual consistency model. This means that the result of an\n            API command you run that creates or modifies resources might not be immediately\n            available to all subsequent commands you run. For guidance on how to manage eventual\n            consistency, see <a href=\"https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html\">Eventual consistency in the\n                Amazon EC2 API</a> in the <i>Amazon EC2 Developer\n            Guide</i>.</p>\n         <note>\n            <p>The order of the elements in the response, including those within nested\n                structures, might vary. Applications should not assume the elements appear in a\n                particular order.</p>\n         </note>",
+                "smithy.api#documentation": "<p>Describes the status of the specified instances or all of your instances. By default,\n            only running instances are described, unless you specifically indicate to return the\n            status of all instances.</p>\n         <p>Instance status includes the following components:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>Status checks</b> - Amazon EC2 performs status\n                    checks on running EC2 instances to identify hardware and software issues. For\n                    more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html\">Status checks for your instances</a> and <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstances.html\">Troubleshoot\n                        instances with failed status checks</a> in the <i>Amazon EC2 User\n                        Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Application status checks</b> - Amazon EC2 reports\n                    application-level health status for instances, indicating whether applications\n                    running on the instance are functioning properly.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Performance status checks</b> - Amazon EC2 monitors\n                    for hardware issues that affect the performance of accelerated computing instances\n                    without making the instance unreachable. Performance status checks run only on\n                    supported accelerated instance types. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html\">Status checks for your instances</a> in the <i>Amazon EC2 User\n                        Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Scheduled events</b> - Amazon EC2 can schedule\n                    events (such as reboot, stop, or terminate) for your instances related to\n                    hardware issues, software updates, or system maintenance. For more information,\n                    see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html\">Scheduled events for your instances</a> in the <i>Amazon EC2 User\n                        Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Instance state</b> - You can manage your instances\n                    from the moment you launch them through their termination. For more information,\n                    see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html\">Instance\n                        lifecycle</a> in the <i>Amazon EC2 User Guide</i>.</p>\n            </li>\n         </ul>\n         <p>The Amazon EC2 API follows an eventual consistency model. This means that the result of an\n            API command you run that creates or modifies resources might not be immediately\n            available to all subsequent commands you run. For guidance on how to manage eventual\n            consistency, see <a href=\"https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html\">Eventual consistency in the\n                Amazon EC2 API</a> in the <i>Amazon EC2 Developer\n            Guide</i>.</p>\n         <note>\n            <p>The order of the elements in the response, including those within nested\n                structures, might vary. Applications should not assume the elements appear in a\n                particular order.</p>\n         </note>",
                 "smithy.api#examples": [
                     {
                         "title": "To describe the status of an instance",
@@ -47360,7 +47412,7 @@
                 "Filters": {
                     "target": "com.amazonaws.ec2#FilterList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>availability-zone</code> - The Availability Zone of the instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>availability-zone-id</code> - The ID of the Availability Zone of the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.code</code> - The code for the scheduled event\n                        (<code>instance-reboot</code> | <code>system-reboot</code> |\n                        <code>system-maintenance</code> | <code>instance-retirement</code> |\n                        <code>instance-stop</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.description</code> - A description of the event.</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.instance-event-id</code> - The ID of the event whose date and time\n                    you are modifying.</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.not-after</code> - The latest end time for the scheduled event\n                    (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.not-before</code> - The earliest start time for the scheduled\n                    event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.not-before-deadline</code> - The deadline for starting the event\n                    (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-state-code</code> - The code for the instance state, as a\n                    16-bit unsigned integer. The high byte is used for internal purposes and should\n                    be ignored. The low byte is set based on the state represented. The valid values\n                    are 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64\n                    (stopping), and 80 (stopped).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-state-name</code> - The state of the instance\n                        (<code>pending</code> | <code>running</code> | <code>shutting-down</code> |\n                        <code>terminated</code> | <code>stopping</code> |\n                    <code>stopped</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-status.reachability</code> - Filters on instance status where\n                    the name is <code>reachability</code> (<code>passed</code> | <code>failed</code>\n                    | <code>initializing</code> | <code>insufficient-data</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-status.status</code> - The status of the instance\n                        (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |\n                        <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.managed</code> - A Boolean that indicates whether this is a\n                    managed instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.principal</code> - The principal that manages the instance.\n                    Only valid for managed instances, where <code>managed</code> is\n                        <code>true</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>system-status.reachability</code> - Filters on system status where the\n                    name is <code>reachability</code> (<code>passed</code> | <code>failed</code> |\n                        <code>initializing</code> | <code>insufficient-data</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>system-status.status</code> - The system status of the instance\n                        (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |\n                        <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>attached-ebs-status.status</code> - The status of the attached EBS volume \n                    for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | \n                    <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>application-status.status</code> - The application status of the instance\n                    (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |\n                    <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>availability-zone</code> - The Availability Zone of the instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>availability-zone-id</code> - The ID of the Availability Zone of the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.code</code> - The code for the scheduled event\n                        (<code>instance-reboot</code> | <code>system-reboot</code> |\n                        <code>system-maintenance</code> | <code>instance-retirement</code> |\n                        <code>instance-stop</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.description</code> - A description of the event.</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.instance-event-id</code> - The ID of the event whose date and time\n                    you are modifying.</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.not-after</code> - The latest end time for the scheduled event\n                    (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.not-before</code> - The earliest start time for the scheduled\n                    event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>event.not-before-deadline</code> - The deadline for starting the event\n                    (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-state-code</code> - The code for the instance state, as a\n                    16-bit unsigned integer. The high byte is used for internal purposes and should\n                    be ignored. The low byte is set based on the state represented. The valid values\n                    are 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64\n                    (stopping), and 80 (stopped).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-state-name</code> - The state of the instance\n                        (<code>pending</code> | <code>running</code> | <code>shutting-down</code> |\n                        <code>terminated</code> | <code>stopping</code> |\n                    <code>stopped</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-status.reachability</code> - Filters on instance status where\n                    the name is <code>reachability</code> (<code>passed</code> | <code>failed</code>\n                    | <code>initializing</code> | <code>insufficient-data</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-status.status</code> - The status of the instance\n                        (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |\n                        <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.managed</code> - A Boolean that indicates whether this is a\n                    managed instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.principal</code> - The principal that manages the instance.\n                    Only valid for managed instances, where <code>managed</code> is\n                        <code>true</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>system-status.reachability</code> - Filters on system status where the\n                    name is <code>reachability</code> (<code>passed</code> | <code>failed</code> |\n                        <code>initializing</code> | <code>insufficient-data</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>system-status.status</code> - The system status of the instance\n                        (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |\n                        <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>attached-ebs-status.status</code> - The status of the attached EBS volume \n                    for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | \n                    <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>application-status.status</code> - The application status of the instance\n                    (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |\n                    <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>performance-status.status</code> - The performance status of the instance\n                    (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |\n                    <code>insufficient-data</code> | <code>not-applicable</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>performance-status.impaired-since</code> - The date and time when the\n                    performance status became impaired (for example,\n                    <code>2014-09-15T17:15:20.000Z</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>performance-status.remediation</code> - The recommended action to\n                    remediate the impaired instance, if one is available (for example,\n                    <code>reboot</code>).</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "Filter"
                     }
                 },
@@ -63564,6 +63616,119 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.ec2#DisableAwsOrganizationsFeature": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#DisableAwsOrganizationsFeatureRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#DisableAwsOrganizationsFeatureResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Disables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your\n      organization in the specified Amazon Web Services Region. Call this operation from the management account\n      or the delegated administrator for Amazon EC2.</p>\n         <p>Disabling image organization path stamping stops Amazon EC2 from recording the organization\n      path on new AMIs. AMIs that already have an organization path keep it.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features\">Manage image organization path stamping</a> in the\n        <i>Amazon EC2 User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To disable a feature of the EC2 integration with AWS Organizations",
+                        "documentation": "This example disables image organization path stamping for the organization in the current Region.",
+                        "input": {
+                            "Feature": "image-organization-path-stamping"
+                        },
+                        "output": {
+                            "Return": true
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.ec2#DisableAwsOrganizationsFeatureRequest": {
+            "type": "structure",
+            "members": {
+                "Feature": {
+                    "target": "com.amazonaws.ec2#AwsOrganizationsFeature",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The feature to disable, for example\n        <code>image-organization-path-stamping</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n\t\t\tand provides an error response. If you have the required permissions, the error response is \n\t\t\t<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#DisableAwsOrganizationsFeatureResult": {
+            "type": "structure",
+            "members": {
+                "Return": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Return",
+                        "smithy.api#documentation": "<p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>",
+                        "smithy.api#xmlName": "return"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.ec2#DisableAwsOrganizationsManagement": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#DisableAwsOrganizationsManagementRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#DisableAwsOrganizationsManagementResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Disables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the\n      specified Amazon Web Services Region. Call this operation from the management account. You must first\n      disable every feature of the integration with <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html\">DisableAwsOrganizationsFeature</a>. While any feature is enabled, this operation\n      returns <code>OperationNotPermitted</code>.</p>\n         <p>After you turn off the integration, Amazon EC2 no longer reads your organization's structure\n      in that Region. AMIs that already have an organization path keep it.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable\">Turn off the integration</a> in the <i>Amazon EC2 User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To turn off the EC2 integration with AWS Organizations",
+                        "documentation": "This example turns off the Amazon EC2 integration with AWS Organizations for the organization.",
+                        "output": {
+                            "Return": true
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.ec2#DisableAwsOrganizationsManagementRequest": {
+            "type": "structure",
+            "members": {
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n\t\t\tand provides an error response. If you have the required permissions, the error response is \n\t\t\t<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#DisableAwsOrganizationsManagementResult": {
+            "type": "structure",
+            "members": {
+                "Return": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Return",
+                        "smithy.api#documentation": "<p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>",
+                        "smithy.api#xmlName": "return"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.ec2#DisableCapacityManager": {
             "type": "operation",
             "input": {
@@ -66952,7 +67117,7 @@
                     "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
                     "traits": {
                         "aws.protocols#ec2QueryName": "MultiAvailabilityZoneConfiguration",
-                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone\n            volumes.</p>",
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>",
                         "smithy.api#xmlName": "multiAvailabilityZoneConfiguration"
                     }
                 },
@@ -68175,6 +68340,131 @@
                         "aws.protocols#ec2QueryName": "Output",
                         "smithy.api#documentation": "<p>Indicates whether the subscribe action was successful.</p>",
                         "smithy.api#xmlName": "output"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.ec2#EnableAwsOrganizationsFeature": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#EnableAwsOrganizationsFeatureRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#EnableAwsOrganizationsFeatureResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Enables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your\n      organization in the specified Amazon Web Services Region. Feature enablement is per Region, so enable the\n      feature in each Region where you want it to apply. Call this operation from the management\n      account or the delegated administrator for Amazon EC2. You must first turn on the integration\n      with <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html\">EnableAwsOrganizationsManagement</a>.</p>\n         <p>After you enable image organization path stamping, you can see the organization path of\n      the owning account on AMIs that accounts in your organization create in that Region.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features\">Manage image organization path stamping</a> in the\n        <i>Amazon EC2 User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To enable a feature of the EC2 integration with AWS Organizations",
+                        "documentation": "This example enables image organization path stamping for the organization in the current Region.",
+                        "input": {
+                            "Feature": "image-organization-path-stamping"
+                        },
+                        "output": {
+                            "Return": true
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.ec2#EnableAwsOrganizationsFeatureRequest": {
+            "type": "structure",
+            "members": {
+                "Feature": {
+                    "target": "com.amazonaws.ec2#AwsOrganizationsFeature",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The feature to enable, for example\n        <code>image-organization-path-stamping</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n\t\t\tand provides an error response. If you have the required permissions, the error response is \n\t\t\t<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#EnableAwsOrganizationsFeatureResult": {
+            "type": "structure",
+            "members": {
+                "Return": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Return",
+                        "smithy.api#documentation": "<p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>",
+                        "smithy.api#xmlName": "return"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.ec2#EnableAwsOrganizationsManagement": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#EnableAwsOrganizationsManagementRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#EnableAwsOrganizationsManagementResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Enables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the\n      specified Amazon Web Services Region. Call this operation from the management account, after you enable\n      trusted access for the service principal <code>organizations.ec2.amazonaws.com</code> in\n      Amazon Web Services Organizations.</p>\n         <p>This operation creates the service-linked role\n        <code>AWSServiceRoleForEC2Organizations</code> in the management account if it doesn't\n      exist yet. No feature is enabled by default. To enable image organization path stamping in\n      the same call, pass <code>image-organization-path-stamping</code> in the\n        <code>Features</code> parameter.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html\">Set up the Amazon EC2 integration\n        with Amazon Web Services Organizations</a> in the <i>Amazon EC2 User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To turn on the EC2 integration with AWS Organizations and enable a feature",
+                        "documentation": "This example turns on the Amazon EC2 integration with AWS Organizations and enables image organization path stamping in the current Region in the same call.",
+                        "input": {
+                            "Features": [
+                                "image-organization-path-stamping"
+                            ]
+                        },
+                        "output": {
+                            "Return": true
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.ec2#EnableAwsOrganizationsManagementRequest": {
+            "type": "structure",
+            "members": {
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n\t\t\tand provides an error response. If you have the required permissions, the error response is \n\t\t\t<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                },
+                "Features": {
+                    "target": "com.amazonaws.ec2#AwsOrganizationsFeatureList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The features to enable in the specified Amazon Web Services Region when you turn on the integration.\n      Features that you pass here need no further enablement in that Region. To enable a\n      feature later in the same Region, use\n        <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsFeature.html\">EnableAwsOrganizationsFeature</a>.</p>",
+                        "smithy.api#xmlName": "Feature"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#EnableAwsOrganizationsManagementResult": {
+            "type": "structure",
+            "members": {
+                "Return": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Return",
+                        "smithy.api#documentation": "<p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>",
+                        "smithy.api#xmlName": "return"
                     }
                 }
             },
@@ -74995,6 +75285,77 @@
                         "aws.protocols#ec2QueryName": "NextToken",
                         "smithy.api#documentation": "<p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>",
                         "smithy.api#xmlName": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.ec2#GetAwsOrganizationsFeatureState": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#GetAwsOrganizationsFeatureStateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#GetAwsOrganizationsFeatureStateResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Gets the state of the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations\n      for your organization in the specified Amazon Web Services Region. Call this operation from the management\n      account or the delegated administrator for Amazon EC2.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features\">Manage image organization path stamping</a> in the\n        <i>Amazon EC2 User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To check the state of a feature of the EC2 integration with AWS Organizations",
+                        "documentation": "This example checks whether image organization path stamping is enabled for the organization in the current Region.",
+                        "input": {
+                            "Feature": "image-organization-path-stamping"
+                        },
+                        "output": {
+                            "Feature": "image-organization-path-stamping",
+                            "State": "enabled"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.ec2#GetAwsOrganizationsFeatureStateRequest": {
+            "type": "structure",
+            "members": {
+                "Feature": {
+                    "target": "com.amazonaws.ec2#AwsOrganizationsFeature",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The feature to check, for example\n        <code>image-organization-path-stamping</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n\t\t\tand provides an error response. If you have the required permissions, the error response is \n\t\t\t<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#GetAwsOrganizationsFeatureStateResult": {
+            "type": "structure",
+            "members": {
+                "Feature": {
+                    "target": "com.amazonaws.ec2#AwsOrganizationsFeature",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Feature",
+                        "smithy.api#documentation": "<p>The feature whose state is returned.</p>",
+                        "smithy.api#xmlName": "feature"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.ec2#AwsOrganizationsFeatureStateValue",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "State",
+                        "smithy.api#documentation": "<p>The state of the feature in the specified Amazon Web Services Region.</p>",
+                        "smithy.api#xmlName": "state"
                     }
                 }
             },
@@ -83039,6 +83400,14 @@
                         "smithy.api#xmlName": "instanceTypeSpecification"
                     }
                 },
+                "OwnerOrganizationPaths": {
+                    "target": "com.amazonaws.ec2#OwnerOrganizationPathList",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "OwnerOrganizationPathSet",
+                        "smithy.api#documentation": "<p>The organization path of the account that owns the AMI, as it was when the AMI was\n      created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present,\n      the list contains one path. Amazon EC2 records the path when the owning account creates the AMI,\n      if the account's organization has image organization path stamping enabled in that Amazon Web Services\n      Region. The path doesn't change if the account later moves to another organizational unit or\n      organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html\">Organization path on\n        AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>",
+                        "smithy.api#xmlName": "ownerOrganizationPathSet"
+                    }
+                },
                 "ImageId": {
                     "target": "com.amazonaws.ec2#String",
                     "traits": {
@@ -83429,7 +83798,7 @@
                     "target": "com.amazonaws.ec2#ImageProviderList",
                     "traits": {
                         "aws.protocols#ec2QueryName": "ImageProviderSet",
-                        "smithy.api#documentation": "<p>The image providers whose images are allowed.</p>\n         <p>Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>amazon</code>: Allow AMIs created by Amazon or verified providers.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-marketplace</code>: Allow AMIs created by verified providers in the Amazon Web Services\n          Marketplace.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-backup-vault</code>: Allow AMIs created by Amazon Web Services Backup. </p>\n            </li>\n            <li>\n               <p>12-digit account ID: Allow AMIs created by this account. One or more account IDs can be\n          specified.</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code>: Allow AMIs created by your own account only.</p>\n            </li>\n         </ul>\n         <p>Maximum: 200 values</p>",
+                        "smithy.api#documentation": "<p>The image providers whose images are allowed.</p>\n         <p>Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>amazon</code>: Allow AMIs created by Amazon or verified providers.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-marketplace</code>: Allow AMIs created by verified providers in the Amazon Web Services\n          Marketplace.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-backup-vault</code>: Allow AMIs created by Amazon Web Services Backup. </p>\n            </li>\n            <li>\n               <p>12-digit account ID: Allow AMIs created by this account. One or more account IDs can be\n          specified.</p>\n            </li>\n            <li>\n               <p>Organization path: Allow AMIs whose owning account is in the specified\n          organization or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code>\n          condition key, for example <code>o-123/*</code> for an organization or\n            <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an\n          organization path. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis\">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code>: Allow AMIs created by your own account only.</p>\n            </li>\n         </ul>\n         <p>Maximum: 200 values</p>",
                         "smithy.api#xmlName": "imageProviderSet"
                     }
                 },
@@ -83501,7 +83870,7 @@
                 "ImageProviders": {
                     "target": "com.amazonaws.ec2#ImageProviderRequestList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The image providers whose images are allowed.</p>\n         <p>Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>amazon</code>: Allow AMIs created by Amazon or verified providers.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-marketplace</code>: Allow AMIs created by verified providers in the Amazon Web Services\n          Marketplace.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-backup-vault</code>: Allow AMIs created by Amazon Web Services Backup. </p>\n            </li>\n            <li>\n               <p>12-digit account ID: Allow AMIs created by the specified accounts. One or more account IDs can be\n          specified.</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code>: Allow AMIs created by your own account only. When <code>none</code> is\n          specified, no other values can be specified.</p>\n            </li>\n         </ul>\n         <p>Maximum: 200 values</p>",
+                        "smithy.api#documentation": "<p>The image providers whose images are allowed.</p>\n         <p>Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>amazon</code>: Allow AMIs created by Amazon or verified providers.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-marketplace</code>: Allow AMIs created by verified providers in the Amazon Web Services\n          Marketplace.</p>\n            </li>\n            <li>\n               <p>\n                  <code>aws-backup-vault</code>: Allow AMIs created by Amazon Web Services Backup. </p>\n            </li>\n            <li>\n               <p>12-digit account ID: Allow AMIs created by the specified accounts. One or more account IDs can be\n          specified.</p>\n            </li>\n            <li>\n               <p>Organization path: Allow AMIs whose owning account is in the specified organization\n          or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code>\n          condition key, for example <code>o-123/*</code> for an organization or\n            <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an\n          organization path. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis\">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>none</code>: Allow AMIs created by your own account only. When <code>none</code> is\n          specified, no other values can be specified.</p>\n            </li>\n         </ul>\n         <p>Maximum: 200 values</p>",
                         "smithy.api#xmlName": "ImageProvider"
                     }
                 },
@@ -120883,7 +121252,7 @@
                     "target": "com.amazonaws.ec2#FirewallOnboardingStatus",
                     "traits": {
                         "aws.protocols#ec2QueryName": "FirewallOnboardingStatus",
-                        "smithy.api#documentation": "<p>The status of the firewall for the VPC. Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>active</code>: The firewall inspects traffic for the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabling</code>: AWS is removing the firewall from the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The status of the firewall for the VPC. Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>active</code>: The firewall inspects traffic for the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "firewallOnboardingStatus"
                     }
                 },
@@ -123337,6 +123706,31 @@
                     "traits": {
                         "smithy.api#enumValue": "parquet"
                     }
+                }
+            }
+        },
+        "com.amazonaws.ec2#OwnerOrganizationPath": {
+            "type": "structure",
+            "members": {
+                "Path": {
+                    "target": "com.amazonaws.ec2#String",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Path",
+                        "smithy.api#documentation": "<p>The organization path, in the format of the <code>aws:PrincipalOrgPaths</code> condition\n      key. The path starts with the organization ID and the root ID, followed by the organizational\n      units (OUs) from the root down to the account's parent, for example\n        <code>o-123/r-xxx/ou-def/ou-abc/</code>.</p>",
+                        "smithy.api#xmlName": "path"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The organization path of the account that owns an AMI, as it was when the AMI was\n      created.</p>"
+            }
+        },
+        "com.amazonaws.ec2#OwnerOrganizationPathList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.ec2#OwnerOrganizationPath",
+                "traits": {
+                    "smithy.api#xmlName": "item"
                 }
             }
         },
@@ -125911,7 +126305,7 @@
                 "target": "com.amazonaws.ec2#ProvisionByoipCidrResult"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Provisions an IPv4 or IPv6 address range for use with your Amazon Web Services resources through bring your own IP \n         addresses (BYOIP) and creates a corresponding address pool. After the address range is\n         provisioned, it is ready to be advertised.</p>\n         <p>Amazon Web Services verifies that you own the address range and are authorized to advertise it. \n         You must ensure that the address range is registered to you and that you created an \n         RPKI ROA to authorize Amazon ASNs 16509 and 14618 to advertise the address range. \n         For the Amazon Web Services GovCloud (US) Regions, authorize only ASN 8987. For the Amazon Web Services\n         European Sovereign Cloud, authorize ASNs 16509 and 214101.\n         For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html\">Bring your own IP addresses (BYOIP)</a> in the <i>Amazon EC2 User Guide</i>.</p>\n         <p>Provisioning an address range is an asynchronous operation, so the call returns immediately,\n         but the address range is not ready to use until its status changes from <code>pending-provision</code>\n          to <code>provisioned</code>. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/byoip-onboard.html\">Onboard your address range</a>.</p>"
+                "smithy.api#documentation": "<p>Provisions an IPv4 or IPv6 address range for use with your Amazon Web Services resources through bring your own IP \n         addresses (BYOIP) and creates a corresponding address pool. After the address range is\n         provisioned, it is ready to be advertised.</p>\n         <p>Amazon Web Services verifies that you own the address range and are authorized to advertise it. \n         You must ensure that the address range is registered to you and that you created an \n         RPKI ROA to authorize Amazon ASNs 16509 and 14618 to advertise the address range. \n         For the Amazon Web Services GovCloud (US) Regions, authorize only ASN 8987. For the Amazon Web Services\n         European Sovereign Cloud, authorize only ASN 214101.\n         For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html\">Bring your own IP addresses (BYOIP)</a> in the <i>Amazon EC2 User Guide</i>.</p>\n         <p>Provisioning an address range is an asynchronous operation, so the call returns immediately,\n         but the address range is not ready to use until its status changes from <code>pending-provision</code>\n          to <code>provisioned</code>. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/byoip-onboard.html\">Onboard your address range</a>.</p>"
             }
         },
         "com.amazonaws.ec2#ProvisionByoipCidrRequest": {

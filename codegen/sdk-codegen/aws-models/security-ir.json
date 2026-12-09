@@ -29,7 +29,7 @@
                 "message": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ID of the resource which lead to the access denial.</p>",
+                        "smithy.api#documentation": "<p>The ID of the resource which lead to the access denial. </p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -432,7 +432,7 @@
                     "name": "CancelMembership",
                     "documentation": "Grants permission to cancel a membership"
                 },
-                "smithy.api#documentation": "<p>Cancels an existing membership.</p>",
+                "smithy.api#documentation": "<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>",
                 "smithy.api#examples": [
                     {
                         "title": "Invoke CancelMembership",
@@ -461,7 +461,7 @@
                 "membershipId": {
                     "target": "com.amazonaws.securityir#MembershipId",
                     "traits": {
-                        "smithy.api#documentation": "<p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel. </p>",
+                        "smithy.api#documentation": "<p>The unique identifier of the membership to cancel.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CancelMembership.html#securityir-CancelMembership-request-uri-membershipId"
                         },
@@ -483,7 +483,7 @@
                 "membershipId": {
                     "target": "com.amazonaws.securityir#MembershipId",
                     "traits": {
-                        "smithy.api#documentation": "<p>The response element providing responses for requests to CancelMembershipRequest.</p>",
+                        "smithy.api#documentation": "<p>The unique identifier of the membership that was canceled.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CancelMembership.html#securityir-CancelMembership-response-membershipId"
                         },
@@ -1129,7 +1129,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p/>",
+                "smithy.api#documentation": "<p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 409
             }
@@ -1489,7 +1489,8 @@
                     "requiredActions": [
                         "iam:CreateServiceLinkedRole",
                         "organizations:ListDelegatedAdministrators",
-                        "organizations:DescribeOrganization"
+                        "organizations:DescribeOrganization",
+                        "organizations:ListAWSServiceAccessForOrganization"
                     ]
                 },
                 "smithy.api#documentation": "<p>Creates a new membership.</p>",
@@ -1574,7 +1575,7 @@
                 "optInFeatures": {
                     "target": "com.amazonaws.securityir#OptInFeatures",
                     "traits": {
-                        "smithy.api#documentation": "<p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>",
+                        "smithy.api#documentation": "<p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_CreateMembership.html#securityir-CreateMembership-request-optInFeatures"
                         }
@@ -2220,7 +2221,7 @@
                     "name": "GetFindingMetrics",
                     "documentation": "Grants permission to retrieve finding-lifecycle metrics for a membership over a date range"
                 },
-                "smithy.api#documentation": "Returns finding-lifecycle metrics for a membership over a date range.",
+                "smithy.api#documentation": "<p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "Retrieve finding-lifecycle metrics for a membership",
@@ -2234,6 +2235,9 @@
                             "findingsIngestedGuardDuty": 45,
                             "findingsTriaged": 165,
                             "findingsTriagedFalsePositive": 30,
+                            "postureFindings": 25,
+                            "totalFindingsInvestigated": 100,
+                            "findingsTriagedInProgress": 10,
                             "findingsInvestigated": 60,
                             "findingsInvestigatedFalsePositive": 12,
                             "findingsEscalated": 8,
@@ -2244,6 +2248,9 @@
                         }
                     }
                 ],
+                "smithy.api#externalDocumentation": {
+                    "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetFindingMetrics.html"
+                },
                 "smithy.api#http": {
                     "code": 200,
                     "method": "GET",
@@ -2258,7 +2265,10 @@
                 "membershipId": {
                     "target": "com.amazonaws.securityir#MembershipId",
                     "traits": {
-                        "smithy.api#documentation": "The membership ID to retrieve metrics for.",
+                        "smithy.api#documentation": "<p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>",
+                        "smithy.api#externalDocumentation": {
+                            "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetFindingMetrics.html#securityir-GetFindingMetrics-request-uri-membershipId"
+                        },
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
@@ -2266,7 +2276,10 @@
                 "startDate": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The start of the day-aligned UTC window, inclusive.",
+                        "smithy.api#documentation": "<p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>",
+                        "smithy.api#externalDocumentation": {
+                            "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetFindingMetrics.html#securityir-GetFindingMetrics-request-uri-startDate"
+                        },
                         "smithy.api#httpQuery": "startDate",
                         "smithy.api#required": {}
                     }
@@ -2274,7 +2287,10 @@
                 "endDate": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The end of the day-aligned UTC window, inclusive.",
+                        "smithy.api#documentation": "<p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>",
+                        "smithy.api#externalDocumentation": {
+                            "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetFindingMetrics.html#securityir-GetFindingMetrics-request-uri-endDate"
+                        },
                         "smithy.api#httpQuery": "endDate",
                         "smithy.api#required": {}
                     }
@@ -2290,78 +2306,96 @@
                 "findingsIngestedSecurityHub": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings ingested from AWS Security Hub during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings ingested from AWS Security Hub during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsIngestedGuardDuty": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings ingested from Amazon GuardDuty during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings ingested from Amazon GuardDuty during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsTriaged": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings triaged during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings triaged during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsTriagedFalsePositive": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of triaged findings that were closed as false positives during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of triaged findings that were closed as false positives during the requested date range.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "totalFindingsInvestigated": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The total number of findings attached to an investigation during the requested date range,\nbefore deduplicating to origin findings. This is the wide end of the investigation flow;\n`findingsInvestigated` is the deduplicated (origin-finding) subset.\nOptional (additive): older producers deployed before the Clio service change will omit it."
                     }
                 },
                 "findingsInvestigated": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings investigated during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings investigated during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsInvestigatedFalsePositive": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of investigated findings that were closed as false positives during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of investigated findings that were closed as false positives during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsEscalated": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings escalated during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings escalated during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsEscalatedFalsePositive": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of escalated findings that were closed as false positives during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of escalated findings that were closed as false positives during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsTruePositive": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings confirmed as true positives during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings confirmed as true positives during the requested date range.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "findingsTriagedInProgress": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The number of findings whose triage was in progress during the requested date range.\nThese are findings that have been triaged but do not yet have a triage outcome: they have\nnot been sent to investigation, classified as posture, or closed as a triage false positive.\nOptional (additive): older producers deployed before the Clio service change will omit it."
                     }
                 },
                 "findingsInvestigatedInProgress": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings whose investigation was in progress during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings whose investigation was in progress during the requested date range.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "findingsEscalatedInProgress": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings whose escalation was in progress during the requested date range.",
+                        "smithy.api#documentation": "<p>The number of findings whose escalation was in progress during the requested date range.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "postureFindings": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The number of findings triaged as posture or low-fidelity during the requested date range.\nThese are findings that were triaged out as posture/low-fidelity (triage result \"Other\")\nrather than progressing to an investigation.\nOptional (additive): older producers deployed before the Clio service change will omit it."
                     }
                 }
             },
@@ -2863,54 +2897,54 @@
                 "investigationId": {
                     "target": "com.amazonaws.securityir#InvestigationId",
                     "traits": {
-                        "smithy.api#documentation": "<p>The unique identifier for this investigation action. This ID is used to track and reference the specific investigation throughout its lifecycle.</p>",
+                        "smithy.api#documentation": "<p>The unique identifier of the investigation to which this action belongs.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "actionType": {
                     "target": "com.amazonaws.securityir#ActionType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of investigation action being performed. This categorizes the investigation method or approach used in the case.</p>",
+                        "smithy.api#documentation": "<p>The type or category of the investigation action, indicating the nature of the recommended step (e.g., containment, remediation, analysis).</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "title": {
                     "target": "com.amazonaws.securityir#InvestigationTitle",
                     "traits": {
-                        "smithy.api#documentation": "<p>Human-readable summary of the investigation focus. This provides a brief description of what the investigation is examining or analyzing.</p>",
+                        "smithy.api#documentation": "<p>A brief, descriptive title summarizing the investigation action.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "content": {
                     "target": "com.amazonaws.securityir#InvestigationContent",
                     "traits": {
-                        "smithy.api#documentation": "<p>Detailed investigation results in rich markdown format. This field contains the comprehensive findings, analysis, and conclusions from the investigation.</p>",
+                        "smithy.api#documentation": "<p>Detailed information about the investigation action, including specific steps, context, and guidance for implementation.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.securityir#ExecutionStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The current execution status of the investigation. This indicates whether the investigation is pending, in progress, completed, or failed.</p>",
+                        "smithy.api#documentation": "<p>The current status of the investigation action (e.g., pending, in progress, completed, dismissed).</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "lastUpdated": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "<p>ISO 8601 timestamp of the most recent status update. This indicates when the investigation was last modified or when its status last changed.</p>",
+                        "smithy.api#documentation": "<p>The timestamp when the investigation action was last modified or updated.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "feedback": {
                     "target": "com.amazonaws.securityir#InvestigationFeedback",
                     "traits": {
-                        "smithy.api#documentation": "<p>User feedback for this investigation result. This contains the user's assessment and comments about the quality and usefulness of the investigation findings.</p>"
+                        "smithy.api#documentation": "<p>User feedback associated with this investigation action, including usefulness ratings and comments.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Represents an investigation action performed within a case. This structure captures the details of an automated or manual investigation, including its status, results, and user feedback.</p>"
+                "smithy.api#documentation": "<p>Represents a specific action or recommendation generated during a security investigation. Investigation actions provide guidance on steps to take in response to security incidents.</p>"
             }
         },
         "com.amazonaws.securityir#InvestigationActionList": {
@@ -2934,24 +2968,24 @@
                 "usefulness": {
                     "target": "com.amazonaws.securityir#UsefulnessRating",
                     "traits": {
-                        "smithy.api#documentation": "<p>User assessment of the investigation result's quality and helpfulness. This rating indicates how valuable the investigation findings were in addressing the case.</p>"
+                        "smithy.api#documentation": "<p>A rating indicating how useful the investigation action was to the user.</p>"
                     }
                 },
                 "comment": {
                     "target": "com.amazonaws.securityir#FeedbackComment",
                     "traits": {
-                        "smithy.api#documentation": "<p>Optional user comments providing additional context about the investigation feedback. This allows users to explain their rating or provide suggestions for improvement.</p>"
+                        "smithy.api#documentation": "<p>Optional text feedback providing additional details about the usefulness rating or suggestions for improvement.</p>"
                     }
                 },
                 "submittedAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "<p>ISO 8601 timestamp when the feedback was submitted. This records when the user provided their assessment of the investigation results.</p>"
+                        "smithy.api#documentation": "<p>The timestamp when the feedback was submitted.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Represents user feedback for an investigation result. This structure captures the user's evaluation of the investigation's quality, usefulness, and any additional comments.</p>"
+                "smithy.api#documentation": "<p>Contains user feedback about an investigation action, including ratings and comments to help improve investigation quality.</p>"
             }
         },
         "com.amazonaws.securityir#InvestigationId": {
@@ -3542,7 +3576,7 @@
                     "name": "ListInvestigations",
                     "documentation": "Grants permission to list investigations for a case"
                 },
-                "smithy.api#documentation": "<p>Investigation performed by an agent for a security incident...</p>",
+                "smithy.api#documentation": "<p>Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "Invoke ListInvestigations with feedback examples",
@@ -3594,7 +3628,7 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "<p>Investigation performed by an agent for a security incident request</p>",
+                        "smithy.api#documentation": "<p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html#securityir-ListInvestigations-request-nextToken"
                         },
@@ -3609,7 +3643,7 @@
                     "traits": {
                         "smithy.api#clientOptional": {},
                         "smithy.api#default": 20,
-                        "smithy.api#documentation": "<p>Investigation performed by an agent for a security incident request, returning max results</p>",
+                        "smithy.api#documentation": "<p>Optional element for ListInvestigations to limit the number of responses.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html#securityir-ListInvestigations-request-maxResults"
                         },
@@ -3623,7 +3657,7 @@
                 "caseId": {
                     "target": "com.amazonaws.securityir#CaseId",
                     "traits": {
-                        "smithy.api#documentation": "<p>Investigation performed by an agent for a security incident per caseID</p>",
+                        "smithy.api#documentation": "<p>Required element that specifies the unique identifier of the case for which to list investigations.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html#securityir-ListInvestigations-request-uri-caseId"
                         },
@@ -3642,7 +3676,7 @@
                 "nextToken": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>Investigation performed by an agent for a security incident for next Token</p>",
+                        "smithy.api#documentation": "<p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html#securityir-ListInvestigations-response-nextToken"
                         }
@@ -3651,7 +3685,7 @@
                 "investigationActions": {
                     "target": "com.amazonaws.securityir#InvestigationActionList",
                     "traits": {
-                        "smithy.api#documentation": "<p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>",
+                        "smithy.api#documentation": "<p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_ListInvestigations.html#securityir-ListInvestigations-response-investigationActions"
                         },
@@ -4778,7 +4812,7 @@
                     "name": "SendFeedback",
                     "documentation": "Grants permission to send feedback for investigation results"
                 },
-                "smithy.api#documentation": "<p>Send feedback based on response investigation action</p>",
+                "smithy.api#documentation": "<p>Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "Send positive feedback for investigation result",
@@ -4817,7 +4851,7 @@
                 "caseId": {
                     "target": "com.amazonaws.securityir#CaseId",
                     "traits": {
-                        "smithy.api#documentation": "<p>Send feedback based on request caseID</p>",
+                        "smithy.api#documentation": "<p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html#securityir-SendFeedback-request-uri-caseId"
                         },
@@ -4828,7 +4862,7 @@
                 "resultId": {
                     "target": "com.amazonaws.securityir#ResultId",
                     "traits": {
-                        "smithy.api#documentation": "<p>Send feedback based on request result ID</p>",
+                        "smithy.api#documentation": "<p>The unique identifier of the investigation result or action for which feedback is being provided.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html#securityir-SendFeedback-request-uri-resultId"
                         },
@@ -4839,7 +4873,7 @@
                 "usefulness": {
                     "target": "com.amazonaws.securityir#UsefulnessRating",
                     "traits": {
-                        "smithy.api#documentation": "<p>Required enum value indicating user assessment of result q.....</p>",
+                        "smithy.api#documentation": "<p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html#securityir-SendFeedback-request-usefulness"
                         },
@@ -4849,7 +4883,7 @@
                 "comment": {
                     "target": "com.amazonaws.securityir#FeedbackComment",
                     "traits": {
-                        "smithy.api#documentation": "<p>Send feedback based on request comments</p>",
+                        "smithy.api#documentation": "<p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html#securityir-SendFeedback-request-comment"
                         }
@@ -4864,6 +4898,7 @@
             "type": "structure",
             "members": {},
             "traits": {
+                "smithy.api#documentation": "<p>The response from the SendFeedback operation.</p>",
                 "smithy.api#externalDocumentation": {
                     "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_SendFeedback.html#API_SendFeedback_ResponseSyntax"
                 },
@@ -5582,7 +5617,7 @@
                 "caseMetadata": {
                     "target": "com.amazonaws.securityir#CaseMetadata",
                     "traits": {
-                        "smithy.api#documentation": "<p>Update the case request with case metadata</p>",
+                        "smithy.api#documentation": "<p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetCase.html#securityir-GetCase-response-caseMetadata"
                         }
@@ -5613,7 +5648,7 @@
                     "name": "UpdateCaseStatus",
                     "documentation": "Grants permission to update a case status"
                 },
-                "smithy.api#documentation": "<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>",
+                "smithy.api#documentation": "<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>",
                 "smithy.api#examples": [
                     {
                         "title": "Invoke UpdateCaseStatus",
@@ -5792,7 +5827,7 @@
                 "undoMembershipCancellation": {
                     "target": "smithy.api#Boolean",
                     "traits": {
-                        "smithy.api#documentation": "<p>The <code>undoMembershipCancellation</code> parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status. </p> <p>This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet. </p> <ul> <li> <p>If set to <code>true</code>, the cancellation request will be revoked </p> </li> <li> <p>If set to <code>false</code> the service will throw a ValidationException. </p> </li> </ul>",
+                        "smithy.api#documentation": "<p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateMembership.html#securityir-UpdateMembership-request-undoMembershipCancellation"
                         }
@@ -5823,7 +5858,7 @@
                     "name": "UpdateResolverType",
                     "documentation": "Grants permission to update case resolver type"
                 },
-                "smithy.api#documentation": "<p>Updates the resolver type for a case.</p> <important> <p>This is a one-way action and cannot be reversed.</p> </important>",
+                "smithy.api#documentation": "<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>",
                 "smithy.api#examples": [
                     {
                         "title": "Invoke UpdateResolverType",
@@ -5865,7 +5900,7 @@
                 "resolverType": {
                     "target": "com.amazonaws.securityir#ResolverType",
                     "traits": {
-                        "smithy.api#documentation": "<p>Required element for UpdateResolverType to identify the new resolver.</p>",
+                        "smithy.api#documentation": "<p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Reference": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateResolverType.html#securityir-UpdateResolverType-request-resolverType"
                         },
@@ -5902,7 +5937,7 @@
                 "resolverType": {
                     "target": "com.amazonaws.securityir#ResolverType",
                     "traits": {
-                        "smithy.api#documentation": "<p>Response element for UpdateResolver identifying the current resolver of the case.</p>",
+                        "smithy.api#documentation": "<p>Response element for UpdateResolver identifying the current resolver of the case.</p> <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>",
                         "smithy.api#externalDocumentation": {
                             "API Response": "https://docs.aws.amazon.com/security-ir/latest/APIReference/API_UpdateResolverType.html#securityir-UpdateResolverType-response-resolverType"
                         }
@@ -5971,7 +6006,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p/>",
+                "smithy.api#documentation": "<p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 400
             }

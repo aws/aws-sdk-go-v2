@@ -113,6 +113,15 @@
         "com.amazonaws.cloudformation#AccountGateStatusReason": {
             "type": "string"
         },
+        "com.amazonaws.cloudformation#AccountId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 12
+                }
+            }
+        },
         "com.amazonaws.cloudformation#AccountLimit": {
             "type": "structure",
             "members": {
@@ -1380,6 +1389,9 @@
                     "target": "com.amazonaws.cloudformation#DeleteStackSet"
                 },
                 {
+                    "target": "com.amazonaws.cloudformation#DeleteTypePolicy"
+                },
+                {
                     "target": "com.amazonaws.cloudformation#DeregisterType"
                 },
                 {
@@ -1476,6 +1488,9 @@
                     "target": "com.amazonaws.cloudformation#GetTemplateSummary"
                 },
                 {
+                    "target": "com.amazonaws.cloudformation#GetTypePolicy"
+                },
+                {
                     "target": "com.amazonaws.cloudformation#ImportStacksToStackSet"
                 },
                 {
@@ -1543,6 +1558,9 @@
                 },
                 {
                     "target": "com.amazonaws.cloudformation#PublishType"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#PutTypePolicy"
                 },
                 {
                     "target": "com.amazonaws.cloudformation#RecordHandlerProgress"
@@ -4161,6 +4179,58 @@
             }
         },
         "com.amazonaws.cloudformation#DeleteStackSetOutput": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudformation#DeleteTypePolicy": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#DeleteTypePolicyInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudformation#DeleteTypePolicyOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudformation#CFNRegistryException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypeNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes the type policy for a private resource type. The type must be in your current\n      account and Region. After you delete the policy, other accounts can't use the type. Only the\n      management account can call this action. The account must belong to an organization in Organizations.</p>\n         <p>Deleting a type policy doesn't deregister or change the type. The type stays registered in\n      your account. The type might have no type policy. In that case, the call still succeeds and\n      changes nothing.</p>\n         <p>Before you delete a type policy, check your member accounts. They might have stacks that\n      use this type. After you delete the policy, those accounts can't use the type. Stack\n      operations that rely on it might fail.</p>\n         <p>CloudFormation records <code>DeleteTypePolicy</code> calls as events in CloudTrail.\n      These events appear in the management account. We recommend that you watch them.</p>\n         <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudformation#DeleteTypePolicyInput": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.cloudformation#RegistryType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TypeName": {
+                    "target": "com.amazonaws.cloudformation#TypeName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the private resource type whose type policy you want to delete, for example\n        <code>MyOrg::Storage::Bucket</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudformation#DeleteTypePolicyOutput": {
             "type": "structure",
             "members": {},
             "traits": {
@@ -7886,6 +7956,86 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.cloudformation#GetTypePolicy": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#GetTypePolicyInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudformation#GetTypePolicyOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudformation#CFNRegistryException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypeNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypePolicyNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the type policy for a private resource type. The type must be in your current\n      account and Region. A type policy says which accounts can use the type. Those accounts are in\n      your organization. Only the management account can call this action. The account must belong\n      to an organization in Organizations.</p>\n         <p>The type might have no type policy yet. In that case, this action returns a\n        <code>TypePolicyNotFoundException</code> error.</p>\n         <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudformation#GetTypePolicyInput": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.cloudformation#RegistryType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TypeName": {
+                    "target": "com.amazonaws.cloudformation#TypeName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the private resource type whose type policy you want to return, for example\n        <code>MyOrg::Storage::Bucket</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudformation#GetTypePolicyOutput": {
+            "type": "structure",
+            "members": {
+                "PolicyDocument": {
+                    "target": "com.amazonaws.cloudformation#TypePolicyDocument",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type policy document, in JSON format. CloudFormation returns the policy in a normalized\n      form, so key order and whitespace might differ from the document that you specified in\n        <a>PutTypePolicy</a>.</p>"
+                    }
+                },
+                "OrganizationId": {
+                    "target": "com.amazonaws.cloudformation#OrganizationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the organization in Organizations that the type policy applies\n      to.</p>"
+                    }
+                },
+                "OwnerAccountId": {
+                    "target": "com.amazonaws.cloudformation#AccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the Amazon Web Services account that owns the resource type and the type policy. This is\n      the management account of the organization.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.cloudformation#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the type policy was created or last updated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.cloudformation#HandlerErrorCode": {
             "type": "enum",
             "members": {
@@ -11100,6 +11250,16 @@
                 }
             }
         },
+        "com.amazonaws.cloudformation#OrganizationId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 34
+                },
+                "smithy.api#pattern": "^o-[a-z0-9]{10,32}$"
+            }
+        },
         "com.amazonaws.cloudformation#OrganizationStatus": {
             "type": "enum",
             "members": {
@@ -11624,6 +11784,69 @@
                         "smithy.api#enumValue": "UNVERIFIED"
                     }
                 }
+            }
+        },
+        "com.amazonaws.cloudformation#PutTypePolicy": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#PutTypePolicyInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudformation#PutTypePolicyOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudformation#CFNRegistryException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypeNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates or replaces the type policy for a private resource type. The type must be in your\n      current account and Region. A type policy shares the type with other accounts. Those accounts\n      are in your organization in Organizations. Allowed accounts can use the type in their\n      templates. They refer to it by its type name. They don't need to register or activate\n      it.</p>\n         <p>You must call this action as the organization's management account. That account must own\n      the type. To register the type, use <a>RegisterType</a>. You can share only private\n      resource types (<code>RESOURCE</code>). You can't share modules or Hooks. You can't share a\n      type with accounts outside the organization. A type policy works only in the Region where you\n      create it.</p>\n         <p>Each type has no more than one type policy. If a policy already exists,\n        <code>PutTypePolicy</code> replaces it.</p>\n         <p>A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The\n      document can be up to 8,192 characters. A type policy must meet the following requirements:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>Version</code> must be <code>2012-10-17</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Effect</code> must be <code>Allow</code> or <code>Deny</code>. An explicit\n            <code>Deny</code> beats any <code>Allow</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Action</code> must be exactly <code>cloudformation:DescribeType</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Resource</code> must be the unversioned ARN of the type. Use the ARN in the\n          management account and current Region. For example:\n            <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>.\n          Don't add a version ID. Don't add a trailing wildcard such as <code>/*</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Principal</code> must be <code>\"*\"</code> or an <code>AWS</code> principal. An\n            <code>AWS</code> principal lists 1 to 50 account IDs or account root ARNs. A\n            <code>\"*\"</code> principal must also include a <code>Condition</code>. The condition must\n          use <code>aws:PrincipalOrgID</code> or <code>aws:PrincipalOrgPaths</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Condition</code> supports only a few operators and keys. Use\n            <code>StringEquals</code> with <code>aws:PrincipalOrgID</code>. Or use\n            <code>ForAnyValue:StringEquals</code> or <code>ForAnyValue:StringLike</code> with\n            <code>aws:PrincipalOrgPaths</code>. Condition values must stay in your own organization.\n            <code>ForAnyValue:StringEquals</code> matches an account's full path. To cover an\n          organizational unit (OU), use <code>ForAnyValue:StringLike</code>. This also covers its\n          child OUs. Use a path that ends in <code>/*</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NotAction</code>, <code>NotResource</code>, and <code>NotPrincipal</code> aren't\n          supported. <code>Sid</code> values must be alphanumeric.</p>\n            </li>\n         </ul>\n         <p>A shared type has these security notes:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>Credentials in member accounts</b> – The type's\n          execution role isn't shared. The management account set that role. It did so when it\n          registered the type. In a member account, the type's handlers need Amazon Web Services credentials. They\n          get them from the stack operation's <code>RoleARN</code> parameter. The caller sets this\n          service role. Without a <code>RoleARN</code>, the handlers get no credentials. CloudFormation\n          doesn't pass the caller's credentials to them. The shared type might call Amazon Web Services services.\n          Then the member account must set a <code>RoleARN</code>. That role must grant the\n          permissions the type needs.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Handler logs</b> – The management account can set a\n          logging configuration (<code>LoggingConfig</code>). It sets this when it registers the\n          type. If it does, CloudFormation sends handler logs to the management account's log group.\n          These logs come from stack operations in member accounts. They can include resource\n          property values. They can also include error messages.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Name precedence</b> – Templates refer to types by name. A\n          member account might have its own private type with the same name. A public or Amazon Web Services type\n          might also share the name. In either case, CloudFormation uses that type instead of the shared\n          type. To prevent this, deny <code>cloudformation:RegisterType</code> for those accounts.\n          Use IAM policies or service control policies (SCPs).</p>\n            </li>\n            <li>\n               <p>\n                  <b>Monitoring</b> – CloudFormation records\n            <code>PutTypePolicy</code> and <code>DeleteTypePolicy</code> calls as events in CloudTrail. These events appear in the management account. Watch them. They track\n          which accounts can use your types.</p>\n            </li>\n         </ul>\n         <p>To view a type policy, use <a>GetTypePolicy</a>. To stop sharing a type, use\n        <a>DeleteTypePolicy</a>.</p>\n         <p>Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or the Amazon Web Services China Regions.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudformation#PutTypePolicyInput": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.cloudformation#RegistryType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TypeName": {
+                    "target": "com.amazonaws.cloudformation#TypeName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the private resource type to share, for example\n        <code>MyOrg::Storage::Bucket</code>. The resource type must be registered in the\n      management account in the current Region and must not be deprecated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "PolicyDocument": {
+                    "target": "com.amazonaws.cloudformation#TypePolicyDocument",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type policy document, in JSON format, that specifies which accounts in your\n      organization can use the resource type. The document can be up to 8,192 characters.</p>\n         <p>Each statement's <code>Resource</code> must be exactly the unversioned ARN of the\n      resource type, for example\n        <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>,\n      with no version ID and no trailing wildcard. For the full list of policy requirements, see\n        <a>PutTypePolicy</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudformation#PutTypePolicyOutput": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.cloudformation#Reason": {
@@ -17625,6 +17848,35 @@
                 "smithy.api#httpError": 404
             }
         },
+        "com.amazonaws.cloudformation#TypePolicyDocument": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 8192
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#TypePolicyNotFoundException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.cloudformation#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message with details about the error that occurred.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "TypePolicyNotFoundException",
+                    "httpResponseCode": 404
+                },
+                "smithy.api#documentation": "<p>The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 404
+            }
+        },
         "com.amazonaws.cloudformation#TypeSchema": {
             "type": "string",
             "traits": {
@@ -18585,6 +18837,23 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.cloudformation#ValidationException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.cloudformation#ErrorMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ValidationException",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>The request isn't valid. For example, the type policy document doesn't meet the\n   requirements for <a>PutTypePolicy</a>.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
         "com.amazonaws.cloudformation#ValidationName": {
             "type": "string"
         },
@@ -18647,6 +18916,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "PRIVATE"
+                    }
+                },
+                "ORG": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ORG"
                     }
                 }
             }

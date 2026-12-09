@@ -1524,6 +1524,18 @@
                     "traits": {
                         "smithy.api#enumValue": "american-football"
                     }
+                },
+                "ICE_HOCKEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ice-hockey"
+                    }
+                },
+                "SOCCER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "soccer"
+                    }
                 }
             }
         },
@@ -1665,6 +1677,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.elementalinference#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.elementalinference#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.elementalinference#InternalServerErrorException"
@@ -6358,7 +6373,7 @@
                 "sport": {
                     "target": "com.amazonaws.elementalinference#DataSourceSport",
                     "traits": {
-                        "smithy.api#documentation": "<p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures). </p>",
+                        "smithy.api#documentation": "<p>The sport to search for fixtures. Valid values: </p> <ul> <li> <p>basketball</p> </li> <li> <p>american-football</p> </li> <li> <p>ice-hockey</p> </li> <li> <p>soccer</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },

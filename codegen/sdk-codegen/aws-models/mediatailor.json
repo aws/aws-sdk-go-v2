@@ -772,6 +772,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The duration of the alternateMedia in milliseconds.</p>"
                     }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>"
+                    }
                 }
             },
             "traits": {
@@ -2152,6 +2158,12 @@
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
                     }
                 },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>"
+                    }
+                },
                 "Tags": {
                     "target": "com.amazonaws.mediatailor#__mapOf__string",
                     "traits": {
@@ -2234,6 +2246,12 @@
                     "target": "com.amazonaws.mediatailor#__listOfAudienceMedia",
                     "traits": {
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
+                    }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program, if configured.</p>"
                     }
                 },
                 "Tags": {
@@ -3444,6 +3462,12 @@
                     "target": "com.amazonaws.mediatailor#__listOfAudienceMedia",
                     "traits": {
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
+                    }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program, if configured.</p>"
                     }
                 },
                 "Tags": {
@@ -7696,6 +7720,31 @@
                 "smithy.api#noReplace": {}
             }
         },
+        "com.amazonaws.mediatailor#ProgramStartEndMarkers": {
+            "type": "structure",
+            "members": {
+                "SegmentationUpidType": {
+                    "target": "com.amazonaws.mediatailor#SegmentationUpidTypeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An integer from 0 to 17 that identifies the format of the Unique Program Identifier (UPID), as defined in Table 20 of the SCTE-35 specification. If you specify 0 (not used), <code>SegmentationUpid</code> must be an empty string.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SegmentationUpid": {
+                    "target": "com.amazonaws.mediatailor#__string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Unique Program Identifier (UPID) value in the SCTE-35 segmentation descriptor. The format depends on <code>SegmentationUpidType</code>. The value can be up to 255 bytes and can contain only printable ASCII characters. If <code>SegmentationUpidType</code> is 0, specify an empty string.</p>",
+                        "smithy.api#length": {
+                            "max": 255
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end). Both <code>SegmentationUpidType</code> and <code>SegmentationUpid</code> are required.</p>"
+            }
+        },
         "com.amazonaws.mediatailor#PutChannelPolicy": {
             "type": "operation",
             "input": {
@@ -8644,6 +8693,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The list of audiences defined in ScheduleEntry.</p>"
                     }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>"
+                    }
                 }
             },
             "traits": {
@@ -8671,6 +8726,20 @@
                         "smithy.api#enumValue": "ALTERNATE_MEDIA"
                     }
                 }
+            }
+        },
+        "com.amazonaws.mediatailor#Scte35Markers": {
+            "type": "structure",
+            "members": {
+                "ProgramStartEndMarkers": {
+                    "target": "com.amazonaws.mediatailor#ProgramStartEndMarkers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for program start and end boundary markers. When specified, Channel Assembly emits SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end) at the content boundaries.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Container for SCTE-35 marker configuration on a program or alternate media item. Markers are emitted only when <code>ProgramStartEndMarkers</code> is specified.</p>"
             }
         },
         "com.amazonaws.mediatailor#SecretsManagerAccessTokenConfiguration": {
@@ -8779,6 +8848,15 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.mediatailor#SegmentationDescriptor"
+            }
+        },
+        "com.amazonaws.mediatailor#SegmentationUpidTypeValue": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 17
+                }
             }
         },
         "com.amazonaws.mediatailor#SequentialExecutorConfiguration": {
@@ -9781,6 +9859,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
                     }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>"
+                    }
                 }
             }
         },
@@ -9857,6 +9941,12 @@
                     "target": "com.amazonaws.mediatailor#__listOfAudienceMedia",
                     "traits": {
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
+                    }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program, if configured.</p>"
                     }
                 },
                 "Tags": {

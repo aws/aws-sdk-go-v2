@@ -35724,6 +35724,12 @@
                     "traits": {
                         "smithy.api#enumValue": "MESSAGE_STREAMING"
                     }
+                },
+                "LIVE_SCREEN_MONITORING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LIVE_SCREEN_MONITORING"
+                    }
                 }
             }
         },
@@ -67740,7 +67746,7 @@
                 "AttributeType": {
                     "target": "com.amazonaws.connect#InstanceAttributeType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of attribute.</p>\n         <note>\n            <p>Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.</p>\n         </note>\n         <note>\n            <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource\n    based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN\n    resource.</p>\n         </note>\n         <note>\n            <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system\n    automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't\n    change their mute state while on hold.</p>\n         </note>",
+                        "smithy.api#documentation": "<p>The type of attribute.</p>\n         <note>\n            <p>Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.</p>\n         </note>\n         <note>\n            <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource\n    based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN\n    resource.</p>\n         </note>\n         <note>\n            <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system\n    automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't\n    change their mute state while on hold.</p>\n         </note>\n         <note>\n            <p>If you set the attribute type <code>LIVE_SCREEN_MONITORING</code> to <code>true</code>, Amazon Connect\n    records live screen monitoring sessions. The instance must also have a storage configuration for the\n    <code>SCREEN_RECORDINGS</code> resource type.</p>\n            <p>For more information about storage configurations, see <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html\">AssociateInstanceStorageConfig</a>.</p>\n         </note>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }

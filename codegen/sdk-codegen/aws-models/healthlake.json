@@ -387,12 +387,122 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The drift report comparing transformation output against ground truth. HealthLake populates this field only when you enable drift detection and ground truth is available.</p>"
                     }
+                },
+                "Warnings": {
+                    "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningList",
+                    "traits": {
+                        "smithy.api#documentation": "Non-fatal conversion warnings, grouped. Set on every successful CSV\nconversion, whatever DriftDetectionEnabled says, and empty when there\nare none. Unset for other input formats.\n\nRows the converter skipped are reported here too, as groups with\nSeverity ROW_SKIPPED_CUSTOMER or ROW_SKIPPED_SERVER; the call still\nsucceeds. A conversion that fails as a whole returns\nValidationException and no Warnings.\n\nEach entry is one group: the row warnings that share a table, column\nand reason code, with Count saying how many there are. Each\ntable-level warning (one not about a row) is an entry of its own. For\nCHILD_TABLE_NOT_FOUND, TableName is the missing child table; for\nJOIN_COLUMN_NOT_FOUND, ColumnName is the missing join column.\nEntries do not identify rows. Groups are in the order their first\nwarning appears. The service returns at most 100 groups and at most\n256 KB of warnings as it estimates their JSON size; see WarningCount\nand WarningsTruncated."
+                    }
+                },
+                "WarningCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "Total number of warnings the conversion produced, before grouping and\nbefore any groups were left out."
+                    }
+                },
+                "WarningsTruncated": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "True when groups were left out of Warnings because of the group or\nsize limit. Warnings can hold fewer entries than WarningCount without\nbeing truncated, since one entry stands for a whole group."
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>The response from the <code>TransformData</code> operation.</p>",
                 "smithy.api#output": {},
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarning": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningName",
+                    "traits": {
+                        "smithy.api#documentation": "Source table (CSV file) the warnings are about."
+                    }
+                },
+                "ColumnName": {
+                    "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningName",
+                    "traits": {
+                        "smithy.api#documentation": "Source column the warnings are about, when they concern one column."
+                    }
+                },
+                "ReasonCode": {
+                    "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningCode",
+                    "traits": {
+                        "smithy.api#documentation": "Machine-readable reason, for example VALUE_NOT_IN_VALUE_MAP or\nDATE_PARSE_FAILED, or UNSPECIFIED when the converter gave no code.\nOpen set: new codes can appear without a model change.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Kind": {
+                    "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningCode",
+                    "traits": {
+                        "smithy.api#documentation": "Effect on the output: ROW_SKIPPED, RESOURCE_SKIPPED, RESOURCE_REPLACED,\nVALUE_DROPPED, FIELD_OMITTED, VALUE_DEGRADED or CONFIG_NOTE. Open set."
+                    }
+                },
+                "Severity": {
+                    "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningCode",
+                    "traits": {
+                        "smithy.api#documentation": "ROW_SKIPPED_CUSTOMER, ROW_SKIPPED_SERVER or INFO. Open set.\nROW_SKIPPED_CUSTOMER and ROW_SKIPPED_SERVER mean the rows in this group\nwere not converted; ROW_SKIPPED_SERVER may succeed on retry.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Message": {
+                    "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningMessage",
+                    "traits": {
+                        "smithy.api#documentation": "Fixed, value-free description of ReasonCode. It is the same text for\nevery group with that code and never quotes a source value or a row's\nown message.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Count": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "Number of warnings in this group, at least 1.",
+                        "smithy.api#range": {
+                            "min": 1
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "One group of non-fatal problems found while converting: the row warnings\nthat share TableName, ColumnName and ReasonCode, or one table-level\nwarning. Kind and Severity are those of the group's first warning; other\nwarnings in the group can concern a different FHIR path or resource type."
+            }
+        },
+        "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningCode": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "max": 64
+                }
+            }
+        },
+        "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarning"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
+        "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningMessage": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazon.awshealthlakedatatransformationfrontendservice#TransformDataWarningName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "max": 256
+                }
             }
         },
         "com.amazon.awshealthlakedatatransformationfrontendservice#TransformInputData": {
@@ -871,7 +981,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The backup configuration for the data store."
+                "smithy.api#documentation": "The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts."
             }
         },
         "com.amazonaws.healthlake#BackupRetentionPeriodInDays": {
@@ -1005,7 +1115,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Configuration for continuous backup (point-in-time) restore."
+                "smithy.api#documentation": "Configuration for continuous backup (point-in-time) restore. Restore is in preview and is available only to allowlisted accounts."
             }
         },
         "com.amazonaws.healthlake#ConversationIdString": {
@@ -1292,7 +1402,7 @@
                 "BackupConfiguration": {
                     "target": "com.amazonaws.healthlake#BackupConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "The backup configuration for the data store."
+                        "smithy.api#documentation": "The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts."
                     }
                 }
             },
@@ -1605,7 +1715,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The backup status information for the data store."
+                "smithy.api#documentation": "The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts."
             }
         },
         "com.amazonaws.healthlake#DatastoreFilter": {
@@ -1757,7 +1867,7 @@
                 "BackupStatusInfo": {
                     "target": "com.amazonaws.healthlake#DatastoreBackupStatus",
                     "traits": {
-                        "smithy.api#documentation": "The backup status information for the data store."
+                        "smithy.api#documentation": "The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts."
                     }
                 }
             },
@@ -5013,7 +5123,7 @@
             "traits": {
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 256
+                    "max": 255
                 }
             }
         },
@@ -5192,7 +5302,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Specifies the type and parameters for the restore operation."
+                "smithy.api#documentation": "Specifies the type and parameters for the restore operation. Restore is in preview and is available only to allowlisted accounts."
             }
         },
         "com.amazonaws.healthlake#RestoreFHIRDatastore": {
@@ -5224,7 +5334,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.",
+                "smithy.api#documentation": "Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.",
                 "smithy.api#examples": [
                     {
                         "title": "Restore a data store to a point in time",
@@ -6583,7 +6693,7 @@
                 "BackupConfiguration": {
                     "target": "com.amazonaws.healthlake#BackupConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "The backup configuration for the data store."
+                        "smithy.api#documentation": "The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts."
                     }
                 }
             },
