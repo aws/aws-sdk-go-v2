@@ -3,4 +3,4 @@
 package guardduty
 
 // goModuleVersion is the tagged release for this module
-const goModuleVersion = "1.102.4"
+const goModuleVersion = "1.103.0"

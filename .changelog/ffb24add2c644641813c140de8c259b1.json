@@ -1,8 +1,0 @@
-{
-    "id": "ffb24add-2c64-4641-813c-140de8c259b1",
-    "type": "feature",
-    "description": "Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set.",
-    "modules": [
-        "service/sesv2"
-    ]
-}

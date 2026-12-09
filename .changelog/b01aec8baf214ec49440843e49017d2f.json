@@ -1,8 +1,0 @@
-{
-    "id": "b01aec8b-af21-4ec4-9440-843e49017d2f",
-    "type": "feature",
-    "description": "Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs",
-    "modules": [
-        "service/ec2"
-    ]
-}

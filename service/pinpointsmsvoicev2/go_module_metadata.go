@@ -3,4 +3,4 @@
 package pinpointsmsvoicev2
 
 // goModuleVersion is the tagged release for this module
-const goModuleVersion = "1.42.12"
+const goModuleVersion = "1.43.0"

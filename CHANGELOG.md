@@ -1,3 +1,45 @@
+# Release (2026-12-09)
+
+## General Highlights
+* **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.
+* **Feature**: Reduce the size of generated schema code. This does not change client behavior or the exported API.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/agentregistry`: [v1.10.0](service/agentregistry/CHANGELOG.md#v1100-2026-12-09)
+  * **Feature**: Minor formatting changes, no functional change
+* `github.com/aws/aws-sdk-go-v2/service/agentregistrycontrol`: [v1.13.0](service/agentregistrycontrol/CHANGELOG.md#v1130-2026-12-09)
+  * **Feature**: Minor formatting changes, no functional difference
+* `github.com/aws/aws-sdk-go-v2/service/cloudformation`: [v1.88.0](service/cloudformation/CHANGELOG.md#v1880-2026-12-09)
+  * **Feature**: Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.222.0](service/connect/CHANGELOG.md#v12220-2026-12-09)
+  * **Feature**: This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance.
+* `github.com/aws/aws-sdk-go-v2/service/datazone`: [v1.86.0](service/datazone/CHANGELOG.md#v1860-2026-12-09)
+  * **Feature**: Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs.
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.353.0](service/ec2/CHANGELOG.md#v13530-2026-12-09)
+  * **Feature**: Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+  * **Feature**: Enable schema-based (de)serialization for this service.
+* `github.com/aws/aws-sdk-go-v2/service/eks`: [v1.107.0](service/eks/CHANGELOG.md#v11070-2026-12-09)
+  * **Feature**: Adds support for worker node Certificate Authorities (CA) cluster insights.
+* `github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2`: [v1.66.0](service/elasticloadbalancingv2/CHANGELOG.md#v1660-2026-12-09)
+  * **Documentation**: Update documentation for ELB SslPolicies
+* `github.com/aws/aws-sdk-go-v2/service/elementalinference`: [v1.18.0](service/elementalinference/CHANGELOG.md#v1180-2026-12-09)
+  * **Feature**: Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.
+* `github.com/aws/aws-sdk-go-v2/service/healthlake`: [v1.55.0](service/healthlake/CHANGELOG.md#v1550-2026-12-09)
+  * **Feature**: Updates documentation for AWS HealthLake backup and restore operations, adds a length constraint to the ProfileName parameter, and adds warnings to the TransformData documentation
+* `github.com/aws/aws-sdk-go-v2/service/iotsitewise`: [v1.67.0](service/iotsitewise/CHANGELOG.md#v1670-2026-12-09)
+  * **Feature**: Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions.
+* `github.com/aws/aws-sdk-go-v2/service/lambda`: [v1.120.0](service/lambda/CHANGELOG.md#v11200-2026-12-09)
+  * **Feature**: Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state.
+* `github.com/aws/aws-sdk-go-v2/service/mailmanager`: [v1.28.0](service/mailmanager/CHANGELOG.md#v1280-2026-12-09)
+  * **Feature**: Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message.
+* `github.com/aws/aws-sdk-go-v2/service/mediatailor`: [v1.75.0](service/mediatailor/CHANGELOG.md#v1750-2026-12-09)
+  * **Feature**: AWS Elemental MediaTailor - Channel assembly programs can now optionally emit SCTE-35 program start (0x10) and program end (0x11) markers in HLS and DASH output. Set Scte35Markers with ProgramStartEndMarkers on CreateProgram, UpdateProgram, or an AlternateMedia item to turn the markers on.
+* `github.com/aws/aws-sdk-go-v2/service/securityir`: [v1.21.0](service/securityir/CHANGELOG.md#v1210-2026-12-09)
+  * **Feature**: Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.
+* `github.com/aws/aws-sdk-go-v2/service/sesv2`: [v1.81.0](service/sesv2/CHANGELOG.md#v1810-2026-12-09)
+  * **Feature**: Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set.
+
 # Release (2026-12-08)
 
 ## General Highlights

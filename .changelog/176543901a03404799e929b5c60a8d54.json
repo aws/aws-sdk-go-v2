@@ -1,8 +1,0 @@
-{
-    "id": "17654390-1a03-4047-99e9-29b5c60a8d54",
-    "type": "feature",
-    "description": "Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs.",
-    "modules": [
-        "service/datazone"
-    ]
-}

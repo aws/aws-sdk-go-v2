@@ -1,3 +1,9 @@
+# v1.88.0 (2026-12-09)
+
+* **Feature**: Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.
+* **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.
+* **Feature**: Reduce the size of generated schema code. This does not change client behavior or the exported API.
+
 # v1.87.2 (2026-12-08)
 
 * **Dependency Update**: Update to smithy-go v1.29.0.

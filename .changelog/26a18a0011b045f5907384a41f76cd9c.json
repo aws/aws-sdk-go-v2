@@ -1,8 +1,0 @@
-{
-    "id": "26a18a00-11b0-45f5-9073-84a41f76cd9c",
-    "type": "feature",
-    "description": "Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.",
-    "modules": [
-        "service/elementalinference"
-    ]
-}

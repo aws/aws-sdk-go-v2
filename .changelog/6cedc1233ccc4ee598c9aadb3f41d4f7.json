@@ -1,8 +1,0 @@
-{
-    "id": "6cedc123-3ccc-4ee5-98c9-aadb3f41d4f7",
-    "type": "feature",
-    "description": "Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions.",
-    "modules": [
-        "service/iotsitewise"
-    ]
-}

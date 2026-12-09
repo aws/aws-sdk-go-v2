@@ -1,3 +1,9 @@
+# v1.21.0 (2026-12-09)
+
+* **Feature**: Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.
+* **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.
+* **Feature**: Reduce the size of generated schema code. This does not change client behavior or the exported API.
+
 # v1.20.9 (2026-12-08)
 
 * **Dependency Update**: Update to smithy-go v1.29.0.

@@ -1,8 +1,0 @@
-{
-    "id": "998f9fe1-da95-42f1-bb0a-93a14eef4f25",
-    "type": "feature",
-    "description": "Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.",
-    "modules": [
-        "service/securityir"
-    ]
-}

@@ -1,3 +1,9 @@
+# v1.353.0 (2026-12-09)
+
+* **Feature**: Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+* **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.
+* **Feature**: Enable schema-based (de)serialization for this service.
+
 # v1.352.1 (2026-12-08)
 
 * **Dependency Update**: Update to smithy-go v1.29.0.
